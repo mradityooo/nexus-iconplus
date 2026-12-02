@@ -20,18 +20,8 @@ export type VehicleReservationModel = runtime.Types.Result.DefaultSelection<Pris
 
 export type AggregateVehicleReservation = {
   _count: VehicleReservationCountAggregateOutputType | null
-  _avg: VehicleReservationAvgAggregateOutputType | null
-  _sum: VehicleReservationSumAggregateOutputType | null
   _min: VehicleReservationMinAggregateOutputType | null
   _max: VehicleReservationMaxAggregateOutputType | null
-}
-
-export type VehicleReservationAvgAggregateOutputType = {
-  passengerCount: number | null
-}
-
-export type VehicleReservationSumAggregateOutputType = {
-  passengerCount: number | null
 }
 
 export type VehicleReservationMinAggregateOutputType = {
@@ -44,7 +34,6 @@ export type VehicleReservationMinAggregateOutputType = {
   endAt: Date | null
   destination: string | null
   purpose: string | null
-  passengerCount: number | null
   status: $Enums.ReservationStatus | null
   reviewNote: string | null
   reviewedAt: Date | null
@@ -62,7 +51,6 @@ export type VehicleReservationMaxAggregateOutputType = {
   endAt: Date | null
   destination: string | null
   purpose: string | null
-  passengerCount: number | null
   status: $Enums.ReservationStatus | null
   reviewNote: string | null
   reviewedAt: Date | null
@@ -80,7 +68,6 @@ export type VehicleReservationCountAggregateOutputType = {
   endAt: number
   destination: number
   purpose: number
-  passengerCount: number
   status: number
   reviewNote: number
   reviewedAt: number
@@ -89,14 +76,6 @@ export type VehicleReservationCountAggregateOutputType = {
   _all: number
 }
 
-
-export type VehicleReservationAvgAggregateInputType = {
-  passengerCount?: true
-}
-
-export type VehicleReservationSumAggregateInputType = {
-  passengerCount?: true
-}
 
 export type VehicleReservationMinAggregateInputType = {
   id?: true
@@ -108,7 +87,6 @@ export type VehicleReservationMinAggregateInputType = {
   endAt?: true
   destination?: true
   purpose?: true
-  passengerCount?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -126,7 +104,6 @@ export type VehicleReservationMaxAggregateInputType = {
   endAt?: true
   destination?: true
   purpose?: true
-  passengerCount?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -144,7 +121,6 @@ export type VehicleReservationCountAggregateInputType = {
   endAt?: true
   destination?: true
   purpose?: true
-  passengerCount?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -191,18 +167,6 @@ export type VehicleReservationAggregateArgs<ExtArgs extends runtime.Types.Extens
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
-   * Select which fields to average
-  **/
-  _avg?: VehicleReservationAvgAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
-   * Select which fields to sum
-  **/
-  _sum?: VehicleReservationSumAggregateInputType
-  /**
-   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
-   * 
    * Select which fields to find the minimum value
   **/
   _min?: VehicleReservationMinAggregateInputType
@@ -233,8 +197,6 @@ export type VehicleReservationGroupByArgs<ExtArgs extends runtime.Types.Extensio
   take?: number
   skip?: number
   _count?: VehicleReservationCountAggregateInputType | true
-  _avg?: VehicleReservationAvgAggregateInputType
-  _sum?: VehicleReservationSumAggregateInputType
   _min?: VehicleReservationMinAggregateInputType
   _max?: VehicleReservationMaxAggregateInputType
 }
@@ -249,15 +211,12 @@ export type VehicleReservationGroupByOutputType = {
   endAt: Date
   destination: string
   purpose: string
-  passengerCount: number
   status: $Enums.ReservationStatus
   reviewNote: string | null
   reviewedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: VehicleReservationCountAggregateOutputType | null
-  _avg: VehicleReservationAvgAggregateOutputType | null
-  _sum: VehicleReservationSumAggregateOutputType | null
   _min: VehicleReservationMinAggregateOutputType | null
   _max: VehicleReservationMaxAggregateOutputType | null
 }
@@ -290,7 +249,6 @@ export type VehicleReservationWhereInput = {
   endAt?: Prisma.DateTimeFilter<"VehicleReservation"> | Date | string
   destination?: Prisma.StringFilter<"VehicleReservation"> | string
   purpose?: Prisma.StringFilter<"VehicleReservation"> | string
-  passengerCount?: Prisma.IntFilter<"VehicleReservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"VehicleReservation"> | $Enums.ReservationStatus
   reviewNote?: Prisma.StringNullableFilter<"VehicleReservation"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"VehicleReservation"> | Date | string | null
@@ -312,7 +270,6 @@ export type VehicleReservationOrderByWithRelationInput = {
   endAt?: Prisma.SortOrder
   destination?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
-  passengerCount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -337,7 +294,6 @@ export type VehicleReservationWhereUniqueInput = Prisma.AtLeast<{
   endAt?: Prisma.DateTimeFilter<"VehicleReservation"> | Date | string
   destination?: Prisma.StringFilter<"VehicleReservation"> | string
   purpose?: Prisma.StringFilter<"VehicleReservation"> | string
-  passengerCount?: Prisma.IntFilter<"VehicleReservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"VehicleReservation"> | $Enums.ReservationStatus
   reviewNote?: Prisma.StringNullableFilter<"VehicleReservation"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"VehicleReservation"> | Date | string | null
@@ -359,17 +315,14 @@ export type VehicleReservationOrderByWithAggregationInput = {
   endAt?: Prisma.SortOrder
   destination?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
-  passengerCount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.VehicleReservationCountOrderByAggregateInput
-  _avg?: Prisma.VehicleReservationAvgOrderByAggregateInput
   _max?: Prisma.VehicleReservationMaxOrderByAggregateInput
   _min?: Prisma.VehicleReservationMinOrderByAggregateInput
-  _sum?: Prisma.VehicleReservationSumOrderByAggregateInput
 }
 
 export type VehicleReservationScalarWhereWithAggregatesInput = {
@@ -385,7 +338,6 @@ export type VehicleReservationScalarWhereWithAggregatesInput = {
   endAt?: Prisma.DateTimeWithAggregatesFilter<"VehicleReservation"> | Date | string
   destination?: Prisma.StringWithAggregatesFilter<"VehicleReservation"> | string
   purpose?: Prisma.StringWithAggregatesFilter<"VehicleReservation"> | string
-  passengerCount?: Prisma.IntWithAggregatesFilter<"VehicleReservation"> | number
   status?: Prisma.EnumReservationStatusWithAggregatesFilter<"VehicleReservation"> | $Enums.ReservationStatus
   reviewNote?: Prisma.StringNullableWithAggregatesFilter<"VehicleReservation"> | string | null
   reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"VehicleReservation"> | Date | string | null
@@ -399,7 +351,6 @@ export type VehicleReservationCreateInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -421,7 +372,6 @@ export type VehicleReservationUncheckedCreateInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -435,7 +385,6 @@ export type VehicleReservationUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -457,7 +406,6 @@ export type VehicleReservationUncheckedUpdateInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -475,7 +423,6 @@ export type VehicleReservationCreateManyInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -489,7 +436,6 @@ export type VehicleReservationUpdateManyMutationInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -507,7 +453,6 @@ export type VehicleReservationUncheckedUpdateManyInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -535,16 +480,11 @@ export type VehicleReservationCountOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   destination?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
-  passengerCount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type VehicleReservationAvgOrderByAggregateInput = {
-  passengerCount?: Prisma.SortOrder
 }
 
 export type VehicleReservationMaxOrderByAggregateInput = {
@@ -557,7 +497,6 @@ export type VehicleReservationMaxOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   destination?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
-  passengerCount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
@@ -575,16 +514,11 @@ export type VehicleReservationMinOrderByAggregateInput = {
   endAt?: Prisma.SortOrder
   destination?: Prisma.SortOrder
   purpose?: Prisma.SortOrder
-  passengerCount?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
-}
-
-export type VehicleReservationSumOrderByAggregateInput = {
-  passengerCount?: Prisma.SortOrder
 }
 
 export type VehicleReservationCreateNestedManyWithoutApprovedByInput = {
@@ -765,7 +699,6 @@ export type VehicleReservationCreateWithoutApprovedByInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -785,7 +718,6 @@ export type VehicleReservationUncheckedCreateWithoutApprovedByInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -832,7 +764,6 @@ export type VehicleReservationScalarWhereInput = {
   endAt?: Prisma.DateTimeFilter<"VehicleReservation"> | Date | string
   destination?: Prisma.StringFilter<"VehicleReservation"> | string
   purpose?: Prisma.StringFilter<"VehicleReservation"> | string
-  passengerCount?: Prisma.IntFilter<"VehicleReservation"> | number
   status?: Prisma.EnumReservationStatusFilter<"VehicleReservation"> | $Enums.ReservationStatus
   reviewNote?: Prisma.StringNullableFilter<"VehicleReservation"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"VehicleReservation"> | Date | string | null
@@ -846,7 +777,6 @@ export type VehicleReservationCreateWithoutEmployeeInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -866,7 +796,6 @@ export type VehicleReservationUncheckedCreateWithoutEmployeeInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -906,7 +835,6 @@ export type VehicleReservationCreateWithoutVehicleInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -926,7 +854,6 @@ export type VehicleReservationUncheckedCreateWithoutVehicleInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -966,7 +893,6 @@ export type VehicleReservationCreateWithoutDriverInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -986,7 +912,6 @@ export type VehicleReservationUncheckedCreateWithoutDriverInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -1029,7 +954,6 @@ export type VehicleReservationCreateManyApprovedByInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -1043,7 +967,6 @@ export type VehicleReservationUpdateWithoutApprovedByInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1063,7 +986,6 @@ export type VehicleReservationUncheckedUpdateWithoutApprovedByInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1080,7 +1002,6 @@ export type VehicleReservationUncheckedUpdateManyWithoutApprovedByInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1097,7 +1018,6 @@ export type VehicleReservationCreateManyEmployeeInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -1111,7 +1031,6 @@ export type VehicleReservationUpdateWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1131,7 +1050,6 @@ export type VehicleReservationUncheckedUpdateWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1148,7 +1066,6 @@ export type VehicleReservationUncheckedUpdateManyWithoutEmployeeInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1165,7 +1082,6 @@ export type VehicleReservationCreateManyVehicleInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -1179,7 +1095,6 @@ export type VehicleReservationUpdateWithoutVehicleInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1199,7 +1114,6 @@ export type VehicleReservationUncheckedUpdateWithoutVehicleInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1216,7 +1130,6 @@ export type VehicleReservationUncheckedUpdateManyWithoutVehicleInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1233,7 +1146,6 @@ export type VehicleReservationCreateManyDriverInput = {
   endAt: Date | string
   destination: string
   purpose: string
-  passengerCount: number
   status?: $Enums.ReservationStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -1247,7 +1159,6 @@ export type VehicleReservationUpdateWithoutDriverInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1267,7 +1178,6 @@ export type VehicleReservationUncheckedUpdateWithoutDriverInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1284,7 +1194,6 @@ export type VehicleReservationUncheckedUpdateManyWithoutDriverInput = {
   endAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   destination?: Prisma.StringFieldUpdateOperationsInput | string
   purpose?: Prisma.StringFieldUpdateOperationsInput | string
-  passengerCount?: Prisma.IntFieldUpdateOperationsInput | number
   status?: Prisma.EnumReservationStatusFieldUpdateOperationsInput | $Enums.ReservationStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1304,7 +1213,6 @@ export type VehicleReservationSelect<ExtArgs extends runtime.Types.Extensions.In
   endAt?: boolean
   destination?: boolean
   purpose?: boolean
-  passengerCount?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1326,7 +1234,6 @@ export type VehicleReservationSelectCreateManyAndReturn<ExtArgs extends runtime.
   endAt?: boolean
   destination?: boolean
   purpose?: boolean
-  passengerCount?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1348,7 +1255,6 @@ export type VehicleReservationSelectUpdateManyAndReturn<ExtArgs extends runtime.
   endAt?: boolean
   destination?: boolean
   purpose?: boolean
-  passengerCount?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1370,7 +1276,6 @@ export type VehicleReservationSelectScalar = {
   endAt?: boolean
   destination?: boolean
   purpose?: boolean
-  passengerCount?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1378,7 +1283,7 @@ export type VehicleReservationSelectScalar = {
   updatedAt?: boolean
 }
 
-export type VehicleReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "vehicleId" | "driverId" | "approvedById" | "startAt" | "endAt" | "destination" | "purpose" | "passengerCount" | "status" | "reviewNote" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicleReservation"]>
+export type VehicleReservationOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "vehicleId" | "driverId" | "approvedById" | "startAt" | "endAt" | "destination" | "purpose" | "status" | "reviewNote" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicleReservation"]>
 export type VehicleReservationInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
   vehicle?: boolean | Prisma.VehicleDefaultArgs<ExtArgs>
@@ -1416,7 +1321,6 @@ export type $VehicleReservationPayload<ExtArgs extends runtime.Types.Extensions.
     endAt: Date
     destination: string
     purpose: string
-    passengerCount: number
     status: $Enums.ReservationStatus
     reviewNote: string | null
     reviewedAt: Date | null
@@ -1858,7 +1762,6 @@ export interface VehicleReservationFieldRefs {
   readonly endAt: Prisma.FieldRef<"VehicleReservation", 'DateTime'>
   readonly destination: Prisma.FieldRef<"VehicleReservation", 'String'>
   readonly purpose: Prisma.FieldRef<"VehicleReservation", 'String'>
-  readonly passengerCount: Prisma.FieldRef<"VehicleReservation", 'Int'>
   readonly status: Prisma.FieldRef<"VehicleReservation", 'ReservationStatus'>
   readonly reviewNote: Prisma.FieldRef<"VehicleReservation", 'String'>
   readonly reviewedAt: Prisma.FieldRef<"VehicleReservation", 'DateTime'>

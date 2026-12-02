@@ -185,9 +185,8 @@ model VehicleReservation {
   startAt DateTime
   endAt   DateTime
 
-  destination    String
-  purpose        String
-  passengerCount Int
+  destination String
+  purpose     String
 
   status     ReservationStatus @default(PENDING)
   reviewNote String?

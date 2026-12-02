@@ -147,7 +147,6 @@ export const VehicleReservationScalarFieldEnum = {
   endAt: 'endAt',
   destination: 'destination',
   purpose: 'purpose',
-  passengerCount: 'passengerCount',
   status: 'status',
   reviewNote: 'reviewNote',
   reviewedAt: 'reviewedAt',

@@ -56,7 +56,6 @@ export const ReservationStatus = {
 
 export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
 
-
 export const BusinessTravelStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
