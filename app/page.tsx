@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useLanguage } from "./context/LanguageContext";
 import { Icon } from "@iconify/react";
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import {
   CarFront,
   Fuel,
@@ -109,7 +109,9 @@ const activities = [
 
 export default function HomePage() {
   const { language, setLanguage, t } = useLanguage();
+  const [accountName, setAccountName] = useState("");
   const router = useRouter();
+  const firstName = accountName.trim().split(/\s+/)[0] || "Pengguna";
   return (
     <main
         className=" min-h-screen">
@@ -187,7 +189,7 @@ export default function HomePage() {
             </p>
 
             <h2 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-              {t.greeting}, Radit
+              {t.greeting}, {firstName}
               <span className="ml-1.5 inline-block text-[23px]"></span>
             </h2>
 
