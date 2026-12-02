@@ -112,6 +112,29 @@ export default function HomePage() {
   const [accountName, setAccountName] = useState("");
   const router = useRouter();
   const firstName = accountName.trim().split(/\s+/)[0] || "Pengguna";
+
+  useEffect(() => {
+  async function loadAccountName() {
+    try {
+      const response = await fetch("/api/profile", { cache: "no-store" });
+      const data = await response.json();
+
+      if (!response.ok) {
+        console.error("Gagal memuat profil:", data);
+        return;
+      }
+
+      if (typeof data.name === "string" && data.name.trim()) {
+        setAccountName(data.name.trim());
+      }
+    } catch (error) {
+      console.error("Gagal mengambil profil:", error);
+    }
+  }
+
+  void loadAccountName();
+  }, []);
+
   return (
     <main
         className=" min-h-screen">
