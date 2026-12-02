@@ -67,3 +67,18 @@ export type ClaimRequest = Prisma.ClaimRequestModel
  * 
  */
 export type ClaimRequestReview = Prisma.ClaimRequestReviewModel
+/**
+ * Model Inspection
+ * 
+ */
+export type Inspection = Prisma.InspectionModel
+/**
+ * Model InspectionItem
+ * 
+ */
+export type InspectionItem = Prisma.InspectionItemModel
+/**
+ * Model InspectionTemplate
+ * 
+ */
+export type InspectionTemplate = Prisma.InspectionTemplateModel

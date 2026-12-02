@@ -249,6 +249,7 @@ export type VehicleWhereInput = {
   createdAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   reservations?: Prisma.VehicleReservationListRelationFilter
+  inspection?: Prisma.InspectionListRelationFilter
 }
 
 export type VehicleOrderByWithRelationInput = {
@@ -262,6 +263,7 @@ export type VehicleOrderByWithRelationInput = {
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   reservations?: Prisma.VehicleReservationOrderByRelationAggregateInput
+  inspection?: Prisma.InspectionOrderByRelationAggregateInput
 }
 
 export type VehicleWhereUniqueInput = Prisma.AtLeast<{
@@ -278,6 +280,7 @@ export type VehicleWhereUniqueInput = Prisma.AtLeast<{
   createdAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Vehicle"> | Date | string
   reservations?: Prisma.VehicleReservationListRelationFilter
+  inspection?: Prisma.InspectionListRelationFilter
 }, "id" | "vehicleCode" | "plateNumber">
 
 export type VehicleOrderByWithAggregationInput = {
@@ -323,6 +326,7 @@ export type VehicleCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutVehicleInput
+  inspection?: Prisma.InspectionCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUncheckedCreateInput = {
@@ -336,6 +340,7 @@ export type VehicleUncheckedCreateInput = {
   createdAt?: Date | string
   updatedAt?: Date | string
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutVehicleInput
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUpdateInput = {
@@ -349,6 +354,7 @@ export type VehicleUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.VehicleReservationUpdateManyWithoutVehicleNestedInput
+  inspection?: Prisma.InspectionUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleUncheckedUpdateInput = {
@@ -362,6 +368,7 @@ export type VehicleUncheckedUpdateInput = {
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutVehicleNestedInput
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleCreateManyInput = {
@@ -475,6 +482,20 @@ export type VehicleUpdateOneRequiredWithoutReservationsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleUpdateToOneWithWhereWithoutReservationsInput, Prisma.VehicleUpdateWithoutReservationsInput>, Prisma.VehicleUncheckedUpdateWithoutReservationsInput>
 }
 
+export type VehicleCreateNestedOneWithoutInspectionInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutInspectionInput, Prisma.VehicleUncheckedCreateWithoutInspectionInput>
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutInspectionInput
+  connect?: Prisma.VehicleWhereUniqueInput
+}
+
+export type VehicleUpdateOneRequiredWithoutInspectionNestedInput = {
+  create?: Prisma.XOR<Prisma.VehicleCreateWithoutInspectionInput, Prisma.VehicleUncheckedCreateWithoutInspectionInput>
+  connectOrCreate?: Prisma.VehicleCreateOrConnectWithoutInspectionInput
+  upsert?: Prisma.VehicleUpsertWithoutInspectionInput
+  connect?: Prisma.VehicleWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.VehicleUpdateToOneWithWhereWithoutInspectionInput, Prisma.VehicleUpdateWithoutInspectionInput>, Prisma.VehicleUncheckedUpdateWithoutInspectionInput>
+}
+
 export type VehicleCreateWithoutReservationsInput = {
   id?: string
   vehicleCode: string
@@ -485,6 +506,7 @@ export type VehicleCreateWithoutReservationsInput = {
   status?: $Enums.VehicleStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleUncheckedCreateWithoutReservationsInput = {
@@ -497,6 +519,7 @@ export type VehicleUncheckedCreateWithoutReservationsInput = {
   status?: $Enums.VehicleStatus
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutVehicleInput
 }
 
 export type VehicleCreateOrConnectWithoutReservationsInput = {
@@ -525,6 +548,7 @@ export type VehicleUpdateWithoutReservationsInput = {
   status?: Prisma.EnumVehicleStatusFieldUpdateOperationsInput | $Enums.VehicleStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutVehicleNestedInput
 }
 
 export type VehicleUncheckedUpdateWithoutReservationsInput = {
@@ -537,6 +561,75 @@ export type VehicleUncheckedUpdateWithoutReservationsInput = {
   status?: Prisma.EnumVehicleStatusFieldUpdateOperationsInput | $Enums.VehicleStatus
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleCreateWithoutInspectionInput = {
+  id?: string
+  vehicleCode: string
+  name: string
+  plateNumber: string
+  vehicleType?: string | null
+  seatCapacity: number
+  status?: $Enums.VehicleStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reservations?: Prisma.VehicleReservationCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleUncheckedCreateWithoutInspectionInput = {
+  id?: string
+  vehicleCode: string
+  name: string
+  plateNumber: string
+  vehicleType?: string | null
+  seatCapacity: number
+  status?: $Enums.VehicleStatus
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutVehicleInput
+}
+
+export type VehicleCreateOrConnectWithoutInspectionInput = {
+  where: Prisma.VehicleWhereUniqueInput
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutInspectionInput, Prisma.VehicleUncheckedCreateWithoutInspectionInput>
+}
+
+export type VehicleUpsertWithoutInspectionInput = {
+  update: Prisma.XOR<Prisma.VehicleUpdateWithoutInspectionInput, Prisma.VehicleUncheckedUpdateWithoutInspectionInput>
+  create: Prisma.XOR<Prisma.VehicleCreateWithoutInspectionInput, Prisma.VehicleUncheckedCreateWithoutInspectionInput>
+  where?: Prisma.VehicleWhereInput
+}
+
+export type VehicleUpdateToOneWithWhereWithoutInspectionInput = {
+  where?: Prisma.VehicleWhereInput
+  data: Prisma.XOR<Prisma.VehicleUpdateWithoutInspectionInput, Prisma.VehicleUncheckedUpdateWithoutInspectionInput>
+}
+
+export type VehicleUpdateWithoutInspectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  plateNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seatCapacity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumVehicleStatusFieldUpdateOperationsInput | $Enums.VehicleStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reservations?: Prisma.VehicleReservationUpdateManyWithoutVehicleNestedInput
+}
+
+export type VehicleUncheckedUpdateWithoutInspectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleCode?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.StringFieldUpdateOperationsInput | string
+  plateNumber?: Prisma.StringFieldUpdateOperationsInput | string
+  vehicleType?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  seatCapacity?: Prisma.IntFieldUpdateOperationsInput | number
+  status?: Prisma.EnumVehicleStatusFieldUpdateOperationsInput | $Enums.VehicleStatus
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutVehicleNestedInput
 }
 
 
@@ -546,10 +639,12 @@ export type VehicleUncheckedUpdateWithoutReservationsInput = {
 
 export type VehicleCountOutputType = {
   reservations: number
+  inspection: number
 }
 
 export type VehicleCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reservations?: boolean | VehicleCountOutputTypeCountReservationsArgs
+  inspection?: boolean | VehicleCountOutputTypeCountInspectionArgs
 }
 
 /**
@@ -569,6 +664,13 @@ export type VehicleCountOutputTypeCountReservationsArgs<ExtArgs extends runtime.
   where?: Prisma.VehicleReservationWhereInput
 }
 
+/**
+ * VehicleCountOutputType without action
+ */
+export type VehicleCountOutputTypeCountInspectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InspectionWhereInput
+}
+
 
 export type VehicleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -581,6 +683,7 @@ export type VehicleSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs 
   createdAt?: boolean
   updatedAt?: boolean
   reservations?: boolean | Prisma.Vehicle$reservationsArgs<ExtArgs>
+  inspection?: boolean | Prisma.Vehicle$inspectionArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["vehicle"]>
 
@@ -623,6 +726,7 @@ export type VehicleSelectScalar = {
 export type VehicleOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "vehicleCode" | "name" | "plateNumber" | "vehicleType" | "seatCapacity" | "status" | "createdAt" | "updatedAt", ExtArgs["result"]["vehicle"]>
 export type VehicleInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   reservations?: boolean | Prisma.Vehicle$reservationsArgs<ExtArgs>
+  inspection?: boolean | Prisma.Vehicle$inspectionArgs<ExtArgs>
   _count?: boolean | Prisma.VehicleCountOutputTypeDefaultArgs<ExtArgs>
 }
 export type VehicleIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {}
@@ -632,6 +736,7 @@ export type $VehiclePayload<ExtArgs extends runtime.Types.Extensions.InternalArg
   name: "Vehicle"
   objects: {
     reservations: Prisma.$VehicleReservationPayload<ExtArgs>[]
+    inspection: Prisma.$InspectionPayload<ExtArgs>[]
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
@@ -1038,6 +1143,7 @@ readonly fields: VehicleFieldRefs;
 export interface Prisma__VehicleClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   reservations<T extends Prisma.Vehicle$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VehicleReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  inspection<T extends Prisma.Vehicle$inspectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Vehicle$inspectionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1490,6 +1596,30 @@ export type Vehicle$reservationsArgs<ExtArgs extends runtime.Types.Extensions.In
   take?: number
   skip?: number
   distinct?: Prisma.VehicleReservationScalarFieldEnum | Prisma.VehicleReservationScalarFieldEnum[]
+}
+
+/**
+ * Vehicle.inspection
+ */
+export type Vehicle$inspectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inspection
+   */
+  select?: Prisma.InspectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inspection
+   */
+  omit?: Prisma.InspectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InspectionInclude<ExtArgs> | null
+  where?: Prisma.InspectionWhereInput
+  orderBy?: Prisma.InspectionOrderByWithRelationInput | Prisma.InspectionOrderByWithRelationInput[]
+  cursor?: Prisma.InspectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InspectionScalarFieldEnum | Prisma.InspectionScalarFieldEnum[]
 }
 
 /**

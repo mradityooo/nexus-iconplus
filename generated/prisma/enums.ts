@@ -56,6 +56,7 @@ export const ReservationStatus = {
 
 export type ReservationStatus = (typeof ReservationStatus)[keyof typeof ReservationStatus]
 
+
 export const BusinessTravelStatus = {
   PENDING: 'PENDING',
   APPROVED: 'APPROVED',
@@ -127,3 +128,21 @@ export const ClaimReviewDecision = {
 } as const
 
 export type ClaimReviewDecision = (typeof ClaimReviewDecision)[keyof typeof ClaimReviewDecision]
+
+
+export const InspectionStatus = {
+  DRAFT: 'DRAFT',
+  SUBMITTED: 'SUBMITTED',
+  REVIEWED: 'REVIEWED'
+} as const
+
+export type InspectionStatus = (typeof InspectionStatus)[keyof typeof InspectionStatus]
+
+
+export const InspectionCondition = {
+  GOOD: 'GOOD',
+  NEEDS_ATTENTION: 'NEEDS_ATTENTION',
+  NOT_APPLICABLE: 'NOT_APPLICABLE'
+} as const
+
+export type InspectionCondition = (typeof InspectionCondition)[keyof typeof InspectionCondition]

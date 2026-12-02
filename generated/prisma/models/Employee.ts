@@ -230,6 +230,7 @@ export type EmployeeWhereInput = {
   joinDate?: Prisma.DateTimeNullableFilter<"Employee"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
+  inspection?: Prisma.InspectionListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   reservations?: Prisma.VehicleReservationListRelationFilter
   businessTravelRequests?: Prisma.BusinessTravelRequestListRelationFilter
@@ -249,6 +250,7 @@ export type EmployeeOrderByWithRelationInput = {
   joinDate?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+  inspection?: Prisma.InspectionOrderByRelationAggregateInput
   user?: Prisma.UserOrderByWithRelationInput
   reservations?: Prisma.VehicleReservationOrderByRelationAggregateInput
   businessTravelRequests?: Prisma.BusinessTravelRequestOrderByRelationAggregateInput
@@ -271,6 +273,7 @@ export type EmployeeWhereUniqueInput = Prisma.AtLeast<{
   joinDate?: Prisma.DateTimeNullableFilter<"Employee"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"Employee"> | Date | string
+  inspection?: Prisma.InspectionListRelationFilter
   user?: Prisma.XOR<Prisma.UserNullableScalarRelationFilter, Prisma.UserWhereInput> | null
   reservations?: Prisma.VehicleReservationListRelationFilter
   businessTravelRequests?: Prisma.BusinessTravelRequestListRelationFilter
@@ -323,6 +326,7 @@ export type EmployeeCreateInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
@@ -342,6 +346,7 @@ export type EmployeeUncheckedCreateInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
@@ -359,6 +364,7 @@ export type EmployeeUpdateInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
@@ -378,6 +384,7 @@ export type EmployeeUncheckedUpdateInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -573,6 +580,20 @@ export type EmployeeUpdateOneRequiredWithoutClaimRequestsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeUpdateToOneWithWhereWithoutClaimRequestsInput, Prisma.EmployeeUpdateWithoutClaimRequestsInput>, Prisma.EmployeeUncheckedUpdateWithoutClaimRequestsInput>
 }
 
+export type EmployeeCreateNestedOneWithoutInspectionInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutInspectionInput, Prisma.EmployeeUncheckedCreateWithoutInspectionInput>
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutInspectionInput
+  connect?: Prisma.EmployeeWhereUniqueInput
+}
+
+export type EmployeeUpdateOneRequiredWithoutInspectionNestedInput = {
+  create?: Prisma.XOR<Prisma.EmployeeCreateWithoutInspectionInput, Prisma.EmployeeUncheckedCreateWithoutInspectionInput>
+  connectOrCreate?: Prisma.EmployeeCreateOrConnectWithoutInspectionInput
+  upsert?: Prisma.EmployeeUpsertWithoutInspectionInput
+  connect?: Prisma.EmployeeWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.EmployeeUpdateToOneWithWhereWithoutInspectionInput, Prisma.EmployeeUpdateWithoutInspectionInput>, Prisma.EmployeeUncheckedUpdateWithoutInspectionInput>
+}
+
 export type EmployeeCreateWithoutUserInput = {
   id?: string
   employeeCode: string
@@ -584,6 +605,7 @@ export type EmployeeCreateWithoutUserInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimCreateNestedManyWithoutEmployeeInput
@@ -601,6 +623,7 @@ export type EmployeeUncheckedCreateWithoutUserInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
@@ -634,6 +657,7 @@ export type EmployeeUpdateWithoutUserInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUpdateManyWithoutEmployeeNestedInput
@@ -651,6 +675,7 @@ export type EmployeeUncheckedUpdateWithoutUserInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -668,6 +693,7 @@ export type EmployeeCreateWithoutReservationsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimCreateNestedManyWithoutEmployeeInput
@@ -686,6 +712,7 @@ export type EmployeeUncheckedCreateWithoutReservationsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
   claimRequests?: Prisma.ClaimRequestUncheckedCreateNestedManyWithoutEmployeeInput
@@ -718,6 +745,7 @@ export type EmployeeUpdateWithoutReservationsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUpdateManyWithoutEmployeeNestedInput
@@ -736,6 +764,7 @@ export type EmployeeUncheckedUpdateWithoutReservationsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
   claimRequests?: Prisma.ClaimRequestUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -752,6 +781,7 @@ export type EmployeeCreateWithoutBusinessTravelRequestsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimCreateNestedManyWithoutEmployeeInput
@@ -770,6 +800,7 @@ export type EmployeeUncheckedCreateWithoutBusinessTravelRequestsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
   claimRequests?: Prisma.ClaimRequestUncheckedCreateNestedManyWithoutEmployeeInput
@@ -802,6 +833,7 @@ export type EmployeeUpdateWithoutBusinessTravelRequestsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUpdateManyWithoutEmployeeNestedInput
@@ -820,6 +852,7 @@ export type EmployeeUncheckedUpdateWithoutBusinessTravelRequestsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
   claimRequests?: Prisma.ClaimRequestUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -836,6 +869,7 @@ export type EmployeeCreateWithoutClaimsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
@@ -854,6 +888,7 @@ export type EmployeeUncheckedCreateWithoutClaimsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
   claimRequests?: Prisma.ClaimRequestUncheckedCreateNestedManyWithoutEmployeeInput
@@ -886,6 +921,7 @@ export type EmployeeUpdateWithoutClaimsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
@@ -904,6 +940,7 @@ export type EmployeeUncheckedUpdateWithoutClaimsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
   claimRequests?: Prisma.ClaimRequestUncheckedUpdateManyWithoutEmployeeNestedInput
@@ -920,6 +957,7 @@ export type EmployeeCreateWithoutClaimRequestsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionCreateNestedManyWithoutEmployeeInput
   user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
@@ -938,6 +976,7 @@ export type EmployeeUncheckedCreateWithoutClaimRequestsInput = {
   joinDate?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
+  inspection?: Prisma.InspectionUncheckedCreateNestedManyWithoutEmployeeInput
   reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
   claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
@@ -970,6 +1009,7 @@ export type EmployeeUpdateWithoutClaimRequestsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUpdateManyWithoutEmployeeNestedInput
   user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
@@ -988,9 +1028,98 @@ export type EmployeeUncheckedUpdateWithoutClaimRequestsInput = {
   joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  inspection?: Prisma.InspectionUncheckedUpdateManyWithoutEmployeeNestedInput
   reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
   businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
   claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
+}
+
+export type EmployeeCreateWithoutInspectionInput = {
+  id?: string
+  employeeCode: string
+  fullName: string
+  phone?: string | null
+  department?: string | null
+  position?: string | null
+  workLocation?: string | null
+  joinDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user?: Prisma.UserCreateNestedOneWithoutEmployeeInput
+  reservations?: Prisma.VehicleReservationCreateNestedManyWithoutEmployeeInput
+  businessTravelRequests?: Prisma.BusinessTravelRequestCreateNestedManyWithoutEmployeeInput
+  claims?: Prisma.ClaimCreateNestedManyWithoutEmployeeInput
+  claimRequests?: Prisma.ClaimRequestCreateNestedManyWithoutEmployeeInput
+}
+
+export type EmployeeUncheckedCreateWithoutInspectionInput = {
+  id?: string
+  userId?: string | null
+  employeeCode: string
+  fullName: string
+  phone?: string | null
+  department?: string | null
+  position?: string | null
+  workLocation?: string | null
+  joinDate?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  reservations?: Prisma.VehicleReservationUncheckedCreateNestedManyWithoutEmployeeInput
+  businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedCreateNestedManyWithoutEmployeeInput
+  claims?: Prisma.ClaimUncheckedCreateNestedManyWithoutEmployeeInput
+  claimRequests?: Prisma.ClaimRequestUncheckedCreateNestedManyWithoutEmployeeInput
+}
+
+export type EmployeeCreateOrConnectWithoutInspectionInput = {
+  where: Prisma.EmployeeWhereUniqueInput
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutInspectionInput, Prisma.EmployeeUncheckedCreateWithoutInspectionInput>
+}
+
+export type EmployeeUpsertWithoutInspectionInput = {
+  update: Prisma.XOR<Prisma.EmployeeUpdateWithoutInspectionInput, Prisma.EmployeeUncheckedUpdateWithoutInspectionInput>
+  create: Prisma.XOR<Prisma.EmployeeCreateWithoutInspectionInput, Prisma.EmployeeUncheckedCreateWithoutInspectionInput>
+  where?: Prisma.EmployeeWhereInput
+}
+
+export type EmployeeUpdateToOneWithWhereWithoutInspectionInput = {
+  where?: Prisma.EmployeeWhereInput
+  data: Prisma.XOR<Prisma.EmployeeUpdateWithoutInspectionInput, Prisma.EmployeeUncheckedUpdateWithoutInspectionInput>
+}
+
+export type EmployeeUpdateWithoutInspectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneWithoutEmployeeNestedInput
+  reservations?: Prisma.VehicleReservationUpdateManyWithoutEmployeeNestedInput
+  businessTravelRequests?: Prisma.BusinessTravelRequestUpdateManyWithoutEmployeeNestedInput
+  claims?: Prisma.ClaimUpdateManyWithoutEmployeeNestedInput
+  claimRequests?: Prisma.ClaimRequestUpdateManyWithoutEmployeeNestedInput
+}
+
+export type EmployeeUncheckedUpdateWithoutInspectionInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  employeeCode?: Prisma.StringFieldUpdateOperationsInput | string
+  fullName?: Prisma.StringFieldUpdateOperationsInput | string
+  phone?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  department?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  position?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  workLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  joinDate?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  reservations?: Prisma.VehicleReservationUncheckedUpdateManyWithoutEmployeeNestedInput
+  businessTravelRequests?: Prisma.BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeNestedInput
+  claims?: Prisma.ClaimUncheckedUpdateManyWithoutEmployeeNestedInput
+  claimRequests?: Prisma.ClaimRequestUncheckedUpdateManyWithoutEmployeeNestedInput
 }
 
 
@@ -999,6 +1128,7 @@ export type EmployeeUncheckedUpdateWithoutClaimRequestsInput = {
  */
 
 export type EmployeeCountOutputType = {
+  inspection: number
   reservations: number
   businessTravelRequests: number
   claims: number
@@ -1006,6 +1136,7 @@ export type EmployeeCountOutputType = {
 }
 
 export type EmployeeCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  inspection?: boolean | EmployeeCountOutputTypeCountInspectionArgs
   reservations?: boolean | EmployeeCountOutputTypeCountReservationsArgs
   businessTravelRequests?: boolean | EmployeeCountOutputTypeCountBusinessTravelRequestsArgs
   claims?: boolean | EmployeeCountOutputTypeCountClaimsArgs
@@ -1020,6 +1151,13 @@ export type EmployeeCountOutputTypeDefaultArgs<ExtArgs extends runtime.Types.Ext
    * Select specific fields to fetch from the EmployeeCountOutputType
    */
   select?: Prisma.EmployeeCountOutputTypeSelect<ExtArgs> | null
+}
+
+/**
+ * EmployeeCountOutputType without action
+ */
+export type EmployeeCountOutputTypeCountInspectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.InspectionWhereInput
 }
 
 /**
@@ -1063,6 +1201,7 @@ export type EmployeeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs
   joinDate?: boolean
   createdAt?: boolean
   updatedAt?: boolean
+  inspection?: boolean | Prisma.Employee$inspectionArgs<ExtArgs>
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
   reservations?: boolean | Prisma.Employee$reservationsArgs<ExtArgs>
   businessTravelRequests?: boolean | Prisma.Employee$businessTravelRequestsArgs<ExtArgs>
@@ -1117,6 +1256,7 @@ export type EmployeeSelectScalar = {
 
 export type EmployeeOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "userId" | "employeeCode" | "fullName" | "phone" | "department" | "position" | "workLocation" | "joinDate" | "createdAt" | "updatedAt", ExtArgs["result"]["employee"]>
 export type EmployeeInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  inspection?: boolean | Prisma.Employee$inspectionArgs<ExtArgs>
   user?: boolean | Prisma.Employee$userArgs<ExtArgs>
   reservations?: boolean | Prisma.Employee$reservationsArgs<ExtArgs>
   businessTravelRequests?: boolean | Prisma.Employee$businessTravelRequestsArgs<ExtArgs>
@@ -1134,6 +1274,7 @@ export type EmployeeIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Ext
 export type $EmployeePayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "Employee"
   objects: {
+    inspection: Prisma.$InspectionPayload<ExtArgs>[]
     user: Prisma.$UserPayload<ExtArgs> | null
     reservations: Prisma.$VehicleReservationPayload<ExtArgs>[]
     businessTravelRequests: Prisma.$BusinessTravelRequestPayload<ExtArgs>[]
@@ -1546,6 +1687,7 @@ readonly fields: EmployeeFieldRefs;
  */
 export interface Prisma__EmployeeClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
+  inspection<T extends Prisma.Employee$inspectionArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$inspectionArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$InspectionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   user<T extends Prisma.Employee$userArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$userArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   reservations<T extends Prisma.Employee$reservationsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$reservationsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$VehicleReservationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   businessTravelRequests<T extends Prisma.Employee$businessTravelRequestsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.Employee$businessTravelRequestsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$BusinessTravelRequestPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -1989,6 +2131,30 @@ export type EmployeeDeleteManyArgs<ExtArgs extends runtime.Types.Extensions.Inte
    * Limit how many Employees to delete.
    */
   limit?: number
+}
+
+/**
+ * Employee.inspection
+ */
+export type Employee$inspectionArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the Inspection
+   */
+  select?: Prisma.InspectionSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the Inspection
+   */
+  omit?: Prisma.InspectionOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.InspectionInclude<ExtArgs> | null
+  where?: Prisma.InspectionWhereInput
+  orderBy?: Prisma.InspectionOrderByWithRelationInput | Prisma.InspectionOrderByWithRelationInput[]
+  cursor?: Prisma.InspectionWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.InspectionScalarFieldEnum | Prisma.InspectionScalarFieldEnum[]
 }
 
 /**

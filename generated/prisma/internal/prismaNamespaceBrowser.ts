@@ -60,7 +60,10 @@ export const ModelName = {
   BusinessTravelFacility: 'BusinessTravelFacility',
   Claim: 'Claim',
   ClaimRequest: 'ClaimRequest',
-  ClaimRequestReview: 'ClaimRequestReview'
+  ClaimRequestReview: 'ClaimRequestReview',
+  Inspection: 'Inspection',
+  InspectionItem: 'InspectionItem',
+  InspectionTemplate: 'InspectionTemplate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -246,6 +249,48 @@ export const ClaimRequestReviewScalarFieldEnum = {
 } as const
 
 export type ClaimRequestReviewScalarFieldEnum = (typeof ClaimRequestReviewScalarFieldEnum)[keyof typeof ClaimRequestReviewScalarFieldEnum]
+
+
+export const InspectionScalarFieldEnum = {
+  id: 'id',
+  reservationId: 'reservationId',
+  employeeId: 'employeeId',
+  vehicleId: 'vehicleId',
+  photoPath: 'photoPath',
+  status: 'status',
+  notes: 'notes',
+  inspectedAt: 'inspectedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionScalarFieldEnum = (typeof InspectionScalarFieldEnum)[keyof typeof InspectionScalarFieldEnum]
+
+
+export const InspectionItemScalarFieldEnum = {
+  id: 'id',
+  inspectionId: 'inspectionId',
+  templateId: 'templateId',
+  condition: 'condition',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionItemScalarFieldEnum = (typeof InspectionItemScalarFieldEnum)[keyof typeof InspectionItemScalarFieldEnum]
+
+
+export const InspectionTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionTemplateScalarFieldEnum = (typeof InspectionTemplateScalarFieldEnum)[keyof typeof InspectionTemplateScalarFieldEnum]
 
 
 export const SortOrder = {

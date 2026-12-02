@@ -406,7 +406,10 @@ export const ModelName = {
   BusinessTravelFacility: 'BusinessTravelFacility',
   Claim: 'Claim',
   ClaimRequest: 'ClaimRequest',
-  ClaimRequestReview: 'ClaimRequestReview'
+  ClaimRequestReview: 'ClaimRequestReview',
+  Inspection: 'Inspection',
+  InspectionItem: 'InspectionItem',
+  InspectionTemplate: 'InspectionTemplate'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -422,7 +425,7 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
     omit: GlobalOmitOptions
   }
   meta: {
-    modelProps: "user" | "employee" | "vehicle" | "driver" | "vehicleReservation" | "businessTravelRequest" | "businessTravelFacility" | "claim" | "claimRequest" | "claimRequestReview"
+    modelProps: "user" | "employee" | "vehicle" | "driver" | "vehicleReservation" | "businessTravelRequest" | "businessTravelFacility" | "claim" | "claimRequest" | "claimRequestReview" | "inspection" | "inspectionItem" | "inspectionTemplate"
     txIsolationLevel: TransactionIsolationLevel
   }
   model: {
@@ -1166,6 +1169,228 @@ export type TypeMap<ExtArgs extends runtime.Types.Extensions.InternalArgs = runt
         }
       }
     }
+    Inspection: {
+      payload: Prisma.$InspectionPayload<ExtArgs>
+      fields: Prisma.InspectionFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InspectionFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InspectionFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        findFirst: {
+          args: Prisma.InspectionFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InspectionFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        findMany: {
+          args: Prisma.InspectionFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>[]
+        }
+        create: {
+          args: Prisma.InspectionCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        createMany: {
+          args: Prisma.InspectionCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InspectionCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>[]
+        }
+        delete: {
+          args: Prisma.InspectionDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        update: {
+          args: Prisma.InspectionUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        deleteMany: {
+          args: Prisma.InspectionDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InspectionUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InspectionUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>[]
+        }
+        upsert: {
+          args: Prisma.InspectionUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionPayload>
+        }
+        aggregate: {
+          args: Prisma.InspectionAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInspection>
+        }
+        groupBy: {
+          args: Prisma.InspectionGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InspectionCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionCountAggregateOutputType> | number
+        }
+      }
+    }
+    InspectionItem: {
+      payload: Prisma.$InspectionItemPayload<ExtArgs>
+      fields: Prisma.InspectionItemFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InspectionItemFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InspectionItemFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        findFirst: {
+          args: Prisma.InspectionItemFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InspectionItemFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        findMany: {
+          args: Prisma.InspectionItemFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>[]
+        }
+        create: {
+          args: Prisma.InspectionItemCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        createMany: {
+          args: Prisma.InspectionItemCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InspectionItemCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>[]
+        }
+        delete: {
+          args: Prisma.InspectionItemDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        update: {
+          args: Prisma.InspectionItemUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        deleteMany: {
+          args: Prisma.InspectionItemDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InspectionItemUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InspectionItemUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>[]
+        }
+        upsert: {
+          args: Prisma.InspectionItemUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionItemPayload>
+        }
+        aggregate: {
+          args: Prisma.InspectionItemAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInspectionItem>
+        }
+        groupBy: {
+          args: Prisma.InspectionItemGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionItemGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InspectionItemCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionItemCountAggregateOutputType> | number
+        }
+      }
+    }
+    InspectionTemplate: {
+      payload: Prisma.$InspectionTemplatePayload<ExtArgs>
+      fields: Prisma.InspectionTemplateFieldRefs
+      operations: {
+        findUnique: {
+          args: Prisma.InspectionTemplateFindUniqueArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload> | null
+        }
+        findUniqueOrThrow: {
+          args: Prisma.InspectionTemplateFindUniqueOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        findFirst: {
+          args: Prisma.InspectionTemplateFindFirstArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload> | null
+        }
+        findFirstOrThrow: {
+          args: Prisma.InspectionTemplateFindFirstOrThrowArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        findMany: {
+          args: Prisma.InspectionTemplateFindManyArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>[]
+        }
+        create: {
+          args: Prisma.InspectionTemplateCreateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        createMany: {
+          args: Prisma.InspectionTemplateCreateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        createManyAndReturn: {
+          args: Prisma.InspectionTemplateCreateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>[]
+        }
+        delete: {
+          args: Prisma.InspectionTemplateDeleteArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        update: {
+          args: Prisma.InspectionTemplateUpdateArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        deleteMany: {
+          args: Prisma.InspectionTemplateDeleteManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateMany: {
+          args: Prisma.InspectionTemplateUpdateManyArgs<ExtArgs>
+          result: BatchPayload
+        }
+        updateManyAndReturn: {
+          args: Prisma.InspectionTemplateUpdateManyAndReturnArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>[]
+        }
+        upsert: {
+          args: Prisma.InspectionTemplateUpsertArgs<ExtArgs>
+          result: runtime.Types.Utils.PayloadToResult<Prisma.$InspectionTemplatePayload>
+        }
+        aggregate: {
+          args: Prisma.InspectionTemplateAggregateArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.AggregateInspectionTemplate>
+        }
+        groupBy: {
+          args: Prisma.InspectionTemplateGroupByArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionTemplateGroupByOutputType>[]
+        }
+        count: {
+          args: Prisma.InspectionTemplateCountArgs<ExtArgs>
+          result: runtime.Types.Utils.Optional<Prisma.InspectionTemplateCountAggregateOutputType> | number
+        }
+      }
+    }
   }
 } & {
   other: {
@@ -1372,6 +1597,48 @@ export const ClaimRequestReviewScalarFieldEnum = {
 } as const
 
 export type ClaimRequestReviewScalarFieldEnum = (typeof ClaimRequestReviewScalarFieldEnum)[keyof typeof ClaimRequestReviewScalarFieldEnum]
+
+
+export const InspectionScalarFieldEnum = {
+  id: 'id',
+  reservationId: 'reservationId',
+  employeeId: 'employeeId',
+  vehicleId: 'vehicleId',
+  photoPath: 'photoPath',
+  status: 'status',
+  notes: 'notes',
+  inspectedAt: 'inspectedAt',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionScalarFieldEnum = (typeof InspectionScalarFieldEnum)[keyof typeof InspectionScalarFieldEnum]
+
+
+export const InspectionItemScalarFieldEnum = {
+  id: 'id',
+  inspectionId: 'inspectionId',
+  templateId: 'templateId',
+  condition: 'condition',
+  notes: 'notes',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionItemScalarFieldEnum = (typeof InspectionItemScalarFieldEnum)[keyof typeof InspectionItemScalarFieldEnum]
+
+
+export const InspectionTemplateScalarFieldEnum = {
+  id: 'id',
+  name: 'name',
+  description: 'description',
+  isActive: 'isActive',
+  sortOrder: 'sortOrder',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type InspectionTemplateScalarFieldEnum = (typeof InspectionTemplateScalarFieldEnum)[keyof typeof InspectionTemplateScalarFieldEnum]
 
 
 export const SortOrder = {
@@ -1629,6 +1896,41 @@ export type ListEnumClaimReviewDecisionFieldRefInput<$PrismaModel> = FieldRefInp
 
 
 /**
+ * Reference to a field of type 'InspectionStatus'
+ */
+export type EnumInspectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InspectionStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'InspectionStatus[]'
+ */
+export type ListEnumInspectionStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InspectionStatus[]'>
+    
+
+
+/**
+ * Reference to a field of type 'InspectionCondition'
+ */
+export type EnumInspectionConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InspectionCondition'>
+    
+
+
+/**
+ * Reference to a field of type 'InspectionCondition[]'
+ */
+export type ListEnumInspectionConditionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'InspectionCondition[]'>
+    
+
+
+/**
+ * Reference to a field of type 'Boolean'
+ */
+export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
  * Reference to a field of type 'Float'
  */
 export type FloatFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Float'>
@@ -1802,6 +2104,9 @@ export type GlobalOmitConfig = {
   claim?: Prisma.ClaimOmit
   claimRequest?: Prisma.ClaimRequestOmit
   claimRequestReview?: Prisma.ClaimRequestReviewOmit
+  inspection?: Prisma.InspectionOmit
+  inspectionItem?: Prisma.InspectionItemOmit
+  inspectionTemplate?: Prisma.InspectionTemplateOmit
 }
 
 /* Types for Logging */
