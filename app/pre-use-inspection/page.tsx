@@ -308,7 +308,13 @@ async function handleSubmit(
     required
     className="w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
   >
-    <option value="">Select reservation</option>
+    <option value="">
+      {loading
+        ? "Memuat reservasi..."
+        : reservations.length === 0
+          ? "Tidak ada reservasi disetujui yang perlu diinspeksi"
+          : "Pilih reservasi"}
+    </option>
 
     {reservations.map((reservation) => (
       <option key={reservation.id} value={reservation.id}>
