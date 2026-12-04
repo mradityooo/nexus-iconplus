@@ -332,30 +332,32 @@ const result: InspectionResult | "" = !allChecked
             </p>
           </section>
 
-        <div className="mb-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
-          <button
-            type="button"
-            onClick={() => changeInspectionType("PRE_USE")}
-            className={`rounded-lg px-3 py-2 text-[11px] font-semibold ${
-              inspectionType === "PRE_USE"
-                ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            Sebelum Berangkat
-          </button>
+        <div className="mb-3 rounded-full bg-[#DEDEDE] p-1">
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              onClick={() => changeInspectionType("PRE_USE")}
+              className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                inspectionType === "PRE_USE"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-700 hover:bg-white/40"
+              }`}
+            >
+              Sebelum Berangkat
+            </button>
 
-          <button
-            type="button"
-            onClick={() => changeInspectionType("POST_RETURN")}
-            className={`rounded-lg px-3 py-2 text-[11px] font-semibold ${
-              inspectionType === "POST_RETURN"
-                ? "bg-white text-slate-900 shadow-sm"
-                : "text-slate-500"
-            }`}
-          >
-            Pengembalian
-          </button>
+            <button
+              type="button"
+              onClick={() => changeInspectionType("POST_RETURN")}
+              className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                inspectionType === "POST_RETURN"
+                  ? "bg-white text-slate-900 shadow-sm"
+                  : "text-slate-700 hover:bg-white/40"
+              }`}
+            >
+              Pengembalian
+            </button>
+          </div>
         </div>
 
         <div className="mb-3">
