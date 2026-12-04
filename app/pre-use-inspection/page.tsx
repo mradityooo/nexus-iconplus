@@ -44,6 +44,7 @@ type InspectionCondition =
   | "NOT_APPLICABLE";
 
 type InspectionResult = "fit" | "not-fit";
+type InspectionType = "PRE_USE" | "POST_RETURN";
 
 export default function PreUseInspectionPage() {
  const [reservations, setReservations] = useState<Reservation[]>([]);
@@ -62,7 +63,7 @@ export default function PreUseInspectionPage() {
   const [loading, setLoading] = useState(true);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState(false);
+  // const [success, setSuccess] = useState(false);
   const [showConfirmation, setShowConfirmation] = useState(false);
   const [photo, setPhoto] = useState<File | null>(null);
   const [photoPreview, setPhotoPreview] = useState("");
@@ -76,6 +77,7 @@ const plate = selectedReservation?.vehicle.plateNumber ?? "";
 
 const completedCount = Object.keys(conditions).length;
 const allChecked = templates.length > 0 && completedCount === templates.length;
+const [inspectionType, setInspectionType] = useState<InspectionType>("PRE_USE");
 
 useEffect(() => {
   async function loadInspectionData() {
@@ -86,7 +88,7 @@ useEffect(() => {
 
       const [reservationResponse, templateResponse] =
         await Promise.all([
-          fetch("/api/inspections"),
+          fetch(`/api/inspections?type=${inspectionType}`),
           fetch("/api/inspection-templates"),
         ]);
 
@@ -99,32 +101,43 @@ useEffect(() => {
         );
       }
 
-      if (!templateResponse.ok) {
-        throw new Error(
-          templateResult.message || "Gagal mengambil checklist"
-        );
-      }
-
-      const reservationData: Reservation[] = reservationResult.data;
-      const templateData: InspectionTemplate[] = templateResult.data;
-
-      setReservations(reservationData);
-      setTemplates(templateData);
-
-      if (reservationData.length > 0) {
-        setSelectedReservationId(reservationData[0].id);
-      }
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "Gagal memuat data inspeksi"
+    if (!templateResponse.ok) {
+      throw new Error(
+        templateResult.message || "Gagal mengambil checklist"
       );
-    } finally {
-      setLoading(false);
     }
-  }
 
+    const templateData: InspectionTemplate[] = Array.isArray(templateResult.data)
+      ? templateResult.data
+      : [];
+
+    setTemplates(templateData);
+
+    if (!reservationResponse.ok) {
+      throw new Error(
+        reservationResult.message || "Gagal mengambil reservasi"
+      );
+    }
+
+    const reservationData: Reservation[] = Array.isArray(reservationResult.data)
+      ? reservationResult.data
+      : [];
+
+    setReservations(reservationData);
+    setSelectedReservationId(reservationData[0]?.id ?? "");
+    setConditions({});
+    setNotes("");
+
+        } catch (err) {
+          setError(
+            err instanceof Error ? err.message : "Gagal memuat data inspeksi"
+          );
+        } finally {
+          setLoading(false);
+        }
+      }
   loadInspectionData();
-}, []);
+}, [inspectionType]);
 
 const result: InspectionResult | "" = !allChecked
   ? ""
@@ -133,123 +146,146 @@ const result: InspectionResult | "" = !allChecked
       )
     ? "not-fit"
     : "fit";
+  
+    function resetInspectionFields() {
+    setConditions({});
+    setNotes("");
+    setOdometer("");
+    setPhoto(null);
 
+    if (photoPreview) {
+      URL.revokeObjectURL(photoPreview);
+    }
+
+    setPhotoPreview("");
+    setError("");
+    setShowConfirmation(false);
+  }
+
+  function changeInspectionType(type: InspectionType) {
+  resetInspectionFields();
+  setSelectedReservationId("");
+  setInspectionType(type);
+  }
 
   function handlePhotoChange(
-    event: React.ChangeEvent<HTMLInputElement>
-  ) {
-    const file = event.target.files?.[0];
-
-    if (!file) return;
-
-    if (!file.type.startsWith("image/")) {
-      setError("File harus berupa gambar.");
-      event.target.value = "";
-      return;
-    }
-
-    if (file.size > 5 * 1024 * 1024) {
-      setError("Ukuran foto maksimal 5 MB.");
-      event.target.value = "";
-      return;
-    }
-
-    if (photoPreview) URL.revokeObjectURL(photoPreview);
-
-    setPhoto(file);
-    setPhotoPreview(URL.createObjectURL(file));
-    setError("");
-  }
-
-async function handleSubmit(
-  event: React.FormEvent<HTMLFormElement>
+  event: React.ChangeEvent<HTMLInputElement>
 ) {
-  event.preventDefault();
+  const file = event.target.files?.[0];
 
-  if (!selectedReservationId) {
-    setError("Pilih reservasi kendaraan terlebih dahulu.");
+  if (!file) return;
+
+  if (!file.type.startsWith("image/")) {
+    setError("File harus berupa gambar.");
+    event.target.value = "";
     return;
   }
 
-  if (!inspectionDate || !odometer || Number(odometer) < 0) {
-    setError("Lengkapi tanggal inspeksi dan odometer.");
+  if (file.size > 5 * 1024 * 1024) {
+    setError("Ukuran foto maksimal 5 MB.");
+    event.target.value = "";
     return;
   }
 
-  if (!allChecked) {
-    setError("Lengkapi semua checklist sebelum submit.");
-    return;
+  if (photoPreview) {
+    URL.revokeObjectURL(photoPreview);
   }
 
-  if (result === "not-fit" && !notes.trim()) {
-    setError("Catatan wajib diisi jika kendaraan membutuhkan perhatian.");
-    return;
+  setPhoto(file);
+  setPhotoPreview(URL.createObjectURL(file));
+  setError("");
   }
 
-  try {
-    setSubmitting(true);
-    setError("");
+  async function handleSubmit(
+    event: React.FormEvent<HTMLFormElement>
+  ) {
+    event.preventDefault();
 
-    const inspectionNotes = [
-      `Odometer: ${Number(odometer).toLocaleString("id-ID")} KM`,
-      `Inspection Date: ${inspectionDate}`,
-      notes.trim() ? `Catatan: ${notes.trim()}` : "",
-    ]
-      .filter(Boolean)
-      .join("\n");
-
-    const response = await fetch("/api/inspections", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        reservationId: selectedReservationId,
-        notes: inspectionNotes,
-        items: templates.map((item) => ({
-          templateId: item.id,
-          condition: conditions[item.id],
-        })),
-      }),
-    });
-
-    const data = await response.json();
-
-    if (!response.ok) {
-      throw new Error(data.message || "Gagal menyimpan inspeksi.");
+    if (!selectedReservationId) {
+      setError("Pilih reservasi kendaraan terlebih dahulu.");
+      return;
     }
 
-    const inspectionId = data.data.id;
-    if (photo) {
-      const formData = new FormData();
-      formData.append("photo", photo);
+    if (!inspectionDate || !odometer || Number(odometer) < 0) {
+      setError("Lengkapi tanggal inspeksi dan odometer.");
+      return;
+    }
 
-      const photoResponse = await fetch(
-        `/api/inspections/${inspectionId}/photo`,
-        {
-          method: "POST",
-          body: formData,
-        }
-      );
+    if (!allChecked) {
+      setError("Lengkapi semua checklist sebelum submit.");
+      return;
+    }
 
-      const photoResult = await photoResponse.json();
+    if (result === "not-fit" && !notes.trim()) {
+      setError("Catatan wajib diisi jika kendaraan membutuhkan perhatian.");
+      return;
+    }
 
-      if (!photoResponse.ok) {
-        throw new Error(
-          photoResult.message || "Gagal mengunggah foto inspeksi."
-        );
+    try {
+      setSubmitting(true);
+      setError("");
+
+      const inspectionNotes = [
+        `Odometer: ${Number(odometer).toLocaleString("id-ID")} KM`,
+        `Inspection Date: ${inspectionDate}`,
+        notes.trim() ? `Catatan: ${notes.trim()}` : "",
+      ]
+        .filter(Boolean)
+        .join("\n");
+
+      const response = await fetch("/api/inspections", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          reservationId: selectedReservationId,
+          type: inspectionType,
+          notes: inspectionNotes,
+          items: templates.map((item) => ({
+            templateId: item.id,
+            condition: conditions[item.id],
+          })),
+        }),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Gagal menyimpan inspeksi.");
       }
-    }
 
-    setShowConfirmation(true);
-  } catch (err) {
-    setError(
-      err instanceof Error ? err.message : "Terjadi kesalahan."
-    );
-  } finally {
-    setSubmitting(false);
+      const inspectionId = data.data.id;
+      if (photo) {
+        const formData = new FormData();
+        formData.append("photo", photo);
+
+        const photoResponse = await fetch(
+          `/api/inspections/${inspectionId}/photo`,
+          {
+            method: "POST",
+            body: formData,
+          }
+        );
+
+        const photoResult = await photoResponse.json();
+
+        if (!photoResponse.ok) {
+          throw new Error(
+            photoResult.message || "Gagal mengunggah foto inspeksi."
+          );
+        }
+      }
+
+      setShowConfirmation(true);
+    } catch (err) {
+      setError(
+        err instanceof Error ? err.message : "Terjadi kesalahan."
+      );
+    } finally {
+      setSubmitting(false);
+    }
   }
-}
 
   return (
     <main
@@ -285,45 +321,76 @@ async function handleSubmit(
               Operational Services
             </p>
             <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-              Pre-Use Inspection
+            {inspectionType === "PRE_USE"
+              ? "Pre-Use Inspection"
+              : "Vehicle Return Inspection"}
             </h1>
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-black">
-              Complete the vehicle checklist before starting your trip.
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
+              {inspectionType === "PRE_USE"
+                ? "Periksa kondisi kendaraan sebelum memulai perjalanan."
+                : "Periksa kondisi kendaraan dan catat odometer saat kendaraan dikembalikan."}
             </p>
           </section>
 
-<div className="mb-3">
-  <label className="mb-1 block text-[10px] font-bold text-slate-800">
-    Approved Reservation
-  </label>
+        <div className="mb-3 grid grid-cols-2 gap-2 rounded-xl bg-slate-100 p-1">
+          <button
+            type="button"
+            onClick={() => changeInspectionType("PRE_USE")}
+            className={`rounded-lg px-3 py-2 text-[11px] font-semibold ${
+              inspectionType === "PRE_USE"
+                ? "bg-white text-slate-900 shadow-sm"
+                : "text-slate-500"
+            }`}
+          >
+            Sebelum Berangkat
+          </button>
 
-  <select
-    value={selectedReservationId}
-    onChange={(e) => {
-      setSelectedReservationId(e.target.value);
-      setConditions({});
-      setNotes("");
-      setError("");
-    }}
-    disabled={loading || reservations.length === 0}
-    required
-    className="w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
-  >
-    <option value="">
-      {loading
-        ? "Memuat reservasi..."
-        : reservations.length === 0
-          ? "Tidak ada reservasi disetujui yang perlu diinspeksi"
-          : "Pilih reservasi"}
-    </option>
+          <button
+            type="button"
+            onClick={() => changeInspectionType("POST_RETURN")}
+            className={`rounded-lg px-3 py-2 text-[11px] font-semibold ${
+              inspectionType === "POST_RETURN"
+                ? "bg-white text-slate-900 shadow-sm"
+                : "text-slate-500"
+            }`}
+          >
+            Pengembalian
+          </button>
+        </div>
 
-    {reservations.map((reservation) => (
-      <option key={reservation.id} value={reservation.id}>
-        {reservation.vehicle.name} - {reservation.vehicle.plateNumber}
-      </option>
-    ))}
-  </select>
-</div>
+        <div className="mb-3">
+          <label className="mb-1 block text-[10px] font-bold text-slate-800">
+            Approved Reservation
+          </label>
+
+          <select
+            value={selectedReservationId}
+            onChange={(e) => {
+              resetInspectionFields();
+              setSelectedReservationId(e.target.value);
+              setConditions({});
+              setNotes("");
+              setError("");
+            }}
+            disabled={loading || reservations.length === 0}
+            required
+            className="w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
+          >
+            <option value="">
+              {loading
+                ? "Memuat reservasi..."
+                : reservations.length === 0
+                  ? "Tidak ada reservasi disetujui yang perlu diinspeksi"
+                  : "Pilih reservasi"}
+            </option>
+
+            {reservations.map((reservation) => (
+              <option key={reservation.id} value={reservation.id}>
+                {reservation.vehicle.name} - {reservation.vehicle.plateNumber}
+              </option>
+            ))}
+          </select>
+        </div>
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Vehicle Information */}
@@ -338,7 +405,7 @@ async function handleSubmit(
               <div className="mb-3 h-px bg-slate-400" />
 
               <div className="grid grid-cols-2 gap-x-3 gap-y-3">
-                
+
               <div>
                 <label
                   htmlFor="vehicle"
@@ -390,7 +457,9 @@ async function handleSubmit(
                     htmlFor="inspectionDate"
                     className="mb-1 block text-[10px] font-bold text-slate-800"
                   >
-                    Inspection Date
+                    {inspectionType === "PRE_USE"
+                    ? "Inspection Date"
+                    : "Return Inspection Date"}
                   </label>
                   <input
                     id="inspectionDate"
@@ -407,7 +476,9 @@ async function handleSubmit(
                     htmlFor="odometer"
                     className="mb-1 block text-[10px] font-bold text-slate-800"
                   >
-                    Odometer
+                    {inspectionType === "PRE_USE"
+                    ? "Odometer Awal"
+                    : "Odometer Akhir"}
                   </label>
                   <div className="relative">
                     <Gauge
@@ -429,77 +500,77 @@ async function handleSubmit(
               </div>
             </section>
 
-{/* Vehicle Checklist */}
-<section className="rounded-lg border border-slate-200/60 bg-[#DCDCDC] px-4 py-3.5">
-  <div className="mb-2 flex items-center justify-between gap-2">
-    <h2 className="text-xs font-bold text-slate-900">
-      Vehicle Checklist
-    </h2>
+            {/* Vehicle Checklist */}
+            <section className="rounded-lg border border-slate-200/60 bg-[#DCDCDC] px-4 py-3.5">
+              <div className="mb-2 flex items-center justify-between gap-2">
+                <h2 className="text-xs font-bold text-slate-900">
+                  Vehicle Checklist
+                </h2>
 
-    <span className="text-[10px] font-medium text-slate-600">
-      {completedCount}/{templates.length} Checked
-    </span>
-  </div>
+                <span className="text-[10px] font-medium text-slate-600">
+                  {completedCount}/{templates.length} Checked
+                </span>
+              </div>
 
-  <div className="mb-4 h-px bg-slate-400" />
+              <div className="mb-4 h-px bg-slate-400" />
 
-  {loading ? (
-    <p className="py-4 text-center text-[10px] text-slate-500">
-      Loading checklist...
-    </p>
-  ) : templates.length === 0 ? (
-    <p className="py-4 text-center text-[10px] text-slate-500">
-      Checklist belum tersedia.
-    </p>
-  ) : (
-    <div className="space-y-3">
-      {templates.map((item) => (
-      <div key={item.id} className="rounded-md bg-white/70 px-3 py-3">
-        <p className="text-[10px] font-bold text-slate-900">
-          {item.name}
-        </p>
+              {loading ? (
+                <p className="py-4 text-center text-[10px] text-slate-500">
+                  Loading checklist...
+                </p>
+              ) : templates.length === 0 ? (
+                <p className="py-4 text-center text-[10px] text-slate-500">
+                  Checklist belum tersedia.
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {templates.map((item) => (
+                  <div key={item.id} className="rounded-md bg-white/70 px-3 py-3">
+                    <p className="text-[10px] font-bold text-slate-900">
+                      {item.name}
+                    </p>
 
-        <p className="mt-0 text-[9px] leading-4 text-slate-600">
-          {item.description}
-        </p>
+                    <p className="mt-0 text-[9px] leading-4 text-slate-600">
+                      {item.description}
+                    </p>
 
-          <select
-            value={conditions[item.id] ?? ""}
-            onChange={(e) => {
-              const value = e.target.value as InspectionCondition;
+                      <select
+                        value={conditions[item.id] ?? ""}
+                        onChange={(e) => {
+                          const value = e.target.value as InspectionCondition;
 
-              setConditions((previous) => ({
-                ...previous,
-                [item.id]: value,
-              }));
+                          setConditions((previous) => ({
+                            ...previous,
+                            [item.id]: value,
+                          }));
 
-              setError("");
-            }}
-            className="mt-2 w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
-          >
-            <option value="">Select condition</option>
-            <option value="GOOD">Good</option>
-            <option value="NEEDS_ATTENTION">Needs Attention</option>
-            <option value="NOT_APPLICABLE">Not Applicable</option>
-          </select>
-        </div>
-      ))}
-    </div>
-  )}
+                          setError("");
+                        }}
+                        className="mt-2 w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
+                      >
+                        <option value="">Select condition</option>
+                        <option value="GOOD">Good</option>
+                        <option value="NEEDS_ATTENTION">Needs Attention</option>
+                        <option value="NOT_APPLICABLE">Not Applicable</option>
+                      </select>
+                    </div>
+                  ))}
+                </div>
+              )}
 
-  <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/70">
-    <div
-      className="h-full rounded-full bg-emerald-500 transition-all duration-300"
-      style={{
-        width: `${
-          templates.length > 0
-            ? (completedCount / templates.length) * 100
-            : 0
-        }%`,
-      }}
-    />
-  </div>
-</section>
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/70">
+                <div
+                  className="h-full rounded-full bg-emerald-500 transition-all duration-300"
+                  style={{
+                    width: `${
+                      templates.length > 0
+                        ? (completedCount / templates.length) * 100
+                        : 0
+                    }%`,
+                  }}
+                />
+              </div>
+            </section>
 
             {/* Inspection Result */}
             <section>
@@ -645,7 +716,11 @@ async function handleSubmit(
             disabled={submitting || loading}
             className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
           >
-            {submitting ? "Submitting..." : "Submit Inspection"}
+          {submitting
+            ? "Submitting..."
+            : inspectionType === "PRE_USE"
+              ? "Submit Pre-Use Inspection"
+              : "Submit Return Inspection"}
             {!submitting && <ChevronRight size={15} />}
           </button>
           </form>
@@ -685,13 +760,15 @@ async function handleSubmit(
               id="inspection-confirmation-title"
               className="mt-4 text-center text-lg font-bold text-slate-900"
             >
-              Inspection Submitted
+            {inspectionType === "PRE_USE"
+              ? "Pre-Use Inspection Submitted"
+              : "Return Inspection Submitted"}
             </h2>
 
-            <p className="mt-2 text-center text-xs leading-5 text-slate-500">
-              Pemeriksaan kendaraan berhasil dikirim dan data inspeksi telah
-              disimpan ke server.
-            </p>
+           {inspectionType === "PRE_USE"
+              ? "Inspeksi sebelum pemakaian berhasil dikirim dan disimpan."
+              : "Inspeksi pengembalian berhasil dikirim. Kendaraan telah dicatat kembali."}
+
 
             <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-3.5 text-xs">
               <div className="flex justify-between gap-3">

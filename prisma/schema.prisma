@@ -18,6 +18,11 @@ enum UserRole {
   ADMIN
 }
 
+enum InspectionType {
+  PRE_USE
+  POST_RETURN
+}
+
 enum AccountStatus {
   ACTIVE
   INACTIVE
@@ -226,7 +231,8 @@ model VehicleReservation {
   driver     Driver?  @relation(fields: [driverId], references: [id], onDelete: Restrict)
   approvedBy User?    @relation("ReservationApprover", fields: [approvedById], references: [id], onDelete: SetNull)
 
-  inspection Inspection?
+  inspections Inspection[]
+  returnedAt DateTime?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -256,7 +262,8 @@ model InspectionTemplate {
 
 model Inspection {
   id            String @id @default(uuid()) @db.Uuid
-  reservationId String @unique @db.Uuid
+  reservationId String @db.Uuid
+  type          InspectionType @default(PRE_USE)
   employeeId    String @db.Uuid
   vehicleId     String @db.Uuid
 
@@ -274,10 +281,11 @@ model Inspection {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([employeeId])
-  @@index([vehicleId])
-  @@index([status])
-  @@map("inspections")
+  @@unique ([reservationId, type])
+  @@index  ([employeeId])
+  @@index  ([vehicleId])
+  @@index  ([status])
+  @@map    ("inspections")
 }
 
 model InspectionItem {
