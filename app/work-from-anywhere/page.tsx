@@ -57,16 +57,16 @@ const formatDate = (
 export default function WorkFromAnywherePage() {
   const { t, language } = useLanguage();
   const messageLabels: Record<string, string> = {
-  submitSuccess: t.wfa.submitSuccess,
-  invalidStartDate: t.wfa.invalidStartDate,
-  invalidEndDate: t.wfa.invalidEndDate,
-  removeSuccess: t.wfa.removeSuccess,
-};
+    submitSuccess: t.wfa.submitSuccess,
+    invalidStartDate: t.wfa.invalidStartDate,
+    invalidEndDate: t.wfa.invalidEndDate,
+    removeSuccess: t.wfa.removeSuccess,
+  };
   const statusLabels: Record<WFARequest["status"], string> = {
-  Pending: t.wfa.pending,
-  Approved: t.wfa.approved,
-  Rejected: t.wfa.rejected,
-};
+    Pending: t.wfa.pending,
+    Approved: t.wfa.approved,
+    Rejected: t.wfa.rejected,
+  };
 
   const [view, setView] = useState<"form" | "list" | "summary">("form");
 
@@ -81,62 +81,62 @@ export default function WorkFromAnywherePage() {
   const [requests, setRequests] = useState<WFARequest[]>([]);
 
 
-useEffect(() => {
-  let cancelled = false;
+  useEffect(() => {
+    let cancelled = false;
 
-  async function loadRequests() {
-    try {
-      const response = await fetch("/api/wfa", {
-        cache: "no-store",
-      });
+    async function loadRequests() {
+      try {
+        const response = await fetch("/api/wfa", {
+          cache: "no-store",
+        });
 
-      if (!response.ok) {
-        throw new Error("Gagal mengambil riwayat WFA");
+        if (!response.ok) {
+          throw new Error("Gagal mengambil riwayat WFA");
+        }
+
+        const data = await response.json();
+
+        const savedRequests: WFARequest[] = data.requests.map(
+          (item: {
+            id: string;
+            workLocation: string;
+            locationDetails: string;
+            startDate: string;
+            endDate: string;
+            reason: string;
+            notes: string | null;
+            status: "PENDING" | "APPROVED" | "REJECTED";
+          }) => ({
+            id: item.id,
+            workLocation: item.workLocation,
+            locationDetails: item.locationDetails,
+            startDate: item.startDate.slice(0, 10),
+            endDate: item.endDate.slice(0, 10),
+            reason: item.reason,
+            notes: item.notes ?? "",
+            status:
+              item.status === "APPROVED"
+                ? "Approved"
+                : item.status === "REJECTED"
+                  ? "Rejected"
+                  : "Pending",
+          })
+        );
+
+        if (!cancelled) {
+          setRequests(savedRequests);
+        }
+      } catch (error) {
+        console.error("GET WFA error:", error);
       }
-
-      const data = await response.json();
-
-      const savedRequests: WFARequest[] = data.requests.map(
-        (item: {
-          id: string;
-          workLocation: string;
-          locationDetails: string;
-          startDate: string;
-          endDate: string;
-          reason: string;
-          notes: string | null;
-          status: "PENDING" | "APPROVED" | "REJECTED";
-        }) => ({
-          id: item.id,
-          workLocation: item.workLocation,
-          locationDetails: item.locationDetails,
-          startDate: item.startDate.slice(0, 10),
-          endDate: item.endDate.slice(0, 10),
-          reason: item.reason,
-          notes: item.notes ?? "",
-          status:
-            item.status === "APPROVED"
-              ? "Approved"
-              : item.status === "REJECTED"
-                ? "Rejected"
-                : "Pending",
-        })
-      );
-
-      if (!cancelled) {
-        setRequests(savedRequests);
-      }
-    } catch (error) {
-      console.error("GET WFA error:", error);
     }
-  }
 
-  void loadRequests();
+    void loadRequests();
 
-  return () => {
-    cancelled = true
-  };
-}, []);
+    return () => {
+      cancelled = true
+    };
+  }, []);
 
 
   const today = new Date().toLocaleDateString("en-CA");
@@ -149,113 +149,117 @@ useEffect(() => {
     (item) => item.status === "Approved"
   ).length;
 
+  const rejectedCount = requests.filter(
+    (item) => item.status === "Rejected"
+  ).length;
+
   const inputClass =
     "h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none transition focus:border-[#0095DA] focus:ring-2 focus:ring-sky-100";
 
   const labelClass =
     "mb-1.5 block text-[11px] font-semibold text-slate-700";
 
-  
-async function addRequest(e: React.FormEvent<HTMLFormElement>) {
-  e.preventDefault();
 
-  if (startDate < today) {
-    setMessage("invalidStartDate");
-    return;
-  }
+  async function addRequest(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
 
-  if (endDate < startDate) {
-    setMessage("invalidEndDate");
-    return;
-  }
+    if (startDate < today) {
+      setMessage("invalidStartDate");
+      return;
+    }
 
-  try {
-    const response = await fetch("/api/wfa", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
+    if (endDate < startDate) {
+      setMessage("invalidEndDate");
+      return;
+    }
+
+    try {
+      const response = await fetch("/api/wfa", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          workLocation,
+          locationDetails: locationDetails.trim(),
+          startDate,
+          endDate,
+          reason: reason.trim(),
+          notes: notes.trim(),
+        }),
+      });
+
+      const result = await response.json();
+
+      if (!response.ok) {
+        alert(result.error || "Gagal menyimpan pengajuan WFA");
+        return;
+      }
+
+      const newRequest: WFARequest = {
+        id: result.request.id,
         workLocation,
         locationDetails: locationDetails.trim(),
         startDate,
         endDate,
         reason: reason.trim(),
         notes: notes.trim(),
-      }),
-    });
+        status: "Pending",
+      };
 
-    const result = await response.json();
-
-    if (!response.ok) {
-      alert(result.error || "Gagal menyimpan pengajuan WFA");
-      return;
+      setRequests((current) => [...current, newRequest]);
+      setMessage("submitSuccess");
+      setSubmitted(false);
+      setView("list");
+    } catch (error) {
+      console.error("POST WFA error:", error);
+      alert("Gagal menghubungi server WFA");
     }
-
-    const newRequest: WFARequest = {
-      id: result.request.id,
-      workLocation,
-      locationDetails: locationDetails.trim(),
-      startDate,
-      endDate,
-      reason: reason.trim(),
-      notes: notes.trim(),
-      status: "Pending",
-    };
-
-    setRequests((current) => [...current, newRequest]);
-    setMessage("submitSuccess");
-    setSubmitted(false);
-    setView("list");
-  } catch (error) {
-    console.error("POST WFA error:", error);
-    alert("Gagal menghubungi server WFA");
   }
-}
 
 
-  
-async function removeRequest(id: string) {
-  const confirmed = window.confirm(
-    language === "id"
-      ? "Yakin ingin menghapus pengajuan WFA ini?"
-      : "Are you sure you want to delete this WFA request?"
-  );
 
-  if (!confirmed) return;
+  async function removeRequest(id: string) {
+    const confirmed = window.confirm(
+      language === "id"
+        ? "Yakin ingin menghapus pengajuan WFA ini?"
+        : "Are you sure you want to delete this WFA request?"
+    );
 
-  try {
-    const response = await fetch(`/api/wfa/${id}`, {
-      method: "DELETE",
-    });
+    if (!confirmed) return;
 
-    const result = await response.json();
+    try {
+      const response = await fetch(`/api/wfa/${id}`, {
+        method: "DELETE",
+      });
 
-    if (!response.ok) {
-      alert(
-        result.error ||
+      const result = await response.json();
+
+      if (!response.ok) {
+        alert(
+          result.error ||
           (language === "id"
             ? "Gagal menghapus pengajuan WFA"
             : "Failed to delete WFA request")
+        );
+        return;
+      }
+
+      setRequests((current) =>
+        current.filter((item) => item.id !== id)
       );
-      return;
+
+      setMessage("removeSuccess");
+    } catch (error) {
+      console.error("DELETE WFA error:", error);
+
+      alert(
+        language === "id"
+          ? "Gagal menghubungi server WFA"
+          : "Failed to connect to WFA server"
+      );
     }
-
-    setRequests((current) =>
-      current.filter((item) => item.id !== id)
-    );
-
-    setMessage("removeSuccess");
-  } catch (error) {
-    console.error("DELETE WFA error:", error);
-
-    alert(
-      language === "id"
-        ? "Gagal menghubungi server WFA"
-        : "Failed to connect to WFA server"
-    );
   }
-}
 
 
   function resetForm() {
@@ -315,7 +319,7 @@ async function removeRequest(id: string) {
           </section>
 
           {/* Statistics */}
-          <section className="mb-6 grid grid-cols-3 gap-2">
+          <section className="mb-6 grid grid-cols-2 gap-2">
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
               <p className="text-[10px] text-slate-500">{t.wfa.totalRequests}</p>
               <p className="mt-1 text-xl font-bold text-black">
@@ -336,52 +340,57 @@ async function removeRequest(id: string) {
                 {approvedCount}
               </p>
             </div>
+
+            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
+              <p className="text-[10px] text-slate-500">{t.wfa.rejected}</p>
+              <p className="mt-1 text-xl font-bold text-black">
+                {rejectedCount}
+              </p>
+            </div>
           </section>
 
-          
-        {/* Navigation */}
-        <section className="mb-3 rounded-full bg-[#DEDEDE] p-1">
-        <div className="grid grid-cols-2 gap-1">
-            <button
-            type="button"
-            onClick={() => {
-                setView("form");
-                setMessage("");
-            }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                view === "form"
-                ? "bg-white text-black shadow-sm"
-                : "text-slate-700 hover:bg-white/40"
-            }`}
-            >
-            
-            {t.wfa.newWfaTab}
-            </button>
 
-            <button
-            type="button"
-            onClick={() => {
-                setView("list");
-                setMessage("");
-            }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                view === "list"
-                ? "bg-white text-black shadow-sm"
-                : "text-slate-700 hover:bg-white/40"
-            }`}
-            >
-           
-            {t.wfa.myRequestsTab}
-            </button>
-        </div>
-        </section>
+          {/* Navigation */}
+          <section className="mb-3 rounded-full bg-[#DEDEDE] p-1">
+            <div className="grid grid-cols-2 gap-1">
+              <button
+                type="button"
+                onClick={() => {
+                  setView("form");
+                  setMessage("");
+                }}
+                className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${view === "form"
+                  ? "bg-white text-black shadow-sm"
+                  : "text-slate-700 hover:bg-white/40"
+                  }`}
+              >
+
+                {t.wfa.newWfaTab}
+              </button>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setView("list");
+                  setMessage("");
+                }}
+                className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${view === "list"
+                  ? "bg-white text-black shadow-sm"
+                  : "text-slate-700 hover:bg-white/40"
+                  }`}
+              >
+
+                {t.wfa.myRequestsTab}
+              </button>
+            </div>
+          </section>
 
 
           {message && (
             <div className="mb-4 flex items-start justify-between gap-2 rounded-xl border border-sky-100 bg-sky-50 px-3 py-2.5 text-xs text-sky-800">
               <span>
-  {messageLabels[message] ?? message}
-</span>
+                {messageLabels[message] ?? message}
+              </span>
               <button
                 type="button"
                 onClick={() => setMessage("")}
@@ -427,18 +436,17 @@ async function removeRequest(id: string) {
                           key={item.name}
                           type="button"
                           onClick={() => setWorkLocation(item.name)}
-                          className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
-                            active
-                              ? "border-sky-500 bg-sky-50 text-sky-700"
-                              : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
-                          }`}
+                          className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${active
+                            ? "border-sky-500 bg-sky-50 text-sky-700"
+                            : "border-slate-200 bg-white text-slate-500 hover:bg-slate-50"
+                            }`}
                         >
                           <Icon size={20} />
                           <span className="text-[10px] font-semibold">
-  {item.name === "Home"
-    ? t.wfa.homeLocation
-    : t.wfa.otherLocation}
-</span>
+                            {item.name === "Home"
+                              ? t.wfa.homeLocation
+                              : t.wfa.otherLocation}
+                          </span>
                         </button>
                       );
                     })}
@@ -479,14 +487,14 @@ async function removeRequest(id: string) {
                       value={startDate}
                       min={today}
                       onChange={(e) => {
-  const newStartDate = e.target.value;
+                        const newStartDate = e.target.value;
 
-  setStartDate(newStartDate);
+                        setStartDate(newStartDate);
 
-  if (endDate && newStartDate && endDate < newStartDate) {
-    setEndDate("");
-  }
-}}
+                        if (endDate && newStartDate && endDate < newStartDate) {
+                          setEndDate("");
+                        }
+                      }}
                       className={inputClass}
                       required
                     />
@@ -565,19 +573,19 @@ async function removeRequest(id: string) {
 
                 <span className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700">
                   {requests.length}{" "}
-{requests.length === 1
-  ? t.wfa.requestCountOne
-  : t.wfa.requestCountMany}
+                  {requests.length === 1
+                    ? t.wfa.requestCountOne
+                    : t.wfa.requestCountMany}
                 </span>
               </div>
 
               <button
-  type="button"
-  onClick={() => setView("summary")}
-  className="mb-4 w-full rounded-xl bg-sky-600 px-4 py-3 text-xs font-bold text-white hover:bg-sky-700"
->
-  {t.wfa.summaryTitle}
-</button>
+                type="button"
+                onClick={() => setView("summary")}
+                className="mb-4 w-full rounded-xl bg-sky-600 px-4 py-3 text-xs font-bold text-white hover:bg-sky-700"
+              >
+                {t.wfa.summaryTitle}
+              </button>
 
               {requests.length === 0 ? (
                 <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center">
@@ -586,7 +594,7 @@ async function removeRequest(id: string) {
                     className="mx-auto mb-3 text-slate-300"
                   />
                   <p className="text-sm font-semibold text-slate-700">
-                     {t.wfa.emptyTitle}
+                    {t.wfa.emptyTitle}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
                     {t.wfa.emptyDescription}
@@ -615,8 +623,8 @@ async function removeRequest(id: string) {
                           <div className="min-w-0">
                             <h3 className="truncate text-sm font-bold text-slate-900">
                               {item.workLocation === "Home"
-  ? t.wfa.homeLocation
-  : t.wfa.otherLocation}
+                                ? t.wfa.homeLocation
+                                : t.wfa.otherLocation}
                             </h3>
                             <p className="mt-1 text-xs text-slate-500">
                               {item.locationDetails}
@@ -625,13 +633,12 @@ async function removeRequest(id: string) {
                         </div>
 
                         <span
-                          className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${
-                            item.status === "Approved"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : item.status === "Rejected"
-                                ? "bg-red-50 text-red-600"
-                                : "bg-amber-50 text-amber-700"
-                          }`}
+                          className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${item.status === "Approved"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : item.status === "Rejected"
+                              ? "bg-red-50 text-red-600"
+                              : "bg-amber-50 text-amber-700"
+                            }`}
                         >
                           {statusLabels[item.status]}
                         </span>
@@ -706,7 +713,7 @@ async function removeRequest(id: string) {
                   </div>
                 </div>
 
-                <div className="mb-4 grid grid-cols-3 gap-2">
+                <div className="mb-4 grid grid-cols-2 gap-2">
                   <div className="rounded-xl bg-slate-50 p-3">
                     <p className="text-[10px] text-slate-500">{t.wfa.totalLabel}</p>
                     <p className="mt-1 text-xl font-bold">
@@ -725,6 +732,12 @@ async function removeRequest(id: string) {
                       {approvedCount}
                     </p>
                   </div>
+                  <div className="rounded-xl bg-red-50 p-3">
+                    <p className="text-[10px] text-red-700">{t.wfa.rejected}</p>
+                    <p className="mt-1 text-xl font-bold text-red-700">
+                      {rejectedCount}
+                    </p>
+                  </div>
                 </div>
 
                 <div className="space-y-3">
@@ -736,9 +749,9 @@ async function removeRequest(id: string) {
                       <div className="flex items-start justify-between gap-2">
                         <p className="text-xs font-bold text-slate-900">
                           {index + 1}.{" "}
-{item.workLocation === "Home"
-  ? t.wfa.homeLocation
-  : t.wfa.otherLocation}
+                          {item.workLocation === "Home"
+                            ? t.wfa.homeLocation
+                            : t.wfa.otherLocation}
                         </p>
                         <span className="text-[10px] font-semibold text-slate-500">
                           {statusLabels[item.status]}
@@ -747,7 +760,7 @@ async function removeRequest(id: string) {
 
                       <p className="mt-1 text-[11px] text-slate-500">
                         {formatDate(item.startDate, language)} –{" "}
-{formatDate(item.endDate, language)}
+                        {formatDate(item.endDate, language)}
                       </p>
                       <p className="mt-1 text-xs text-slate-600">
                         {item.locationDetails}
@@ -772,17 +785,17 @@ async function removeRequest(id: string) {
                 </button>
 
                 <button
-  type="button"
-  disabled={requests.length === 0}
-  onClick={() => {
-    setSubmitted(true);
-    setMessage("");
-  }}
-  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-sky-600 text-xs font-bold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
->
-  <Check size={16} />
-  {t.wfa.confirmButton}
-</button>
+                  type="button"
+                  disabled={requests.length === 0}
+                  onClick={() => {
+                    setSubmitted(true);
+                    setMessage("");
+                  }}
+                  className="flex h-11 items-center justify-center gap-2 rounded-xl bg-sky-600 text-xs font-bold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:opacity-50"
+                >
+                  <Check size={16} />
+                  {t.wfa.confirmButton}
+                </button>
               </div>
 
               {submitted && requests.length > 0 && (
