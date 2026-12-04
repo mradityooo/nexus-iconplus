@@ -80,8 +80,9 @@ export async function GET() {
 export async function POST(request: Request) {
   try {
     const session = await auth();
+    const userId = session?.user?.id;
 
-    if (!session?.user?.id) {
+    if (!userId) {
       return NextResponse.json(
         { message: "Silakan login terlebih dahulu." },
         { status: 401 }
@@ -206,24 +207,20 @@ export async function POST(request: Request) {
     if (
       Number.isNaN(startAt.getTime()) ||
       Number.isNaN(endAt.getTime()) ||
-      startAt <= new Date() ||
       endAt <= startAt
     ) {
       return NextResponse.json(
-        {
-          message:
-            "Jadwal tidak valid. Waktu mulai harus di masa depan dan waktu selesai harus setelah waktu mulai.",
-        },
+        { message: "Rentang tanggal pemakaian tidak valid." },
         { status: 400 }
       );
-    }
+    } 
 
     // Pemeriksaan dan penyimpanan dalam transaksi Serializable
     const result = await prisma.$transaction(
       async (tx) => {
         const employee = await tx.employee.findUnique({
           where: {
-            userId: session.user.id,
+            userId,
           },
         });
 

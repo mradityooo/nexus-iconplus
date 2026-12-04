@@ -201,8 +201,7 @@ export default function VehicleReservationPage() {
         body: JSON.stringify({
           vehicleId: selectedVehicleData.id,
           driverId: driverType === "with" ? selectedDriver : null,
-          startAt: startAt.toISOString(),
-          endAt: endAt.toISOString(),
+          usageDate,
           destination: destination.trim(),
           purpose: purpose.trim(),
         }),
@@ -380,7 +379,6 @@ export default function VehicleReservationPage() {
                   id="usageDate"
                   type="date"
                   value={usageDate}
-                  min={getTodayLocal()}
                   onChange={(e) => setUsageDate(e.target.value)}
                   className={inputClass}
                   required
@@ -395,7 +393,6 @@ export default function VehicleReservationPage() {
                   id="returnDate"
                   type="date"
                   value={returnDate}
-                  min={usageDate || getTodayLocal()}
                   onChange={(e) => setReturnDate(e.target.value)}
                   className={inputClass}
                   required
