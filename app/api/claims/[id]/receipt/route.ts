@@ -2,7 +2,7 @@
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 type RouteContext = {
   params: Promise<{ id: string }>;
@@ -59,6 +59,8 @@ export async function GET(
     }
 
     // 5. Buat signed URL yang berlaku 60 detik
+    const supabaseAdmin = getSupabaseAdmin();
+
     const { data, error } = await supabaseAdmin.storage
       .from(BUCKET_NAME)
       .createSignedUrl(claim.receiptUrl, 60);

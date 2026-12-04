@@ -15,6 +15,10 @@ datasource db {
 enum UserRole {
   EMPLOYEE
   GA
+  BRANCH_HEAD
+  TREASURER
+
+  // Pertahankan selama migrasi dan pemeriksaan pemakaian role lama.
   SUPERVISOR
   ADMIN
 }
@@ -93,6 +97,26 @@ enum ClaimStatus {
   COMPLETED
 }
 
+enum ClaimRequestStatus {
+  PENDING_GA
+  PENDING_BRANCH_HEAD
+  PENDING_TREASURER
+  PROCESSING_PAYMENT
+  PAID
+  REJECTED
+}
+
+enum ClaimReviewStage {
+  GA
+  BRANCH_HEAD
+  TREASURER
+}
+
+enum ClaimReviewDecision {
+  APPROVED
+  REJECTED
+}
+
 // ==========================================
 // USER
 // ==========================================
@@ -104,6 +128,7 @@ model User {
   role     UserRole      @default(EMPLOYEE)
   status   AccountStatus @default(ACTIVE)
 
+  claimRequestReviews ClaimRequestReview[] @relation("ClaimRequestReviewer")
   employee Employee?
 
   // User yang menyetujui Claims
@@ -541,7 +566,7 @@ model Claim {
   notes      String?
 
   // Persetujuan
-  status       ClaimStatus @default(PENDING)
+  status       ClaimStatus @default(DRAFT)
   reviewNote   String?
   approvedById String? @db.Uuid
   reviewedAt   DateTime?
@@ -549,13 +574,12 @@ model Claim {
   employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
   approvedBy User?    @relation("ClaimApprover", fields: [approvedById], references: [id], onDelete: SetNull)
 
-    // Relasi ke pengajuan Claims
-  requestId String? @db.Uuid
-  request   ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+  // Relasi ke pengajuan Claims
+requestId String? @db.Uuid
+request   ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: Restrict)
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
-
 
   @@index([requestId])
   @@index([employeeId])
@@ -578,7 +602,7 @@ model ClaimRequest {
   totalAmount   Decimal @db.Decimal(15, 2)
 
   // Status dan persetujuan
-  status       ClaimStatus @default(PENDING)
+  status       ClaimRequestStatus @default(PENDING_GA)
   notes        String?
   reviewNote   String?
   approvedById String? @db.Uuid
@@ -593,6 +617,9 @@ model ClaimRequest {
   // Satu pengajuan bisa memiliki beberapa klaim
   claims Claim[]
 
+  // Relasi riwayat review pengajuan Claims
+  reviews ClaimRequestReview[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -602,6 +629,7 @@ model ClaimRequest {
   @@index([createdAt])
   @@map("claim_requests")
 }
+
 
 
 
@@ -678,7 +706,29 @@ model LeaveRequest {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  @@index([employeeId])
+    @@index([employeeId])
   @@index([status])
   @@map("leave_requests")
+}
+
+// ==========================================
+// CLAIM REQUEST REVIEW
+// ==========================================
+
+model ClaimRequestReview {
+  id         String              @id @default(uuid()) @db.Uuid
+  requestId  String              @db.Uuid
+  reviewerId String              @db.Uuid
+  stage      ClaimReviewStage
+  decision   ClaimReviewDecision
+  note       String?
+  createdAt  DateTime            @default(now())
+
+  request  ClaimRequest @relation(fields: [requestId], references: [id], onDelete: Cascade)
+  reviewer User         @relation("ClaimRequestReviewer", fields: [reviewerId], references: [id], onDelete: Restrict)
+
+  @@unique([requestId, stage])
+  @@index([reviewerId])
+  @@index([createdAt])
+    @@map("claim_request_reviews")
 }

@@ -1,4 +1,4 @@
-
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -8,6 +8,21 @@ function unauthorized() {
     { message: "Silakan login terlebih dahulu." },
     { status: 401 }
   );
+}
+
+async function getProfilePhotoUrl(userId: string) {
+  try {
+    const { data, error } = await getSupabaseAdmin()
+      .storage
+      .from("profile-photos")
+      .createSignedUrl(`users/${userId}/avatar`, 60 * 60);
+
+    if (error) return null;
+    return data.signedUrl;
+  } catch (error) {
+    console.error("Gagal mengambil foto profil:", error);
+    return null;
+  }
 }
 
 export async function GET() {
@@ -31,6 +46,7 @@ export async function GET() {
     }
 
     const employee = user.employee;
+    const photoUrl = await getProfilePhotoUrl(user.id);
 
     return NextResponse.json({
       name: employee.fullName,
@@ -43,6 +59,7 @@ export async function GET() {
       joinDate: employee.joinDate
         ? employee.joinDate.toISOString().slice(0, 10)
         : "",
+      photoUrl,
     });
   } catch (error) {
     console.error("GET /api/profile:", error);
@@ -111,6 +128,7 @@ export async function PATCH(request: Request) {
         { status: 404 }
       );
     }
+    
 
     const updatedEmployee = await prisma.employee.update({
       where: { id: user.employee.id },

@@ -1,7 +1,7 @@
 
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const BUCKET_NAME = "inspection-photos";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -81,6 +81,8 @@ export async function POST(
     const fileBuffer = Buffer.from(await file.arrayBuffer());
 
     // 7. Upload ke Supabase Storage
+    const supabaseAdmin = getSupabaseAdmin();
+
     const { error: uploadError } = await supabaseAdmin.storage
       .from(BUCKET_NAME)
       .upload(filePath, fileBuffer, {

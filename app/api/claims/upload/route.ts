@@ -2,7 +2,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
-import { supabaseAdmin } from "@/lib/supabase-admin";
+import { getSupabaseAdmin } from "@/lib/supabase-admin";
 
 const BUCKET_NAME = "claim-receipts";
 const MAX_FILE_SIZE = 5 * 1024 * 1024;
@@ -69,23 +69,27 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // 6. Pastikan klaim milik karyawan dan masih pending
+    // 6. Pastikan klaim milik karyawan, masih DRAFT, dan belum masuk request
     const claim = await prisma.claim.findFirst({
       where: {
         id: claimId,
         employeeId: employee.id,
-        status: "PENDING",
+        status: "DRAFT",
+        requestId: null,
       },
     });
 
     if (!claim) {
       return NextResponse.json(
-        { message: "Klaim tidak ditemukan atau tidak dapat diubah" },
+        { message: "Klaim tidak ditemukan atau sudah disubmit" },
         { status: 404 }
       );
     }
 
+
     // 7. Upload file ke Supabase Storage
+    const supabaseAdmin = getSupabaseAdmin();
+
     const filePath = `${employee.id}/${claim.id}/${crypto.randomUUID()}.${extension}`;
 
     const { error: uploadError } = await supabaseAdmin.storage
