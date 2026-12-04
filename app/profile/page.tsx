@@ -84,6 +84,8 @@ export default function ProfilePage() {
   const [language] = useState<"id">("id");
   const fileInputRef = useRef<HTMLInputElement>(null);
 
+  const [photoUploading, setPhotoUploading] = useState(false);
+
   const [profile, setProfile] = useState<ProfileData>(emptyProfile);
   const [draft, setDraft] = useState<ProfileData>(emptyProfile);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -106,13 +108,17 @@ export default function ProfilePage() {
 
       const response = await fetch("/api/profile");
 
-      const data = await response.json();
+      const data = (await response.json()) as ProfileData & {
+        photoUrl?: string | null;
+        message?: string;
+      };
 
       if (!response.ok) {
         throw new Error(data.message || "Gagal mengambil profil.");
       }
 
       setProfile(data);
+      setPhoto(data.photoUrl ?? null);
       setDraft(data);
     } catch (error) {
       console.error("Load profile error:", error);
@@ -196,33 +202,47 @@ export default function ProfilePage() {
     setEditing(false);
   }
 
-  function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
+  async function handlePhotoChange(event: ChangeEvent<HTMLInputElement>) {
+    const input = event.currentTarget;
+    const file = input.files?.[0];
     if (!file) return;
+
+    input.value = "";
 
     if (!["image/jpeg", "image/png", "image/webp"].includes(file.type)) {
       setNotice("Gunakan gambar JPG, PNG, atau WebP.");
-      event.target.value = "";
       return;
     }
 
     if (file.size > 5 * 1024 * 1024) {
-      setNotice(p.photoError);
-      event.target.value = "";
+      setNotice("Ukuran foto maksimal 5 MB.");
       return;
     }
 
-    const reader = new FileReader();
+    const formData = new FormData();
+    formData.append("file", file);
 
-    reader.onload = () => {
-      if (typeof reader.result === "string") {
-        setPhoto(reader.result);
-        setNotice("");
+    try {
+      setPhotoUploading(true);
+      const response = await fetch("/api/profile/photo", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.message || "Gagal mengunggah foto.");
       }
-    };
 
-    reader.readAsDataURL(file);
-    event.target.value = "";
+      setPhoto(data.photoUrl);
+      setNotice("Foto profil berhasil disimpan.");
+    } catch (error) {
+      setNotice(
+        error instanceof Error ? error.message : "Gagal mengunggah foto."
+      );
+    } finally {
+      setPhotoUploading(false);
+    }
   }
 
   function savePassword(event: FormEvent<HTMLFormElement>) {
