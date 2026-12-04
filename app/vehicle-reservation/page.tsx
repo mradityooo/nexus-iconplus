@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   Bell,
   CarFront,
+  CalendarDays,
   Check,
   ChevronDown,
   ClipboardList,
@@ -486,167 +487,122 @@ export default function VehicleReservationPage() {
 
           </section>
 
-          {/* Vehicle list */}
-          <section>
-            <div className="mb-3 flex items-center justify-between">
+          {/* Vehicle List */}
+          <section className="mt-6">
+            <div className="mb-3 flex items-end justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-[14px] font-bold text-slate-900">
-                  Vehicle List
-                </h2>
-                <p className="mt-0.5 text-[10px] text-slate-500">
-                  {searched
-                    ? `${displayedVehicles.length} available vehicle(s)`
-                    : "Select a vehicle for your trip"}
+                <h2 className="text-sm font-bold text-slate-900">Vehicle List</h2>
+                <p className="mt-1 text-[11px] text-slate-500">
+                  {displayedVehicles.length} available vehicle(s)
                 </p>
               </div>
 
-              {searched && (
-                <button
-                  type="button"
-                  onClick={() => {
-                    setSearched(false);
-                    setSearchResults([]);
-                    setSelectedVehicle(null);
-                    setSelectedDriver("");
-                  }}
-                  className="text-[10px] font-semibold text-red-600 hover:text-red-700"
-                >
-                  Reset
-                </button>
-              )}
+              <button
+                type="button"
+                onClick={() => setSelectedVehicle(null)}
+                className="rounded-lg px-2 py-1 text-[11px] font-semibold text-red-600 transition hover:bg-red-50"
+              >
+                Reset
+              </button>
             </div>
 
-            <div className="mb-1 h-px bg-slate-300" />
-
-            {loadingVehicles && (
-              <p className="py-6 text-center text-xs text-slate-500">
-                Loading vehicle data...
-              </p>
-            )}
-
-            {fetchError && (
-              <p className="py-4 text-center text-xs text-red-600">
-                {fetchError}
-              </p>
-            )}
-
-            <div className="divide-y divide-slate-100">
+            <div className="space-y-2">
               {displayedVehicles.map((vehicle) => {
                 const isSelected = selectedVehicle === vehicle.id;
+                const isAvailable = vehicle.status === "AVAILABLE";
 
                 return (
                   <button
                     key={vehicle.id}
                     type="button"
-                    disabled={vehicle.status !== "AVAILABLE"}
+                    disabled={!isAvailable}
+                    aria-pressed={isSelected}
                     onClick={() => setSelectedVehicle(vehicle.id)}
-                    className={`flex w-full items-center gap-3 rounded-lg px-1.5 py-3 text-left transition ${
+                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
                       isSelected
-                        ? "bg-red-50 ring-1 ring-red-200"
-                        : vehicle.status === "AVAILABLE"
-                          ? "hover:bg-slate-50"
-                          : "cursor-not-allowed opacity-70"
-                    }`}
+                        ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
+                        : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
+                    } disabled:cursor-not-allowed disabled:opacity-50`}
                   >
-                    {/* Vehicle placeholder illustration */}
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-lg border ${
+                    <span
+                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                         isSelected
-                          ? "border-red-200 bg-red-50 text-red-600"
-                          : "border-slate-200 bg-slate-100 text-slate-500"
+                          ? "bg-white text-red-600"
+                          : "bg-slate-100 text-slate-500"
                       }`}
                     >
-                      <CarFront size={25} strokeWidth={1.5} />
-                    </div>
+                      <CarFront size={22} />
+                    </span>
 
-                    <div className="min-w-0 flex-1">
-                      <p className="truncate text-[11px] font-bold text-slate-900">
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-xs font-bold text-slate-900">
                         {vehicle.name}
-                      </p>
-                      <p className="mt-0.5 text-[10px] text-slate-500">
-                        {vehicle.plateNumber} · {vehicle.vehicleType ?? "Operational Vehicle"}
-                      </p>
-                      <p
-                        className={`mt-1 text-[9px] font-semibold ${
-                          vehicle.status === "AVAILABLE"
-                            ? "text-emerald-600"
-                            : "text-red-500"
-                        }`}
-                      >
-                      </p>
-                    </div>
+                      </span>
+                      <span className="mt-1 block truncate text-[10px] text-slate-500">
+                        {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
+                      </span>
+                    </span>
 
-                    <div
-                      className={`flex h-[18px] w-[18px] shrink-0 items-center justify-center rounded-full ${
+                    <span
+                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
                         isSelected
                           ? "bg-red-600 text-white"
-                          : vehicle.status === "AVAILABLE"
-                            ? "border-2 border-emerald-500 bg-white"
-                            : "bg-red-500"
+                          : "border-2 border-emerald-500 bg-white"
                       }`}
                     >
-                      {isSelected && <Check size={11} />}
-                    </div>
+                      {isSelected && <Check size={12} strokeWidth={3} />}
+                    </span>
                   </button>
                 );
               })}
             </div>
-
-            {displayedVehicles.length === 0 && (
-              <div className="py-10 text-center">
-                <CarFront
-                  size={30}
-                  className="mx-auto mb-2 text-slate-300"
-                />
-                <p className="text-xs font-semibold text-slate-700">
-                  No vehicles available
-                </p>
-                <p className="mt-1 text-[10px] text-slate-500">
-                  Try a different date or return period.
-                </p>
-              </div>
-            )}
           </section>
 
-          {/* Selected vehicle summary */}
+          {/* Selected Vehicle */}
           {selectedVehicleData && (
-            <section className="mt-5 rounded-xl border border-red-100 bg-red-50/70 p-4">
+            <section className="mt-5 rounded-2xl border border-red-100 bg-gradient-to-br from-red-50 to-white p-4 shadow-sm shadow-red-100/50">
               <div className="flex items-start gap-3">
-                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-white text-red-600">
-                  <CarFront size={21} />
-                </div>
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red-100 bg-white text-red-600">
+                  <CarFront size={23} />
+                </span>
 
                 <div className="min-w-0 flex-1">
-                  <p className="text-[11px] font-semibold text-red-600">
+                  <p className="text-[10px] font-bold uppercase tracking-wide text-red-600">
                     Selected Vehicle
                   </p>
-                  <p className="mt-1 text-sm font-bold text-slate-900">
+                  <h3 className="mt-1 truncate text-sm font-bold text-slate-900">
                     {selectedVehicleData.name}
-                  </p>
-                  <p className="mt-0.5 text-[10px] text-slate-500">
-                    {selectedVehicleData.plateNumber} · {selectedVehicleData.vehicleType ?? "Operational Vehicle"}
-                  </p>
-                  <p className="mt-2 text-[10px] text-slate-600">
-                    {destination} · {usageDate} to {returnDate}
+                  </h3>
+                  <p className="mt-1 text-[10px] text-slate-500">
+                    {selectedVehicleData.plateNumber} ·{" "}
+                    {selectedVehicleData.vehicleType || "Kendaraan"}
                   </p>
                 </div>
+
+                <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
+                  Available
+                </span>
               </div>
 
-            {submitError && (
-              <p className="mb-3 rounded-lg bg-red-50 p-3 text-xs text-red-600">
-                {submitError}
-              </p>
-            )}
+              <div className="mt-4 space-y-2 border-t border-red-100 pt-3 text-[10px] text-slate-600">
+                <p className="flex items-center gap-2">
+                  <MapPin size={13} className="shrink-0 text-red-500" />
+                  <span className="truncate">{destination || "Tujuan belum diisi"}</span>
+                </p>
+                <p className="flex items-center gap-2">
+                  <CalendarDays size={13} className="shrink-0 text-red-500" />
+                  <span>Tanggal pemakaian: {usageDate || "Belum dipilih"}</span>
+                </p>
+              </div>
 
-            <button
-              type="button"
-              onClick={handleReservation}
-              disabled={submitting}
-              className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-red-600 text-xs font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {submitting ? "Submitting..." : "Confirm Reservation"}
-              {!submitting && <Check size={15} />}
-            </button>
+              <button
+                type="button"
+                onClick={handleReservation}
+                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 active:scale-[0.99]"
+              >
+                Confirm Reservation
+                <Check size={15} strokeWidth={2.5} />
+              </button>
             </section>
           )}
 
