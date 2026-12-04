@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   Bell,
   Camera,
+  RectangleEllipsis,
   CarFront,
   Check,
   ChevronRight,
@@ -337,14 +338,19 @@ async function handleSubmit(
               <div className="mb-3 h-px bg-slate-400" />
 
               <div className="grid grid-cols-2 gap-x-3 gap-y-3">
-                <div>
-                  <label
-                    htmlFor="vehicle"
-                    className="mb-1 block text-[10px] font-bold text-slate-800"
-                  >
-                    Vehicle
-                  </label>
-
+                
+              <div>
+                <label
+                  htmlFor="vehicle"
+                  className="mb-1 block text-[10px] font-bold text-slate-800"
+                >
+                  Vehicle
+                </label>
+                <div className="relative">
+                  <CarFront
+                    size={13}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
                   <input
                     id="vehicle"
                     type="text"
@@ -352,19 +358,22 @@ async function handleSubmit(
                     readOnly
                     placeholder="Vehicle name"
                     className="w-full min-w-0 rounded-md border border-slate-300 bg-white py-2 pl-7 pr-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
-                    required
                   />
-
                 </div>
+              </div>
 
-                <div>
-                  <label
-                    htmlFor="plate"
-                    className="mb-1 block text-[10px] font-bold text-slate-800"
-                  >
-                    License Plate
-                  </label>
-
+              <div>
+                <label
+                  htmlFor="plate"
+                  className="mb-1 block text-[10px] font-bold text-slate-800"
+                >
+                  License Plate
+                </label>
+                <div className="relative">
+                  <RectangleEllipsis
+                    size={13}
+                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400"
+                  />
                   <input
                     id="plate"
                     type="text"
@@ -372,10 +381,9 @@ async function handleSubmit(
                     readOnly
                     placeholder="License plate"
                     className="w-full min-w-0 rounded-md border border-slate-300 bg-white py-2 pl-7 pr-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
-                    required
                   />
-
                 </div>
+              </div>
 
                 <div>
                   <label
