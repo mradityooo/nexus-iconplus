@@ -100,8 +100,7 @@ export async function POST(request: Request) {
     const allowedFields = [
       "vehicleId",
       "driverId",
-      "startAt",
-      "endAt",
+      "usageDate",
       "destination",
       "purpose",
     ];
@@ -159,25 +158,50 @@ export async function POST(request: Request) {
     }
 
     // Waktu wajib menggunakan ISO 8601 dengan zona waktu
-    const hasValidTimezone = (value: unknown) =>
-      typeof value === "string" &&
-      /(Z|[+-]\d{2}:\d{2})$/i.test(value);
+    const usageDate =
+      typeof body.usageDate === "string" ? body.usageDate : "";
 
-    if (
-      !hasValidTimezone(body.startAt) ||
-      !hasValidTimezone(body.endAt)
-    ) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(usageDate)) {
       return NextResponse.json(
-        {
-          message:
-            "Format waktu harus menggunakan ISO 8601 dengan zona waktu.",
-        },
+        { message: "Tanggal pemakaian tidak valid." },
         { status: 400 }
       );
     }
 
-    const startAt = new Date(body.startAt);
-    const endAt = new Date(body.endAt);
+    const [year, month, day] = usageDate.split("-").map(Number);
+    const dateCheck = new Date(Date.UTC(year, month - 1, day));
+
+    if (
+      dateCheck.getUTCFullYear() !== year ||
+      dateCheck.getUTCMonth() !== month - 1 ||
+      dateCheck.getUTCDate() !== day
+    ) {
+      return NextResponse.json(
+        { message: "Tanggal pemakaian tidak valid." },
+        { status: 400 }
+      );
+    }
+
+    const todayJakarta = new Intl.DateTimeFormat("en-CA", {
+      timeZone: "Asia/Jakarta",
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+    }).format(new Date());
+
+    if (usageDate < todayJakarta) {
+      return NextResponse.json(
+        { message: "Tanggal pemakaian tidak boleh sebelum hari ini." },
+        { status: 400 }
+      );
+    }
+
+    const nextDay = new Date(Date.UTC(year, month - 1, day + 1))
+      .toISOString()
+      .slice(0, 10);
+
+    const startAt = new Date(`${usageDate}T00:00:00+07:00`);
+    const endAt = new Date(`${nextDay}T00:00:00+07:00`);
 
     if (
       Number.isNaN(startAt.getTime()) ||

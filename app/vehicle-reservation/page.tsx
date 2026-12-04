@@ -388,20 +388,6 @@ export default function VehicleReservationPage() {
               </div>
 
               <div>
-                <label className={labelClass} htmlFor="usageTime">
-                  Usage Time <span className="text-red-600">*</span>
-                </label>
-                <input
-                  id="usageTime"
-                  type="time"
-                  value={usageTime}
-                  onChange={(e) => setUsageTime(e.target.value)}
-                  className={inputClass}
-                  required
-                />
-              </div>
-
-              <div>
                 <label className={labelClass} htmlFor="returnDate">
                   Return Date <span className="text-red-600">*</span>
                 </label>
@@ -411,20 +397,6 @@ export default function VehicleReservationPage() {
                   value={returnDate}
                   min={usageDate || getTodayLocal()}
                   onChange={(e) => setReturnDate(e.target.value)}
-                  className={inputClass}
-                  required
-                />
-              </div>
-
-              <div>
-                <label className={labelClass} htmlFor="returnTime">
-                  Return Time <span className="text-red-600">*</span>
-                </label>
-                <input
-                  id="returnTime"
-                  type="time"
-                  value={returnTime}
-                  onChange={(e) => setReturnTime(e.target.value)}
                   className={inputClass}
                   required
                 />
