@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -47,7 +48,9 @@ type InspectionResult = "fit" | "not-fit";
 type InspectionType = "PRE_USE" | "POST_RETURN";
 
 export default function PreUseInspectionPage() {
- const [reservations, setReservations] = useState<Reservation[]>([]);
+  const {t} = useLanguage();
+
+  const [reservations, setReservations] = useState<Reservation[]>([]);
   const [selectedReservationId, setSelectedReservationId] = useState("");
 
   const [templates, setTemplates] = useState<InspectionTemplate[]>([]);
