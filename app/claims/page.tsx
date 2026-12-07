@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { jsPDF } from "jspdf";
 import autoTable from "jspdf-autotable";
 import { useEffect, useState } from "react";
@@ -133,15 +134,6 @@ const enumToCategory: Record<string, string> = {
 const formatRupiah = (amount: number) =>
   "Rp. " + amount.toLocaleString("id-ID");
 
-const requestStatusLabels: Record<string, string> = {
-  PENDING_GA: "Menunggu pemeriksaan GA",
-  PENDING_BRANCH_HEAD: "Menunggu Kepala Cabang",
-  PENDING_TREASURER: "Menunggu Bendahara",
-  PROCESSING_PAYMENT: "Disetujui, menunggu pencairan",
-  PAID: "Klaim selesai / cair",
-  REJECTED: "Pengajuan ditolak",
-};
-
 const reviewStages = [
   { stage: "GA", label: "GA (General Affairs)" },
   { stage: "BRANCH_HEAD", label: "Kepala Cabang (Branch Head)" },
@@ -153,6 +145,16 @@ function ClaimRequestsProgress({
 }: {
   requests: ClaimRequestProgress[];
 }) {
+  const { t } = useLanguage();
+
+  const requestStatusLabels: Record<string, string> = {
+  PENDING_GA: t.claimWaitingReview,
+  PENDING_BRANCH_HEAD: t.claimWaitingReview,
+  PENDING_TREASURER: t.claimWaitingReview,
+  PROCESSING_PAYMENT: t.claimProcessing,
+  PAID: t.claimPaid,
+  REJECTED: t.claimRejected,
+  };
 
 async function downloadRequestPdf(request: ClaimRequestProgress) {
   const doc = new jsPDF({ orientation: "portrait", unit: "mm", format: "a4" });
@@ -452,7 +454,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
     return (
       <section className="rounded-xl border border-slate-200 bg-white p-5">
         <h2 className="text-sm font-bold text-slate-900">
-          Status Pengajuan Klaim
+          {t.claimStatus}
         </h2>
         <p className="mt-2 text-xs text-slate-500">
           Belum ada pengajuan klaim yang dikirim.
@@ -500,7 +502,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                 onClick={() => void downloadRequestPdf(request)}
                 className="rounded-full bg-blue-700 px-2.5 py-1 text-center text-[9px] font-bold text-white hover:bg-blue-800"
               >
-                Unduh PDF
+                {t.claimDownloadPdf}
               </button>
             </div>
           </div>
@@ -671,6 +673,16 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
 }
 
 export default function ReimbursementPage() {
+  const {t} = useLanguage();
+
+  const categoryLabels: Record<string, string> = {
+  "Car Wash": t.claimCarWash,
+  Meals: t.claimMeals,
+  "Toll Fee": t.claimTollFee,
+  Fuel: t.claimFuel,
+  Others: t.claimOthers,
+  };
+
   const [view, setView] = useState<"form" | "claims" | "summary">("form");
   const [category, setCategory] = useState("Car Wash");
   const [date, setDate] = useState("");
@@ -1163,7 +1175,7 @@ export default function ReimbursementPage() {
                           <Icon size={19} strokeWidth={1.6} />
                         </span>
                         <span className="text-center text-[8px] text-slate-600">
-                          {item.name}
+                          {categoryLabels[item.name] ?? item.name}
                         </span>
                       </button>
                     );
