@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import {
@@ -43,6 +44,8 @@ const transportOptions = [
 ];
 
 export default function TravelPage() {
+  const {t} = useLanguage();
+
   const [view, setView] = useState<"form" | "list">("form");
   const [destination, setDestination] = useState("");
   const [departureDate, setDepartureDate] = useState("");
@@ -54,6 +57,16 @@ export default function TravelPage() {
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
   const [requests, setRequests] = useState<TravelRequest[]>([]);
+
+  const statusLabel: Record<string, string> = {
+  DRAFT: t.travelStatusDraft,
+  PENDING: t.travelStatusPending,
+  APPROVED: t.travelStatusApproved,
+  REJECTED: t.travelStatusRejected,
+  PROCESSING: t.travelStatusProcessing,
+  COMPLETED: t.travelStatusCompleted,
+  CANCELLED: t.travelStatusCancelled,
+  };
 
   const totalCost = requests.reduce(
     (sum, item) => sum + item.estimatedCost,
@@ -114,12 +127,12 @@ async function fetchBusinessTravels() {
     e.preventDefault();
 
     if (returnDate < departureDate) {
-      setMessage("Tanggal kepulangan tidak boleh sebelum keberangkatan.");
+      setMessage(t.travelInvalidDates);
       return;
     }
 
     try {
-      setMessage("Menyimpan pengajuan...");
+      setMessage(t.travelSaving);
 
       const response = await fetch("/api/business-travels", {
         method: "POST",
@@ -145,7 +158,7 @@ async function fetchBusinessTravels() {
         );
       }
 
-      setMessage("Pengajuan perjalanan berhasil disimpan.");
+      setMessage(t.travelSaved);
 
       setView("list");
 
@@ -180,7 +193,7 @@ async function removeTravel(id: string) {
 
     await fetchBusinessTravels();
 
-    setMessage("Pengajuan berhasil dihapus.");
+    setMessage(t.travelDeleted);
   } catch (error) {
     console.error("REMOVE TRAVEL ERROR:", error);
 
@@ -240,15 +253,15 @@ async function removeTravel(id: string) {
           {/* Title */}
          <section className="mb-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0px] text-red-600">
-                Operational Services
+                {t.travelOperationalServices}
             </p>
 
             <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-                Travel
+                {t.travelTitle}
             </h1>
 
             <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-black">
-                Plan and manage your business trips in one place.
+                {t.travelDescription}
             </p>
          </section>
 
@@ -257,13 +270,13 @@ async function removeTravel(id: string) {
             <div className="relative z-10 max-w-[260px]">
               
               <p className="text-xs font-medium text-sky-100">
-                Business Travel
+                {t.travelBusinessTravel}
               </p>
               <h2 className="mt-1 text-xl font-bold">
-                Your next trip starts here
+                {t.travelNextTrip}
               </h2>
               <p className="mt-2 max-w-[270px] text-[11px] leading-4 text-blue-50">
-                Submit your travel plan and track your request status.
+                {t.travelIntro}
               </p>
             </div>
             <Plane
@@ -276,19 +289,19 @@ async function removeTravel(id: string) {
           {/* Stats */}
           <section className="mb-6 grid grid-cols-3 gap-2">
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">Total Requests</p>
+              <p className="text-[10px] text-slate-500">{t.travelTotalRequests}</p>
               <p className="mt-1 text-xl font-bold text-black">
                 {requests.length}
               </p>
             </div>
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">Draft</p>
+              <p className="text-[10px] text-slate-500">{t.travelDraft}</p>
               <p className="mt-1 text-xl font-bold text-black">
-                {requests.filter((item) => item.status === "Draft").length}
+                {requests.filter((item) => item.status === "DRAFT").length}
               </p>
             </div>
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">Est. Cost</p>
+              <p className="text-[10px] text-slate-500">{t.travelEstimatedCost}</p>
               <p className="mt-1 truncate text-sm font-bold text-black">
                 {formatRupiah(totalCost)}
               </p>
@@ -299,8 +312,8 @@ async function removeTravel(id: string) {
           <section className="mb-3 rounded-full bg-[#DEDEDE] p-1">
             <div className="grid grid-cols-2 gap-1">
               {[
-                { id: "form", label: "New Travel" },
-                { id: "list", label: "My Travel" },
+              { id: "form", label: t.travelNew },
+              { id: "list", label: t.travelMine },
               ].map((item) => (
                 <button
                   key={item.id}
@@ -336,10 +349,10 @@ async function removeTravel(id: string) {
                 </div>
                 <div>
                   <h2 className="text-sm font-bold text-slate-900">
-                    Travel Request
+                    {t.travelRequest}
                   </h2>
                   <p className="mt-0.5 text-[10px] text-slate-500">
-                    Complete your business trip details
+                    {t.travelCompleteDetails}
                   </p>
                 </div>
               </div>
@@ -347,7 +360,7 @@ async function removeTravel(id: string) {
               <form onSubmit={addTravel} className="space-y-4 p-4">
                 <div>
                   <label className={labelClass} htmlFor="destination">
-                    Destination <span className="text-red-500">*</span>
+                    {t.travelDestination} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
                     <MapPin
@@ -358,7 +371,7 @@ async function removeTravel(id: string) {
                       id="destination"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
-                      placeholder="City or destination"
+                      placeholder={t.travelDestinationPlaceholder}
                       className={`${inputClass} pl-9`}
                       required
                     />
@@ -368,7 +381,7 @@ async function removeTravel(id: string) {
                 <div className="grid grid-cols-2 gap-3">
                   <div>
                     <label className={labelClass} htmlFor="departureDate">
-                      Departure Date *
+                      {t.travelDepartureDate} *
                     </label>
                     <input
                       id="departureDate"
@@ -382,7 +395,7 @@ async function removeTravel(id: string) {
                   </div>
                   <div>
                     <label className={labelClass} htmlFor="returnDate">
-                      Return Date *
+                      {t.travelReturnDate} *
                     </label>
                     <input
                       id="returnDate"
@@ -398,13 +411,13 @@ async function removeTravel(id: string) {
 
                 <div>
                   <label className={labelClass} htmlFor="purpose">
-                    Purpose of Travel *
+                    {t.travelPurpose} *
                   </label>
                   <textarea
                     id="purpose"
                     value={purpose}
                     onChange={(e) => setPurpose(e.target.value)}
-                    placeholder="Explain the purpose of your trip..."
+                    placeholder={t.travelPurposePlaceholder}
                     rows={3}
                     className="w-full resize-none rounded-xl border border-slate-200 bg-white p-3 text-xs outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                     required
@@ -412,7 +425,7 @@ async function removeTravel(id: string) {
                 </div>
 
                 <div>
-                  <label className={labelClass}>Transportation</label>
+                  <label className={labelClass}>{t.travelTransportation}</label>
                   <div className="grid grid-cols-4 gap-2">
                     {transportOptions.map((item) => {
                       const Icon = item.icon;
@@ -430,9 +443,15 @@ async function removeTravel(id: string) {
                           }`}
                         >
                           <Icon size={20} />
-                          <span className="text-[10px] font-semibold">
-                            {item.name}
-                          </span>
+                        <span className="text-[10px] font-semibold">
+                          {item.name === "Pesawat"
+                            ? t.travelPlane
+                            : item.name === "Kereta"
+                              ? t.travelTrain
+                              : item.name === "Mobil"
+                                ? t.travelCar
+                                : t.travelBus}
+                        </span>
                         </button>
                       );
                     })}
@@ -441,7 +460,7 @@ async function removeTravel(id: string) {
 
                 <div>
                   <label className={labelClass} htmlFor="travelerCount">
-                    Number of Travelers
+                    {t.travelTravelerCount}
                   </label>
                   <div className="relative">
                     <Users
@@ -462,7 +481,7 @@ async function removeTravel(id: string) {
 
                 <div>
                   <label className={labelClass} htmlFor="estimatedCost">
-                    Estimated Cost (IDR) *
+                    {t.travelEstimatedCostIdr}
                   </label>
                   <input
                     id="estimatedCost"
@@ -483,7 +502,7 @@ async function removeTravel(id: string) {
 
                 <div>
                   <label className={labelClass} htmlFor="notes">
-                    Additional Notes
+                    {t.travelAdditionalNotes}
                   </label>
                   <textarea
                     id="notes"
@@ -499,7 +518,7 @@ async function removeTravel(id: string) {
                   className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
                 >
                   <Plus size={17} />
-                  Add Travel Request
+                  {t.travelAddRequest}
                 </button>
               </form>
             </section>
@@ -511,10 +530,10 @@ async function removeTravel(id: string) {
               <div className="mb-4 flex items-center justify-between">
                 <div>
                   <h2 className="text-base font-bold text-slate-900">
-                    My Travel
+                    {t.travelMine}
                   </h2>
                   <p className="mt-1 text-xs text-slate-500">
-                    Track your travel requests
+                    {t.travelTrackRequests}
                   </p>
                 </div>
                 <span className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700">
@@ -529,17 +548,17 @@ async function removeTravel(id: string) {
                     className="mx-auto mb-3 text-slate-300"
                   />
                   <p className="text-sm font-semibold text-slate-700">
-                    No travel requests yet
+                    {t.travelEmptyTitle}
                   </p>
                   <p className="mt-1 text-xs text-slate-500">
-                    Create your first business trip request.
+                    {t.travelEmptyDescription}
                   </p>
                   <button
                     type="button"
                     onClick={() => setView("form")}
                     className="mt-4 text-xs font-bold text-sky-700"
                   >
-                    Create Request
+                    {t.travelCreateRequest}
                   </button>
                 </div>
               ) : (
@@ -564,14 +583,14 @@ async function removeTravel(id: string) {
                           </div>
                         </div>
                         <span className="shrink-0 rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">
-                          {item.status}
+                          {statusLabel[item.status] ?? item.status}
                         </span>
                       </div>
 
                       <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3">
                         <div>
                           <p className="text-[10px] text-slate-500">
-                            Departure
+                            {t.travelDeparture}
                           </p>
                           <p className="mt-1 text-xs font-semibold text-slate-800">
                             {item.departureDate}
@@ -579,7 +598,7 @@ async function removeTravel(id: string) {
                         </div>
                         <div>
                           <p className="text-[10px] text-slate-500">
-                            Return
+                            {t.travelReturn}
                           </p>
                           <p className="mt-1 text-xs font-semibold text-slate-800">
                             {item.returnDate}
@@ -601,7 +620,7 @@ async function removeTravel(id: string) {
                           onClick={() => removeTravel(item.id)}
                           className="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
                         >
-                          Remove
+                          {t.travelRemove}
                         </button>
                       </div>
                     </article>
