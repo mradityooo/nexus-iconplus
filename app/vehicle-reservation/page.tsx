@@ -19,12 +19,12 @@ import {
 
 type Vehicle = {
   id: string;
-  vehicleCode: string;
   name: string;
   plateNumber: string;
+  vehicleCode: string;
   vehicleType: string | null;
-  seatCapacity: number;
-  status: "AVAILABLE" | "MAINTENANCE" | "INACTIVE";
+  availabilityStatus: "AVAILABLE" | "PENDING" | "BOOKED";
+  bookedBy: string | null;
 };
 
 type Driver = {
@@ -73,9 +73,9 @@ export default function VehicleReservationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const displayedVehicles = searched ? searchResults : vehicles;
+  const displayedVehicles = searched ? searchResults : [];
 
-  const selectedVehicleData = vehicles.find(
+  const selectedVehicleData = displayedVehicles.find(
     (vehicle) => vehicle.id === selectedVehicle
   );
 
@@ -118,7 +118,9 @@ export default function VehicleReservationPage() {
 
     try {
       const [vehicleResponse, driverResponse] = await Promise.all([
-        fetch(`/api/vehicles?${params.toString()}`, { cache: "no-store" }),
+        fetch(`/api/vehicles/availability?${params.toString()}`, { 
+          cache: "no-store",
+         }),
         fetch(`/api/drivers?${params.toString()}`, { cache: "no-store" }),
       ]);
 
@@ -199,13 +201,14 @@ export default function VehicleReservationPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          vehicleId: selectedVehicleData.id,
-          driverId: driverType === "with" ? selectedDriver : null,
-          usageDate,
-          destination: destination.trim(),
-          purpose: purpose.trim(),
-        }),
+      body: JSON.stringify({
+        vehicleId: selectedVehicleData.id,
+        driverId: driverType === "with" ? selectedDriver : null,
+        startAt: startAt.toISOString(),
+        endAt: endAt.toISOString(),
+        destination: destination.trim(),
+        purpose: purpose.trim(),
+      }),
       });
 
       const result = await response.json();
@@ -493,7 +496,9 @@ export default function VehicleReservationPage() {
               <div>
                 <h2 className="text-sm font-bold text-slate-900">Vehicle List</h2>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  {displayedVehicles.length} available vehicle(s)
+                  {searched
+                  ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`
+                  : "Cari tanggal untuk melihat status kendaraan"}
                 </p>
               </div>
 
@@ -507,54 +512,66 @@ export default function VehicleReservationPage() {
             </div>
 
             <div className="space-y-2">
-              {displayedVehicles.map((vehicle) => {
-                const isSelected = selectedVehicle === vehicle.id;
-                const isAvailable = vehicle.status === "AVAILABLE";
+            {displayedVehicles.map((vehicle) => {
+              const isSelected = selectedVehicle === vehicle.id;
+              const isAvailable = vehicle.availabilityStatus === "AVAILABLE";
 
-                return (
-                  <button
-                    key={vehicle.id}
-                    type="button"
-                    disabled={!isAvailable}
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedVehicle(vehicle.id)}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+              const statusLabel =
+                vehicle.availabilityStatus === "BOOKED"
+                  ? `Booked · ${vehicle.bookedBy ?? "Pemesan"}`
+                  : vehicle.availabilityStatus === "PENDING"
+                    ? `Pending · ${vehicle.bookedBy ?? "Pemesan"}`
+                    : "Available";
+
+              const statusClass =
+                vehicle.availabilityStatus === "BOOKED"
+                  ? "bg-red-50 text-red-700"
+                  : vehicle.availabilityStatus === "PENDING"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-emerald-50 text-emerald-700";
+
+              return (
+                <button
+                  key={vehicle.id}
+                  type="button"
+                  disabled={!isAvailable}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    if (isAvailable) setSelectedVehicle(vehicle.id);
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    isSelected
+                      ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
+                      : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
+                  } disabled:cursor-not-allowed disabled:opacity-50`}
+                >
+                  <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       isSelected
-                        ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
-                        : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
-                    } disabled:cursor-not-allowed disabled:opacity-50`}
+                        ? "bg-white text-red-600"
+                        : "bg-slate-100 text-slate-500"
+                    }`}
                   >
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                        isSelected
-                          ? "bg-white text-red-600"
-                          : "bg-slate-100 text-slate-500"
-                      }`}
-                    >
-                      <CarFront size={22} />
-                    </span>
+                    <CarFront size={22} />
+                  </span>
 
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-bold text-slate-900">
-                        {vehicle.name}
-                      </span>
-                      <span className="mt-1 block truncate text-[10px] text-slate-500">
-                        {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
-                      </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-bold text-slate-900">
+                      {vehicle.name}
                     </span>
+                    <span className="mt-1 block truncate text-[10px] text-slate-500">
+                      {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
+                    </span>
+                  </span>
 
-                    <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        isSelected
-                          ? "bg-red-600 text-white"
-                          : "border-2 border-emerald-500 bg-white"
-                      }`}
-                    >
-                      {isSelected && <Check size={12} strokeWidth={3} />}
-                    </span>
-                  </button>
-                );
-              })}
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${statusClass}`}
+                  >
+                    {statusLabel}
+                  </span>
+                </button>
+              );
+            })}
             </div>
           </section>
 
@@ -579,9 +596,13 @@ export default function VehicleReservationPage() {
                   </p>
                 </div>
 
-                <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
-                  Available
-                </span>
+              <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
+                {selectedVehicleData.availabilityStatus === "AVAILABLE"
+                  ? "Available"
+                  : selectedVehicleData.availabilityStatus === "PENDING"
+                    ? "Pending"
+                    : `Booked · ${selectedVehicleData.bookedBy ?? "Pemesan"}`}
+              </span>
               </div>
 
               <div className="mt-4 space-y-2 border-t border-red-100 pt-3 text-[10px] text-slate-600">

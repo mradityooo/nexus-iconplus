@@ -216,7 +216,7 @@ export default function HomePage() {
               <span className="ml-1.5 inline-block text-[23px]"></span>
             </h2>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-slate-">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
               {t.homeDescription}
             </p>
           </section>

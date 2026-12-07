@@ -101,7 +101,8 @@ export async function POST(request: Request) {
     const allowedFields = [
       "vehicleId",
       "driverId",
-      "usageDate",
+      "startAt",
+      "endAt",
       "destination",
       "purpose",
     ];
@@ -159,50 +160,27 @@ export async function POST(request: Request) {
     }
 
     // Waktu wajib menggunakan ISO 8601 dengan zona waktu
-    const usageDate =
-      typeof body.usageDate === "string" ? body.usageDate : "";
+    const startAtValue =
+      typeof body.startAt === "string" ? body.startAt : "";
+    const endAtValue =
+      typeof body.endAt === "string" ? body.endAt : "";
 
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(usageDate)) {
-      return NextResponse.json(
-        { message: "Tanggal pemakaian tidak valid." },
-        { status: 400 }
-      );
-    }
-
-    const [year, month, day] = usageDate.split("-").map(Number);
-    const dateCheck = new Date(Date.UTC(year, month - 1, day));
+    // Terima waktu ISO 8601 yang menyertakan zona waktu, misalnya berakhiran Z.
+    const isoWithTimezone =
+      /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d+)?(?:Z|[+-]\d{2}:\d{2})$/;
 
     if (
-      dateCheck.getUTCFullYear() !== year ||
-      dateCheck.getUTCMonth() !== month - 1 ||
-      dateCheck.getUTCDate() !== day
+      !isoWithTimezone.test(startAtValue) ||
+      !isoWithTimezone.test(endAtValue)
     ) {
       return NextResponse.json(
-        { message: "Tanggal pemakaian tidak valid." },
+        { message: "Tanggal dan waktu reservasi tidak valid." },
         { status: 400 }
       );
     }
 
-    const todayJakarta = new Intl.DateTimeFormat("en-CA", {
-      timeZone: "Asia/Jakarta",
-      year: "numeric",
-      month: "2-digit",
-      day: "2-digit",
-    }).format(new Date());
-
-    if (usageDate < todayJakarta) {
-      return NextResponse.json(
-        { message: "Tanggal pemakaian tidak boleh sebelum hari ini." },
-        { status: 400 }
-      );
-    }
-
-    const nextDay = new Date(Date.UTC(year, month - 1, day + 1))
-      .toISOString()
-      .slice(0, 10);
-
-    const startAt = new Date(`${usageDate}T00:00:00+07:00`);
-    const endAt = new Date(`${nextDay}T00:00:00+07:00`);
+    const startAt = new Date(startAtValue);
+    const endAt = new Date(endAtValue);
 
     if (
       Number.isNaN(startAt.getTime()) ||
@@ -210,10 +188,17 @@ export async function POST(request: Request) {
       endAt <= startAt
     ) {
       return NextResponse.json(
-        { message: "Rentang tanggal pemakaian tidak valid." },
+        { message: "Waktu pengembalian harus setelah waktu penggunaan." },
         { status: 400 }
       );
-    } 
+    }
+
+    if (startAt <= new Date()) {
+      return NextResponse.json(
+        { message: "Waktu penggunaan harus berada di masa depan." },
+        { status: 400 }
+      );
+    }
 
     // Pemeriksaan dan penyimpanan dalam transaksi Serializable
     const result = await prisma.$transaction(

@@ -159,7 +159,7 @@ export default function MySchedulePage() {
               My Schedule
             </h1>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-slate-">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
               Kelola dan pantau jadwal kendaraan serta perjalanan dinas Anda.
             </p>
           </section>

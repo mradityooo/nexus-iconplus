@@ -188,7 +188,7 @@ export default function CareerPlanningPage() {
               {t.career.title}
             </h2>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-slate-">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
               {t.career.subtitle}
             </p>
           </section>
