@@ -4,6 +4,12 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { useLanguage } from "../context/LanguageContext";
+import AttendanceCamera from "./attendance-camera";
+// Mengimpor fungsi dan tipe data lokasi absensi
+import {
+  getAttendanceLocation,
+  type AttendanceLocation,
+} from "@/lib/attendance-location";
 import {
   ArrowLeft,
   Bell,
@@ -169,7 +175,7 @@ function formatAttendanceDate(date: string, language: "id" | "en") {
 }
 
 export default function LeaveAttendancePage() {
-    const { t, language } = useLanguage();
+  const { t, language } = useLanguage();
   const [view, setView] = useState<"attendance" | "request" | "history">(
     "attendance"
   );
@@ -180,7 +186,7 @@ export default function LeaveAttendancePage() {
   const [reason, setReason] = useState("");
   const [message, setMessage] = useState("");
   const [messageType, setMessageType] =
-  useState<"success" | "error">("error");
+    useState<"success" | "error">("error");
   const [messageDays, setMessageDays] = useState(0);
 
   const [leaveRequests, setLeaveRequests] = useState<LeaveRequest[]>([]);
@@ -188,79 +194,116 @@ export default function LeaveAttendancePage() {
     useState<AttendanceRecord[]>(initialAttendance);
 
 
-useEffect(() => {
-  let active = true;
+  useEffect(() => {
+    let active = true;
 
-  async function loadLeaveRequests() {
-    try {
-      // 1. Ambil riwayat cuti dari API
-      const response = await fetch("/api/leave-requests");
+    async function loadLeaveRequests() {
+      try {
+        // 1. Ambil riwayat cuti dari API
+        const response = await fetch("/api/leave-requests");
 
-      if (!response.ok) {
-        throw new Error("Gagal mengambil pengajuan cuti");
+        if (!response.ok) {
+          throw new Error("Gagal mengambil pengajuan cuti");
+        }
+
+        // 2. Baca data dari Supabase
+        const data: {
+          leaveRequests: LeaveRequestApiRecord[];
+        } = await response.json();
+
+        // 3. Sesuaikan data dengan tampilan NEXUS
+        if (active) {
+          setLeaveRequests(
+            data.leaveRequests.map(mapLeaveRequest)
+          );
+        }
+      } catch (error) {
+        console.error("Gagal memuat pengajuan cuti:", error);
       }
-
-      // 2. Baca data dari Supabase
-      const data: {
-        leaveRequests: LeaveRequestApiRecord[];
-      } = await response.json();
-
-      // 3. Sesuaikan data dengan tampilan NEXUS
-      if (active) {
-        setLeaveRequests(
-          data.leaveRequests.map(mapLeaveRequest)
-        );
-      }
-    } catch (error) {
-      console.error("Gagal memuat pengajuan cuti:", error);
     }
-  }
 
-  void loadLeaveRequests();
+    void loadLeaveRequests();
 
-  return () => {
-    active = false;
-  };
-}, []);
-
+    return () => {
+      active = false;
+    };
+  }, []);
 
 
-useEffect(() => {
-  let active = true;
 
-  async function loadAttendance() {
-    try {
-      const response = await fetch("/api/attendance");
+  useEffect(() => {
+    let active = true;
 
-      if (!response.ok) {
-        throw new Error("Gagal mengambil data absensi");
+    async function loadAttendance() {
+      try {
+        const response = await fetch("/api/attendance");
+
+        if (!response.ok) {
+          throw new Error("Gagal mengambil data absensi");
+        }
+
+        const data: {
+          attendances: AttendanceApiRecord[];
+        } = await response.json();
+
+        if (active) {
+          setAttendance(data.attendances.map(mapAttendance));
+        }
+      } catch (error) {
+        console.error("Gagal memuat absensi:", error);
       }
-
-      const data: {
-        attendances: AttendanceApiRecord[];
-      } = await response.json();
-
-      if (active) {
-        setAttendance(data.attendances.map(mapAttendance));
-      }
-    } catch (error) {
-      console.error("Gagal memuat absensi:", error);
     }
-  }
 
-  void loadAttendance();
+    void loadAttendance();
 
-  return () => {
-    active = false;
-  };
-}, []);
+    return () => {
+      active = false;
+    };
+  }, []);
 
 
+  // Mengatur tampilan check-in
   const [showCheckIn, setShowCheckIn] = useState(false);
+
+  // Menyimpan jenis absensi yang sedang dilakukan karyawan
+  // "check-in" untuk absen masuk
+  // "check-out" untuk absen keluar
+  // null berarti modal kamera sedang ditutup
+  const [cameraAction, setCameraAction] = useState<
+    "check-in" | "check-out" | null
+  >(null);
+
+  // Menyimpan sementara hasil selfie yang sudah dikonfirmasi karyawan
+  // Foto dan jenis absensi disimpan sebelum dikirim ke server
+  const [confirmedSelfie, setConfirmedSelfie] = useState<{
+    photo: string;
+    action: "check-in" | "check-out";
+  } | null>(null);
+
+  // Menyimpan status ketika proses Check-out sedang berjalan
+  // Digunakan untuk mencegah pengguna menekan tombol berulang kali
+  const [isCheckingOut, setIsCheckingOut] = useState(false);
+
+  // Menyimpan status proses Check-in yang sedang berlangsung
+  // Digunakan untuk menonaktifkan tombol selama pengiriman selfie
+  const [isCheckingIn, setIsCheckingIn] = useState(false);
+
+  // Menyimpan hasil pengambilan lokasi perangkat karyawan
+  const [attendanceLocation, setAttendanceLocation] =
+    useState<AttendanceLocation | null>(null);
+
+  // Menyimpan status proses pengambilan lokasi
+  const [isGettingLocation, setIsGettingLocation] =
+    useState(false);
+
+  // Menyimpan pesan kesalahan pengambilan lokasi
+  const [locationError, setLocationError] =
+    useState<string | null>(null);
+
   function showMessage(text: string, type: "success" | "error") {
-  setMessage(text);
-  setMessageType(type);
-}
+    setMessage(text);
+    setMessageType(type);
+  }
 
   const pendingCount = leaveRequests.filter(
     (item) => item.status === "Pending"
@@ -279,8 +322,8 @@ useEffect(() => {
   ).length;
 
   const leaveBalance = Math.max(
-  0,
-  12 -
+    0,
+    12 -
     leaveRequests
       .filter(
         (item) =>
@@ -288,15 +331,15 @@ useEffect(() => {
           (item.status === "Pending" || item.status === "Approved")
       )
       .reduce((total, item) => total + item.days, 0)
-);
+  );
 
   async function submitLeave(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (!reason.trim()) {
-  showMessage("invalidReason", "error");
-  return;
-}
+      showMessage("invalidReason", "error");
+      return;
+    }
 
     if (endDate < startDate) {
       showMessage("invalidDate", "error");
@@ -310,192 +353,367 @@ useEffect(() => {
       Math.round((end.getTime() - start.getTime()) / 86400000) + 1;
 
     if (leaveType === "Annual Leave" && days > leaveBalance) {
-  setMessageDays(leaveBalance);
-  showMessage("insufficientLeaveBalance", "error");
-  return;
-}
-
-   
-try {
-  // Kirim data formulir ke API
-  const response = await fetch("/api/leave-requests", {
-    method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-    },
-    body: JSON.stringify({
-      type: leaveType,
-      startDate,
-      endDate,
-      reason: reason.trim(),
-    }),
-  });
-
-  const data: {
-    leaveRequest?: LeaveRequestApiRecord;
-    error?: string;
-  } = await response.json();
-
-  const savedRequest = data.leaveRequest;
-
-  if (!response.ok || !savedRequest) {
-    showMessage(
-      data.error ?? "Gagal mengajukan cuti",
-      "error"
-    );
-    return;
-  }
-
-  // Tampilkan data yang berhasil disimpan di Supabase
-  setLeaveRequests((current) => [
-    mapLeaveRequest(savedRequest),
-    ...current,
-  ]);
-
-  showMessage("leaveSubmitSuccess", "success");
-
-  // Kosongkan formulir
-  setStartDate("");
-  setEndDate("");
-  setReason("");
-  setView("history");
-} catch (error) {
-  console.error("Gagal mengajukan cuti:", error);
-  showMessage("Gagal menghubungi server", "error");
-}
-
-  }
-
-  
-async function checkIn() {
-  try {
-    // Kirim permintaan Check-in ke API
-    const response = await fetch("/api/attendance", {
-      method: "POST",
-    });
-
-    const data: {
-      attendance?: AttendanceApiRecord;
-      error?: string;
-    } = await response.json();
-
-    // Tangani Check-in gagal
-    if (!response.ok || !data.attendance) {
-      if (response.status === 409) {
-        showMessage("alreadyRecordedError", "error");
-      } else {
-        showMessage(
-          data.error ?? "Gagal melakukan check-in",
-          "error"
-        );
-      }
+      setMessageDays(leaveBalance);
+      showMessage("insufficientLeaveBalance", "error");
       return;
     }
 
-    // Ubah hasil API ke format tampilan NEXUS
-    const record = mapAttendance(data.attendance);
 
-    // Perbarui riwayat menggunakan data dari Supabase
-    setAttendance((current) => [
-      record,
-      ...current.filter((item) => item.date !== record.date),
-    ]);
+    try {
+      // Kirim data formulir ke API
+      const response = await fetch("/api/leave-requests", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          type: leaveType,
+          startDate,
+          endDate,
+          reason: reason.trim(),
+        }),
+      });
 
-    setShowCheckIn(false);
-    showMessage("checkInSuccess", "success");
-  } catch (error) {
-    console.error("Gagal Check-in:", error);
-    showMessage("Gagal menghubungi server", "error");
-  }
-}
+      const data: {
+        leaveRequest?: LeaveRequestApiRecord;
+        error?: string;
+      } = await response.json();
 
+      const savedRequest = data.leaveRequest;
 
-  
-
-async function checkOut() {
-  try {
-    // 1. Kirim permintaan Check-out ke server
-    const response = await fetch("/api/attendance/checkout", {
-      method: "POST",
-    });
-
-    const data: {
-      attendance?: AttendanceApiRecord;
-      error?: string;
-    } = await response.json();
-
-    // 2. Tangani jika Check-out gagal
-    if (!response.ok || !data.attendance) {
-      if (response.status === 404) {
-        showMessage("checkInFirstError", "error");
-      } else if (response.status === 409) {
-        showMessage("alreadyCheckedOutError", "error");
-      } else {
+      if (!response.ok || !savedRequest) {
         showMessage(
-          data.error ?? "Gagal melakukan check-out",
+          data.error ?? "Gagal mengajukan cuti",
           "error"
         );
+        return;
       }
-      return;
+
+      // Tampilkan data yang berhasil disimpan di Supabase
+      setLeaveRequests((current) => [
+        mapLeaveRequest(savedRequest),
+        ...current,
+      ]);
+
+      showMessage("leaveSubmitSuccess", "success");
+
+      // Kosongkan formulir
+      setStartDate("");
+      setEndDate("");
+      setReason("");
+      setView("history");
+    } catch (error) {
+      console.error("Gagal mengajukan cuti:", error);
+      showMessage("Gagal menghubungi server", "error");
     }
 
-    // 3. Ubah hasil database ke format UI NEXUS
-    const record = mapAttendance(data.attendance);
-
-    // 4. Perbarui jam Check-out pada riwayat absensi
-    setAttendance((current) =>
-      current.map((item) =>
-        item.date === record.date ? record : item
-      )
-    );
-
-    // 5. Tampilkan pesan berhasil
-    showMessage("checkOutSuccess", "success");
-  } catch (error) {
-    console.error("Gagal Check-out:", error);
-    showMessage("Gagal menghubungi server", "error");
   }
-}
 
 
+  // ==========================================
+  // FUNGSI MEMULAI ABSENSI DENGAN LOKASI
+  // ==========================================
 
-  
-async function cancelLeave(id: string) {
-  try {
-    // 1. Kirim permintaan hapus ke API
-    const response = await fetch(
-      `/api/leave-requests/${encodeURIComponent(id)}`,
-      {
-        method: "DELETE",
+  async function handleStartAttendance(
+    action: "check-in" | "check-out"
+  ) {
+
+    // Mencegah proses absensi dijalankan berulang kali
+    if (
+      isGettingLocation ||
+      isCheckingIn ||
+      isCheckingOut ||
+      cameraAction !== null
+    ) return;
+
+    // Membersihkan data lokasi dari percobaan sebelumnya
+    setLocationError(null);
+    setAttendanceLocation(null);
+
+    // Mengaktifkan status pengambilan lokasi
+    setIsGettingLocation(true);
+
+    try {
+
+      // Mengambil koordinat dan akurasi lokasi perangkat
+      const location = await getAttendanceLocation();
+
+      // Mengirim data lokasi ke backend untuk validasi Geofencing
+      const response = await fetch("/api/attendance/location", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          latitude: location.latitude,
+          longitude: location.longitude,
+          accuracy: location.accuracy,
+          capturedAt: location.capturedAt,
+        }),
+      });
+
+      // Membaca hasil validasi lokasi dari backend
+      const result = await response.json();
+
+      // Menangani kesalahan ketika API gagal memproses lokasi
+      if (!response.ok) {
+        throw new Error(
+          result.error || "Gagal memvalidasi lokasi absensi."
+        );
       }
-    );
 
-    const data: {
-      message?: string;
-      error?: string;
-    } = await response.json();
+      // Menghentikan proses jika lokasi tidak memenuhi aturan Geofencing
+      if (result.allowed !== true) {
+        throw new Error(
+          result.message || "Lokasi tidak memenuhi aturan absensi."
+        );
+      }
 
-    // 2. Tangani jika penghapusan gagal
-    if (!response.ok) {
-      showMessage(
-        data.error ?? "Gagal menghapus pengajuan cuti",
-        "error"
+      // Menyimpan lokasi setelah berhasil divalidasi oleh backend
+      setAttendanceLocation(location);
+
+      // Membuka kamera setelah lokasi dinyatakan valid
+      setCameraAction(action);
+
+    } catch (error) {
+
+      // Menampilkan pesan apabila pengambilan lokasi gagal
+      setLocationError(
+        error instanceof Error
+          ? error.message
+          : "Gagal mendapatkan lokasi perangkat."
       );
-      return;
+
+    } finally {
+
+      // Mengakhiri status pengambilan lokasi
+      setIsGettingLocation(false);
+
     }
-
-    // 3. Hapus dari tampilan setelah berhasil di Supabase
-    setLeaveRequests((current) =>
-      current.filter((item) => item.id !== id)
-    );
-
-    // 4. Tampilkan pesan berhasil
-    showMessage("leaveRemovedSuccess", "success");
-  } catch (error) {
-    console.error("Gagal menghapus pengajuan:", error);
-    showMessage("Gagal menghubungi server", "error");
   }
-}
+
+  // ==========================================
+  // FUNGSI KONFIRMASI FOTO SELFIE ABSENSI
+  // ==========================================
+
+  function handleConfirmSelfie(photo: string) {
+
+    // Memastikan foto dan jenis absensi tersedia
+    // serta tidak ada proses absensi yang sedang berjalan
+    if (
+      !photo ||
+      !cameraAction ||
+      isCheckingIn ||
+      isCheckingOut
+    ) return;
+
+    // Menyimpan jenis absensi sebelum modal ditutup
+    const action = cameraAction;
+
+    // Menutup modal kamera setelah foto dikonfirmasi
+    setCameraAction(null);
+
+    // Menentukan proses absensi berdasarkan tombol yang dipilih
+    if (action === "check-in") {
+
+      // Mengirim foto selfie ke API Check-in
+      void checkIn(photo);
+
+    } else {
+
+      // Mengirim foto selfie ke API Check-out
+      void checkOut(photo);
+    }
+  }
+
+  // ==========================================
+  // FUNGSI CHECK-IN MENGGUNAKAN FOTO SELFIE
+  // ==========================================
+
+  async function checkIn(photo: string) {
+
+    // Mencegah permintaan berulang saat absensi sedang diproses
+    if (isCheckingIn || isCheckingOut) return;
+
+    // Mengaktifkan status loading Check-in
+    setIsCheckingIn(true);
+
+    try {
+
+      // 1. Mengubah data URL hasil kamera menjadi Blob
+      const photoResponse = await fetch(photo);
+      const photoBlob = await photoResponse.blob();
+
+      // 2. Membuat FormData untuk mengirimkan file foto
+      const formData = new FormData();
+
+      // Menambahkan file selfie dengan nama field
+      // yang sesuai dengan parameter pada API Check-in
+      formData.append("selfie", photoBlob, "checkin-selfie.jpg");
+
+      // 3. Mengirim foto selfie ke API Check-in
+      const response = await fetch("/api/attendance", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data: {
+        attendance?: AttendanceApiRecord;
+        error?: string;
+      } = await response.json();
+
+      // Tangani Check-in gagal
+      if (!response.ok || !data.attendance) {
+        if (response.status === 409) {
+          showMessage("alreadyRecordedError", "error");
+        } else {
+          showMessage(
+            data.error ?? "Gagal melakukan check-in",
+            "error"
+          );
+        }
+        return;
+      }
+
+      // Ubah hasil API ke format tampilan NEXUS
+      const record = mapAttendance(data.attendance);
+
+      // Perbarui riwayat menggunakan data dari Supabase
+      setAttendance((current) => [
+        record,
+        ...current.filter((item) => item.date !== record.date),
+      ]);
+
+      setShowCheckIn(false);
+      showMessage("checkInSuccess", "success");
+    } catch (error) {
+
+      // Menangani kesalahan ketika mengirim data ke server
+      console.error("Gagal Check-in:", error);
+      showMessage("Gagal menghubungi server", "error");
+
+    } finally {
+
+      // Mengakhiri status loading setelah proses selesai
+      // Baik ketika Check-in berhasil maupun gagal
+      setIsCheckingIn(false);
+    }
+  }
+
+
+
+  // Fungsi untuk melakukan Check-out dengan menyertakan foto selfie
+  async function checkOut(photo: string) {
+
+    // Mencegah proses Check-out berjalan berulang kali
+    if (isCheckingOut) return;
+
+    // Menandakan bahwa proses Check-out sedang berlangsung
+    setIsCheckingOut(true);
+
+    try {
+
+      // 1. Mengubah data URL hasil kamera menjadi Blob
+      const photoResponse = await fetch(photo);
+      const photoBlob = await photoResponse.blob();
+
+      // 2. Membuat FormData untuk mengirim file foto ke server
+      const formData = new FormData();
+
+      // Menambahkan foto dengan nama field "selfie"
+      // Nama field harus sesuai dengan yang dibaca oleh API
+      formData.append("selfie", photoBlob, "checkout-selfie.jpg");
+
+      // 3. Mengirim permintaan Check-out beserta foto selfie
+      const response = await fetch("/api/attendance/checkout", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data: {
+        attendance?: AttendanceApiRecord;
+        error?: string;
+      } = await response.json();
+
+      // 2. Tangani jika Check-out gagal
+      if (!response.ok || !data.attendance) {
+        if (response.status === 404) {
+          showMessage("checkInFirstError", "error");
+        } else if (response.status === 409) {
+          showMessage("alreadyCheckedOutError", "error");
+        } else {
+          showMessage(
+            data.error ?? "Gagal melakukan check-out",
+            "error"
+          );
+        }
+        return;
+      }
+
+      // 3. Ubah hasil database ke format UI NEXUS
+      const record = mapAttendance(data.attendance);
+
+      // 4. Perbarui jam Check-out pada riwayat absensi
+      setAttendance((current) =>
+        current.map((item) =>
+          item.date === record.date ? record : item
+        )
+      );
+
+      // 5. Tampilkan pesan berhasil
+      showMessage("checkOutSuccess", "success");
+    } catch (error) {
+
+      // Menangani kesalahan ketika mengirim data ke server
+      console.error("Gagal Check-out:", error);
+      showMessage("Gagal menghubungi server", "error");
+
+    } finally {
+
+      // Mengakhiri status pemrosesan, baik berhasil maupun gagal
+      // Agar tombol dapat digunakan kembali jika diperlukan
+      setIsCheckingOut(false);
+    }
+  }
+
+
+
+  async function cancelLeave(id: string) {
+    try {
+      // 1. Kirim permintaan hapus ke API
+      const response = await fetch(
+        `/api/leave-requests/${encodeURIComponent(id)}`,
+        {
+          method: "DELETE",
+        }
+      );
+
+      const data: {
+        message?: string;
+        error?: string;
+      } = await response.json();
+
+      // 2. Tangani jika penghapusan gagal
+      if (!response.ok) {
+        showMessage(
+          data.error ?? "Gagal menghapus pengajuan cuti",
+          "error"
+        );
+        return;
+      }
+
+      // 3. Hapus dari tampilan setelah berhasil di Supabase
+      setLeaveRequests((current) =>
+        current.filter((item) => item.id !== id)
+      );
+
+      // 4. Tampilkan pesan berhasil
+      showMessage("leaveRemovedSuccess", "success");
+    } catch (error) {
+      console.error("Gagal menghapus pengajuan:", error);
+      showMessage("Gagal menghubungi server", "error");
+    }
+  }
 
 
   const todayRecord = attendance.find(
@@ -523,12 +741,12 @@ async function cancelLeave(id: string) {
             </Link>
 
             <Image
-  src="/nexus.png"
-  alt="NEXUS"
-  width={120}
-  height={40}
-  className="h-10 w-auto object-contain"
-/>
+              src="/nexus.png"
+              alt="NEXUS"
+              width={120}
+              height={40}
+              className="h-10 w-auto object-contain"
+            />
           </div>
 
           <div className="flex items-center gap-4">
@@ -554,7 +772,7 @@ async function cancelLeave(id: string) {
           {/* Title */}
           <section className="mb-5">
             <p className="text-[11px] font-semibold uppercase tracking-wide text-red-600">
-               {t.leaveAttendance.section}
+              {t.leaveAttendance.section}
             </p>
 
             <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-slate-950">
@@ -649,9 +867,9 @@ async function cancelLeave(id: string) {
           <section className="mb-4 rounded-full bg-[#DEDEDE] p-1">
             <div className="grid grid-cols-3 gap-1">
               {[
-                { id: "attendance", label: t.leaveAttendance.attendanceTab},
-                { id: "request", label: t.leaveAttendance.newLeaveTab},
-                { id: "history", label: t.leaveAttendance.myRequestsTab},
+                { id: "attendance", label: t.leaveAttendance.attendanceTab },
+                { id: "request", label: t.leaveAttendance.newLeaveTab },
+                { id: "history", label: t.leaveAttendance.myRequestsTab },
               ].map((item) => (
                 <button
                   key={item.id}
@@ -662,11 +880,10 @@ async function cancelLeave(id: string) {
                     );
                     setMessage("");
                   }}
-                  className={`flex h-9 min-w-0 items-center justify-center rounded-full px-1 text-[10px] font-bold transition-all duration-200 ${
-                    view === item.id
-                      ? "bg-white text-black shadow-sm"
-                      : "text-black hover:bg-white/40"
-                  }`}
+                  className={`flex h-9 min-w-0 items-center justify-center rounded-full px-1 text-[10px] font-bold transition-all duration-200 ${view === item.id
+                    ? "bg-white text-black shadow-sm"
+                    : "text-black hover:bg-white/40"
+                    }`}
                 >
                   <span className="truncate">{item.label}</span>
                 </button>
@@ -675,39 +892,38 @@ async function cancelLeave(id: string) {
           </section>
 
           {message && (
-  <div
-    className={`mb-4 rounded-xl border px-3 py-2.5 text-xs font-medium ${
-      messageType === "success"
-        ? "border-green-200 bg-green-50 text-green-700"
-        : "border-red-200 bg-red-50 text-red-700"
-    }`}
-  >
-    {message === "leaveSubmitSuccess"
-  ? t.leaveAttendance.leaveSubmitSuccess
-  : message === "checkInSuccess"
-    ? t.leaveAttendance.checkInSuccess
-    : message === "checkOutSuccess"
-      ? t.leaveAttendance.checkOutSuccess
-      : message === "leaveRemovedSuccess"
-        ? t.leaveAttendance.leaveRemovedSuccess
-        : message === "alreadyRecordedError"
-          ? t.leaveAttendance.alreadyRecordedError
-          : message === "checkInFirstError"
-            ? t.leaveAttendance.checkInFirstError
-            : message === "alreadyCheckedOutError"
-  ? t.leaveAttendance.alreadyCheckedOutError
-  : message === "invalidReason"
-    ? t.leaveAttendance.invalidReason
-    : message === "invalidDate"
-  ? t.leaveAttendance.invalidDate
-  : message === "insufficientLeaveBalance"
-    ? t.leaveAttendance.insufficientLeaveBalance.replace(
-        "{days}",
-        String(messageDays)
-      )
-    : message}
-  </div>
-)}
+            <div
+              className={`mb-4 rounded-xl border px-3 py-2.5 text-xs font-medium ${messageType === "success"
+                ? "border-green-200 bg-green-50 text-green-700"
+                : "border-red-200 bg-red-50 text-red-700"
+                }`}
+            >
+              {message === "leaveSubmitSuccess"
+                ? t.leaveAttendance.leaveSubmitSuccess
+                : message === "checkInSuccess"
+                  ? t.leaveAttendance.checkInSuccess
+                  : message === "checkOutSuccess"
+                    ? t.leaveAttendance.checkOutSuccess
+                    : message === "leaveRemovedSuccess"
+                      ? t.leaveAttendance.leaveRemovedSuccess
+                      : message === "alreadyRecordedError"
+                        ? t.leaveAttendance.alreadyRecordedError
+                        : message === "checkInFirstError"
+                          ? t.leaveAttendance.checkInFirstError
+                          : message === "alreadyCheckedOutError"
+                            ? t.leaveAttendance.alreadyCheckedOutError
+                            : message === "invalidReason"
+                              ? t.leaveAttendance.invalidReason
+                              : message === "invalidDate"
+                                ? t.leaveAttendance.invalidDate
+                                : message === "insufficientLeaveBalance"
+                                  ? t.leaveAttendance.insufficientLeaveBalance.replace(
+                                    "{days}",
+                                    String(messageDays)
+                                  )
+                                  : message}
+            </div>
+          )}
 
           {/* Attendance */}
           {view === "attendance" && (
@@ -746,29 +962,108 @@ async function cancelLeave(id: string) {
 
                 <button
                   type="button"
-                  onClick={checkIn}
-                  disabled={Boolean(todayRecord)}
+                  onClick={() => void handleStartAttendance("check-in")}
+                  // Menonaktifkan tombol jika sudah absen
+                  // atau sedang melakukan proses absensi
+                  disabled={
+                    Boolean(todayRecord) ||
+                    isCheckingIn ||
+                    isCheckingOut ||
+                    isGettingLocation
+                  }
                   className="flex min-h-11 w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-bold text-white transition hover:bg-slate-700 disabled:cursor-not-allowed disabled:bg-slate-300"
                 >
                   <UserCheck size={17} />
-                  {todayRecord
-  ? t.leaveAttendance.alreadyCheckedIn
-  : t.leaveAttendance.checkInButton}
+                  {/* Menampilkan teks tombol berdasarkan kondisi absensi */}
+                  {isCheckingIn
+                    ? "Memproses Check-in..."
+                    : todayRecord
+                      ? t.leaveAttendance.alreadyCheckedIn
+                      : t.leaveAttendance.checkInButton}
                 </button>
 
-                
-<button
-  type="button"
-  onClick={checkOut}
-  disabled={!todayRecord || todayRecord.checkOut !== "--:--"}
-  className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300"
->
-  <Clock3 size={17} />
-  {todayRecord?.checkOut && todayRecord.checkOut !== "--:--"
-  ? t.leaveAttendance.alreadyCheckedOut
-  : t.leaveAttendance.checkOutButton}
-</button>
 
+                <button
+                  type="button"
+                  onClick={() => void handleStartAttendance("check-out")}
+                  // Menonaktifkan tombol jika belum Check-in,
+                  // sudah Check-out, atau sedang memproses absensi
+                  disabled={
+                    !todayRecord ||
+                    todayRecord.checkOut !== "--:--" ||
+                    isCheckingOut ||
+                    isCheckingIn ||
+                    isGettingLocation
+                  }
+                  className="mt-3 flex min-h-11 w-full items-center justify-center rounded-xl bg-sky-600 px-4 py-3 text-sm font-bold text-white hover:bg-sky-700 disabled:cursor-not-allowed disabled:bg-slate-300"
+                >
+                  <Clock3 size={17} />
+                  {/* Menampilkan teks tombol sesuai status proses absensi */}
+                  {isCheckingOut
+                    ? "Memproses Check-out..."
+                    : todayRecord?.checkOut && todayRecord.checkOut !== "--:--"
+                      ? t.leaveAttendance.alreadyCheckedOut
+                      : t.leaveAttendance.checkOutButton}
+                </button>
+
+
+                {/* Menampilkan informasi saat lokasi sedang diperoleh */}
+                {isGettingLocation && (
+                  <div className="mt-3 rounded-xl border border-blue-200 bg-blue-50 p-3">
+                    <p className="text-center text-sm font-medium text-blue-700">
+                      Sedang mendapatkan dan memvalidasi lokasi...
+                    </p>
+                  </div>
+                )}
+
+                {/* Menampilkan pesan apabila pengambilan lokasi gagal */}
+                {locationError && (
+                  <div
+                    role="alert"
+                    className="mt-3 rounded-xl border border-red-200 bg-red-50 p-3"
+                  >
+                    <p className="text-center text-sm font-medium text-red-700">
+                      {locationError}
+                    </p>
+                  </div>
+                )}
+
+                {/* Menampilkan informasi lokasi yang berhasil diperoleh */}
+                {attendanceLocation && (
+                  <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                    <p className="text-center text-sm font-medium text-emerald-700">
+                      Lokasi memenuhi aturan absensi
+                    </p>
+
+                    <p className="mt-1 text-center text-xs text-emerald-600">
+                      Akurasi lokasi: {Math.round(attendanceLocation.accuracy)} meter
+                    </p>
+                  </div>
+                )}
+
+                {/* Menampilkan modal kamera sesuai jenis absensi yang dipilih */}
+                {cameraAction !== null && (
+                  <AttendanceCamera
+                    // Menutup modal ketika karyawan menekan tombol Batal
+                    onClose={() => setCameraAction(null)}
+
+                    // Menerima hasil selfie ketika tombol Gunakan Foto ditekan
+                    onConfirm={handleConfirmSelfie}
+                  />
+                )}
+
+                {/* Menampilkan informasi bahwa selfie berhasil diterima halaman absensi */}
+                {confirmedSelfie && (
+                  <div className="mt-3 rounded-xl border border-emerald-200 bg-emerald-50 p-3">
+                    <p className="text-center text-xs font-medium text-emerald-700 sm:text-sm">
+                      Foto selfie untuk{" "}
+                      {confirmedSelfie.action === "check-in"
+                        ? "Check-in"
+                        : "Check-out"}{" "}
+                      berhasil diterima. Absensi belum dikirim.
+                    </p>
+                  </div>
+                )}
 
                 {showCheckIn && (
                   <p className="mt-2 text-center text-[10px] text-slate-500">
@@ -790,9 +1085,9 @@ async function cancelLeave(id: string) {
 
                   <span className="rounded-full bg-slate-100 px-3 py-1.5 text-[10px] font-bold text-slate-800">
                     {attendance.length}{" "}
-{language === "en" && attendance.length === 1
-  ? "record"
-  : t.leaveAttendance.records}
+                    {language === "en" && attendance.length === 1
+                      ? "record"
+                      : t.leaveAttendance.records}
                   </span>
                 </div>
 
@@ -813,26 +1108,25 @@ async function cancelLeave(id: string) {
                           </p>
                           <p className="mt-1 text-[10px] text-slate-500">
                             {t.leaveAttendance.weekdays[
-  item.day as keyof typeof t.leaveAttendance.weekdays
-] ?? item.day} · {item.checkIn} – {item.checkOut}
+                              item.day as keyof typeof t.leaveAttendance.weekdays
+                            ] ?? item.day} · {item.checkIn} – {item.checkOut}
                           </p>
                         </div>
                       </div>
 
                       <span
-                        className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${
-                          item.status === "Present"
-                            ? "bg-slate-100 text-slate-800"
-                            : item.status === "Late"
-                              ? "bg-amber-50 text-amber-700"
-                              : "bg-red-50 text-red-700"
-                        }`}
+                        className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-bold ${item.status === "Present"
+                          ? "bg-slate-100 text-slate-800"
+                          : item.status === "Late"
+                            ? "bg-amber-50 text-amber-700"
+                            : "bg-red-50 text-red-700"
+                          }`}
                       >
                         {item.status === "Present"
-  ? t.leaveAttendance.present
-  : item.status === "Late"
-    ? t.leaveAttendance.late
-    : t.leaveAttendance.absent}
+                          ? t.leaveAttendance.present
+                          : item.status === "Late"
+                            ? t.leaveAttendance.late
+                            : t.leaveAttendance.absent}
                       </span>
                     </article>
                   ))}
@@ -900,19 +1194,19 @@ async function cancelLeave(id: string) {
                     className={inputClass}
                     required
                   >
-                    
-<option value="Annual Leave">
-  {t.leaveAttendance.annualLeave}
-</option>
-<option value="Sick Leave">
-  {t.leaveAttendance.sickLeave}
-</option>
-<option value="Personal Leave">
-  {t.leaveAttendance.personalLeave}
-</option>
-<option value="Emergency Leave">
-  {t.leaveAttendance.emergencyLeave}
-</option>
+
+                    <option value="Annual Leave">
+                      {t.leaveAttendance.annualLeave}
+                    </option>
+                    <option value="Sick Leave">
+                      {t.leaveAttendance.sickLeave}
+                    </option>
+                    <option value="Personal Leave">
+                      {t.leaveAttendance.personalLeave}
+                    </option>
+                    <option value="Emergency Leave">
+                      {t.leaveAttendance.emergencyLeave}
+                    </option>
 
                   </select>
                 </div>
@@ -965,7 +1259,7 @@ async function cancelLeave(id: string) {
                       {Math.round(
                         (new Date(`${endDate}T00:00:00`).getTime() -
                           new Date(`${startDate}T00:00:00`).getTime()) /
-                          86400000
+                        86400000
                       ) + 1}{" "}
                       {t.leaveAttendance.dayUnit}
                     </p>
@@ -1076,16 +1370,16 @@ async function cancelLeave(id: string) {
 
                           <div className="min-w-0">
                             <h3 className="text-sm font-bold text-slate-950">
-  {item.type === "Annual Leave"
-    ? t.leaveAttendance.annualLeave
-    : item.type === "Sick Leave"
-      ? t.leaveAttendance.sickLeave
-      : item.type === "Personal Leave"
-        ? t.leaveAttendance.personalLeave
-        : item.type === "Emergency Leave"
-          ? t.leaveAttendance.emergencyLeave
-          : item.type}
-</h3>
+                              {item.type === "Annual Leave"
+                                ? t.leaveAttendance.annualLeave
+                                : item.type === "Sick Leave"
+                                  ? t.leaveAttendance.sickLeave
+                                  : item.type === "Personal Leave"
+                                    ? t.leaveAttendance.personalLeave
+                                    : item.type === "Emergency Leave"
+                                      ? t.leaveAttendance.emergencyLeave
+                                      : item.type}
+                            </h3>
                             <p className="mt-1 text-xs text-slate-500">
                               {item.days} {t.leaveAttendance.calendarDayUnit}
                             </p>
@@ -1093,19 +1387,18 @@ async function cancelLeave(id: string) {
                         </div>
 
                         <span
-                          className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${
-                            item.status === "Approved"
-                              ? "bg-emerald-50 text-emerald-700"
-                              : item.status === "Rejected"
-                                ? "bg-red-50 text-red-700"
-                                : "bg-amber-50 text-amber-700"
-                          }`}
+                          className={`shrink-0 rounded-full px-2 py-1 text-[10px] font-bold ${item.status === "Approved"
+                            ? "bg-emerald-50 text-emerald-700"
+                            : item.status === "Rejected"
+                              ? "bg-red-50 text-red-700"
+                              : "bg-amber-50 text-amber-700"
+                            }`}
                         >
                           {item.status === "Pending"
-  ? t.leaveAttendance.pending
-  : item.status === "Approved"
-    ? t.leaveAttendance.approved
-    : t.leaveAttendance.rejected}
+                            ? t.leaveAttendance.pending
+                            : item.status === "Approved"
+                              ? t.leaveAttendance.approved
+                              : t.leaveAttendance.rejected}
                         </span>
                       </div>
 
@@ -1140,14 +1433,14 @@ async function cancelLeave(id: string) {
                         <button
                           type="button"
                           onClick={() => {
-  const confirmed = window.confirm(
-    t.leaveAttendance.confirmRemoveRequest
-  );
+                            const confirmed = window.confirm(
+                              t.leaveAttendance.confirmRemoveRequest
+                            );
 
-  if (confirmed) {
-    cancelLeave(item.id);
-  }
-}}
+                            if (confirmed) {
+                              cancelLeave(item.id);
+                            }
+                          }}
                           className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 py-2.5 text-xs font-semibold text-slate-700 transition hover:bg-slate-50"
                         >
                           <XCircle size={15} />

@@ -650,9 +650,51 @@ model Attendance {
   // Tanggal absensi
   attendanceDate DateTime @db.Date
 
-  // Jam masuk dan pulang
-  checkInAt  DateTime @db.Timestamptz(3)
+    // Jam masuk dan pulang
+  checkInAt  DateTime  @db.Timestamptz(3)
   checkOutAt DateTime? @db.Timestamptz(3)
+
+  // Foto selfie sebagai bukti absensi masuk
+  // Menyimpan path file dari Supabase Storage
+  checkInSelfiePath String?
+
+  // Foto selfie sebagai bukti absensi keluar
+  // Menyimpan path file dari Supabase Storage
+  checkOutSelfiePath String?
+
+  // ==========================================
+// DATA LOKASI GPS CHECK-IN
+// ==========================================
+
+// Menyimpan koordinat lokasi saat Check-in
+checkInLatitude  Float?
+checkInLongitude Float?
+
+// Menyimpan estimasi akurasi lokasi dalam meter
+checkInAccuracy Float?
+
+// Menyimpan jarak lokasi karyawan dari titik pusat kantor
+checkInDistance Float?
+
+// Menyimpan waktu pengambilan lokasi perangkat
+checkInLocationCapturedAt DateTime? @db.Timestamptz(3)
+
+// ==========================================
+// DATA LOKASI GPS CHECK-OUT
+// ==========================================
+
+// Menyimpan koordinat lokasi saat Check-out
+checkOutLatitude  Float?
+checkOutLongitude Float?
+
+// Menyimpan estimasi akurasi lokasi dalam meter
+checkOutAccuracy Float?
+
+// Menyimpan jarak lokasi karyawan dari titik pusat kantor
+checkOutDistance Float?
+
+// Menyimpan waktu pengambilan lokasi perangkat
+checkOutLocationCapturedAt DateTime? @db.Timestamptz(3)
 
   // Status kehadiran
   status AttendanceStatus @default(PRESENT)
