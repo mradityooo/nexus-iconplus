@@ -342,7 +342,7 @@ export default function VehicleReservationPage() {
                 }`}
               >
                 <Users size={14} />
-                With Driver
+                {t.withDriver}
               </button>
 
               <button
@@ -358,7 +358,7 @@ export default function VehicleReservationPage() {
                 }`}
               >
                 <UserRound size={14} />
-                Without Driver
+                {t.withoutDriver}
               </button>
             </div>
           </section>
@@ -367,7 +367,7 @@ export default function VehicleReservationPage() {
           <section className="mb-7 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xs font-bold text-slate-900">
-                Find Available Vehicle
+                {t.findAvailableVehicle}
               </h2>
               <Search size={15} className="text-slate-600" />
             </div>
@@ -380,7 +380,7 @@ export default function VehicleReservationPage() {
             <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               <div>
                 <label className={labelClass} htmlFor="usageDate">
-                  Usage Date <span className="text-red-600">*</span>
+                  {t.usageDate} <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="usageDate"
@@ -394,7 +394,7 @@ export default function VehicleReservationPage() {
 
               <div>
                 <label className={labelClass} htmlFor="returnDate">
-                  Return Date <span className="text-red-600">*</span>
+                  {t.returnDate} <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="returnDate"
@@ -411,7 +411,7 @@ export default function VehicleReservationPage() {
             <div className="grid grid-cols-2 gap-x-3 gap-y-5">
               <div>
                 <label className={labelClass} htmlFor="destination">
-                  Destination <span className="text-red-600">*</span>
+                  {t.destination} <span className="text-red-600">*</span>
                 </label>
 
                 <div className="relative">
@@ -424,7 +424,7 @@ export default function VehicleReservationPage() {
                     type="text"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    placeholder="Enter location"
+                    placeholder={t.enterlocation}
                     className={`${inputClass} pl-7`}
                     required
                   />
@@ -434,7 +434,7 @@ export default function VehicleReservationPage() {
               {driverType === "with" && (
                 <div>
                   <label className={labelClass} htmlFor="driver">
-                    Select Driver <span className="text-red-600">*</span>
+                    {t.selectDriver} <span className="text-red-600">*</span>
                   </label>
 
                   <div className="relative">
@@ -467,14 +467,14 @@ export default function VehicleReservationPage() {
 
             <div>
               <label className={labelClass} htmlFor="purpose">
-                Purpose <span className="text-red-600">*</span>
+                {t.purpose} <span className="text-red-600">*</span>
               </label>
 
               <textarea
                 id="purpose"
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                placeholder="Enter the purpose of your trip"
+                placeholder={t.enterpurpose}
                 className="min-h-20 w-full resize-none rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
                 maxLength={1000}
                 required
@@ -487,7 +487,7 @@ export default function VehicleReservationPage() {
               className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
-              {searching ? "Searching..." : "Find Available Vehicle"}
+              {searching ? "Searching..." : '{t.findavailablevehicle}'}
             </button>
             </form>
 
@@ -497,7 +497,7 @@ export default function VehicleReservationPage() {
           <section className="mt-6">
             <div className="mb-3 flex items-end justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Vehicle List</h2>
+                <h2 className="text-sm font-bold text-slate-900">{t.vehiclelist}</h2>
                 <p className="mt-1 text-[11px] text-slate-500">
                   {searched
                   ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`

@@ -265,12 +265,17 @@ const translations = {
       usageDate: "Tanggal Penggunaan",
       returnDate: "Tanggal Pengembalian",
       destination: "Tujuan",
+      selectDriver: "Pilih Sopir",
       purpose: "Keperluan",
       withDriver: "Dengan Sopir",
       withoutDriver: "Tanpa Sopir",
       available: "Tersedia",
       pending: "Menunggu",
       booked: "Dipesan",
+      findavailablevehicle: "Cari Kendaraan Yang Tersedia",
+      vehiclelist: "Daftar Kendaraan",
+      enterpurpose: "Masukan Tujuan Perjalanan Anda",
+      enterlocation: "Lokasi Tujuan",
 
       // translations.id
       inspectionOperationalServices: "LAYANAN OPERASIONAL",
@@ -288,7 +293,7 @@ const translations = {
       inspectionVehicle: "Kendaraan",
       inspectionLicensePlate: "Nomor Polisi",
       inspectionDate: "Tanggal Inspeksi",
-      inspectionReturnDate: "Tanggal Inspeksi Pengembalian",
+      inspectionReturnDate: "Tanggal Inspeksi Kembali",
       inspectionOdometerStart: "Odometer Awal",
       inspectionOdometerEnd: "Odometer Akhir",
       inspectionInputKm: "Masukkan KM",
@@ -394,7 +399,7 @@ const translations = {
       claimDescription: "Ajukan dan pantau klaim biaya operasional.",
       claimNew: "Klaim Baru",
       claimMine: "Klaim Saya",
-      claimSummary: "Ringkasan Klaim",
+      claimSummary: "Ringkasan",
       claimCategory: "Kategori",
       claimDate: "Tanggal Transaksi",
       claimReference: "Nomor Referensi",
@@ -432,7 +437,13 @@ const translations = {
       claimLiters: "Liter",
       claimPricePerLiter: "Harga per Liter",
       claimStationLocation: "Lokasi SPBU",
-
+      claimDetailTransaction: "Detail Transaksi",
+      claimManage: "Kelola Pengajuan Anda",
+      claimNoAdd: "Tidak ada klaim yang ditambahkan",
+      claimNo: "Tambahkan transaksi untuk melihatnya di sini",
+      claimView: "Lihat Kwitansi",
+      claimTotalReimburs: "Total Reimbursment",
+      claimStatusReimburs: "Memuat status pengajuan..."
   },
 
 
@@ -694,9 +705,14 @@ const translations = {
       purpose: "Purpose",
       withDriver: "With Driver",
       withoutDriver: "Without Driver",
+      selectDriver: "Select Driver",
       available: "Available",
       pending: "Pending",
       booked: "Booked",
+      findavailablevehicle: "Find Available Vehicle",
+      vehiclelist: "Vehicle List",
+      enterpurpose: "Enter the purpose of your trip",
+      enterlocation: "Enter location",
       
       // translations.en
       inspectionOperationalServices: "OPERATIONAL SERVICES",
@@ -859,7 +875,13 @@ const translations = {
       claimLiters: "Liters",
       claimPricePerLiter: "Price per Liter",
       claimStationLocation: "Station Location",
-
+      claimDetailTransaction: "Transaction Details",
+      claimChooseFile: "Choose File",
+      claimManage: "Manage your expense claims",
+      claimNoAdd: "No claims added",
+      claimNo: "Add a transaction to see it here",
+      claimView: "View Receipt",
+      claimStatusReimburs: "Loading specialization status..."
     },
 
 } as const;

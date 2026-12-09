@@ -607,7 +607,7 @@ const result: InspectionResult | "" = !allChecked
                   ? "✓ Fit for Use"
                   : result === "not-fit"
                     ? "✕ Not Fit for Use"
-                    : "Complete all vehicle checklist items"}
+                    : t.inspectionCompleteChecklist}
               </div>
 
               {result === "not-fit" && (

@@ -563,52 +563,38 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                     {isApproved ? "✓" : isRejected ? "×" : isCurrent ? "•" : ""}
                   </span>
 
-                  <div className="min-w-0 flex-1">
-                    <p
-                      className={`text-[10px] font-semibold ${
-                        isRejected
-                          ? "text-red-700"
-                          : isApproved
-                            ? "text-emerald-700"
-                            : isCurrent
-                              ? "text-blue-700"
-                              : "text-slate-500"
-                      }`}
-                    >
-                      {stage.label}
-                      <p className="mt-0.5 text-[9px] text-slate-500">
-                        
-                        {review
-                          ? `Nama: ${
-                              review.reviewer.employee?.fullName ??
-                              review.reviewer.email
-                            }${
-                              review.reviewer.employee?.position
-                                ? ` (${review.reviewer.employee.position})`
-                                : ""
-                            }`
-                          : isCurrent
-                            ? "Menunggu pemeriksaan"
-                            : "Belum diproses"}
-                      </p>
+                <div
+                  className={`text-[10px] font-semibold ${
+                    isRejected
+                      ? "text-red-700"
+                      : isApproved
+                        ? "text-emerald-700"
+                        : isCurrent
+                          ? "text-blue-700"
+                          : "text-slate-500"
+                  }`}
+                >
+                  {stage.label}
 
-                      {isCurrent ? " — sedang diproses" : ""}
-                      {isRejected ? " — ditolak" : ""}
-                      {isApproved ? " — disetujui" : ""}
-                    </p>
+                  <p className="mt-0.5 text-[9px] text-slate-500">
+                    {review
+                      ? `Nama: ${
+                          review.reviewer.employee?.fullName ??
+                          review.reviewer.email
+                        }${
+                          review.reviewer.employee?.position
+                            ? ` (${review.reviewer.employee.position})`
+                            : ""
+                        }`
+                      : isCurrent
+                        ? "Menunggu pemeriksaan"
+                        : "Belum diproses"}
+                  </p>
 
-                    {review && (
-                      <p className="mt-0.5 text-[9px] text-slate-500">
-                        {new Date(review.createdAt).toLocaleString("id-ID")}
-                      </p>
-                    )}
-
-                    {review?.note && (
-                      <p className="mt-1 whitespace-pre-wrap text-[9px] text-slate-600">
-                        Catatan: {review.note}
-                      </p>
-                    )}
-                  </div>
+                  {isCurrent ? " — sedang diproses" : ""}
+                  {isRejected ? " — ditolak" : ""}
+                  {isApproved ? " — disetujui" : ""}
+                </div>
                 </li>
               );
             })}
@@ -1098,24 +1084,24 @@ export default function ReimbursementPage() {
           {/* Page title */}
           <section className="mb-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0px] text-red-600">
-              Operational Services
+              {t.claimOperationalServices}
             </p>
 
             <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-              Claims
+              {t.claimTitle}
             </h1>
 
             <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
-              Submit a claim for eligible operational and business travel expenses.
+              {t.claimDescription}
             </p>
           </section>
 
           {/* Navigation */}
           <div className="mb-5 grid grid-cols-3 gap-1 rounded-full bg-[#DEDEDE] p-1">
             {[
-              { id: "form", label: "New Claim" },
-              { id: "claims", label: "My Claim" },
-              { id: "summary", label: "Summary" },
+              { id: "form", label: t.claimNew },
+              { id: "claims", label: t.claimMine },
+              { id: "summary", label: t.claimSummary },
             ].map((item) => (
               <button
                 key={item.id}
@@ -1150,7 +1136,7 @@ export default function ReimbursementPage() {
             <>
               <section className="mb-5">
                 <h2 className="mb-3 text-[14px] font-bold text-slate-900">
-                  Expense Category
+                  {t.claimCategory}
                 </h2>
 
                 <div className="grid grid-cols-5 gap-2">
@@ -1186,7 +1172,7 @@ export default function ReimbursementPage() {
               <section className="mb-5 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
                 <div className="mb-3 flex items-center justify-between">
                   <h2 className="text-xs font-bold text-slate-900">
-                    Transaction Details
+                    {t.claimDetailTransaction}
                   </h2>
                   <ReceiptText size={15} className="text-slate-600" />
                 </div>
@@ -1196,7 +1182,7 @@ export default function ReimbursementPage() {
                 <form onSubmit={addClaim} className="space-y-3">
                   <div>
                     <label className={labelClass} htmlFor="transactionDate">
-                      Transaction Date <span className="text-red-600">*</span>
+                      {t.claimDate} <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="transactionDate"
@@ -1210,7 +1196,7 @@ export default function ReimbursementPage() {
 
                   <div>
                     <label className={labelClass} htmlFor="reference">
-                      Vehicle / Trip Reference
+                      {t.claimReference}
                     </label>
                     <input
                       id="reference"
@@ -1223,7 +1209,7 @@ export default function ReimbursementPage() {
 
                   <div>
                     <label className={labelClass} htmlFor="description">
-                      Description <span className="text-red-600">*</span>
+                      {t.claimDescriptionLabel} <span className="text-red-600">*</span>
                     </label>
                     <input
                       id="description"
@@ -1236,11 +1222,11 @@ export default function ReimbursementPage() {
                   </div>
 
                   
-{category === "Fuel" && (
+          {category === "Fuel" && (
   <>
           <div>
             <label className={labelClass} htmlFor="fuelType">
-              Jenis BBM <span className="text-red-600">*</span>
+              {t.claimFuelType} <span className="text-red-600">*</span>
             </label>
             <select
               id="fuelType"
@@ -1257,7 +1243,7 @@ export default function ReimbursementPage() {
 
           <div>
             <label className={labelClass} htmlFor="liters">
-              Jumlah BBM (Liter) <span className="text-red-600">*</span>
+              {t.claimLiters} <span className="text-red-600">*</span>
             </label>
             <input
               id="liters"
@@ -1274,7 +1260,7 @@ export default function ReimbursementPage() {
 
           <div>
             <label className={labelClass} htmlFor="pricePerLiter">
-              Harga per Liter (IDR) <span className="text-red-600">*</span>
+               {t.claimPricePerLiter} <span className="text-red-600">*</span>
             </label>
             <input
               id="pricePerLiter"
@@ -1291,7 +1277,7 @@ export default function ReimbursementPage() {
 
           <div>
             <label className={labelClass} htmlFor="stationLocation">
-              Lokasi SPBU <span className="text-red-600">*</span>
+              {t.claimStationLocation} <span className="text-red-600">*</span>
             </label>
             <input
               id="stationLocation"
@@ -1315,7 +1301,7 @@ export default function ReimbursementPage() {
           {category !== "Fuel" && (
             <div>
               <label className={labelClass} htmlFor="amount">
-                Amount (IDR) <span className="text-red-600">*</span>
+                {t.claimAmount} <span className="text-red-600">*</span>
               </label>
               <input
                 id="amount"
@@ -1333,7 +1319,7 @@ export default function ReimbursementPage() {
 
             <div>
               <label className={labelClass} htmlFor="receipt">
-                Transaction Receipt
+                {t.claimReceipt}
               </label>
 
               <input
@@ -1376,7 +1362,7 @@ export default function ReimbursementPage() {
               />
 
               <p className="mt-1 text-[9px] text-slate-500">
-                JPG, PNG, WebP, atau PDF. Maksimal 5 MB.
+                {t.inspectionPhotoLimit}
               </p>
 
               {receiptFile && (
@@ -1391,7 +1377,7 @@ export default function ReimbursementPage() {
                     className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
                   >
                     <Plus size={15} />
-                    Add Claim
+                    {t.claimAdd}
                   </button>
                 </form>
               </section>
@@ -1405,10 +1391,10 @@ export default function ReimbursementPage() {
                 <div className="mb-3 flex items-center justify-between">
                   <div>
                     <h2 className="text-[14px] font-bold text-slate-900">
-                      My Claim
+                      {t.claimMine}
                     </h2>
                     <p className="mt-0.5 text-[10px] text-slate-500">
-                      Manage your expense claims
+                      {t.claimManage}
                     </p>
                   </div>
 
@@ -1432,10 +1418,10 @@ export default function ReimbursementPage() {
                       className="mx-auto mb-2 text-slate-300"
                     />
                     <p className="text-xs font-semibold text-slate-700">
-                      No claims added
+                      {t.claimNoAdd}
                     </p>
                     <p className="mt-1 text-[10px] text-slate-500">
-                      Add a transaction to see it here.
+                      {t.claimNo}
                     </p>
                   </div>
                 ) : (
@@ -1464,7 +1450,7 @@ export default function ReimbursementPage() {
                               className="mt-2 inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-600 transition hover:bg-blue-100"
                             >
                               <ReceiptText size={12} />
-                              View Receipt
+                              {t.claimView}
                             </a>
                           )}
 
@@ -1479,7 +1465,7 @@ export default function ReimbursementPage() {
                           className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-red-600"
                         >
                           <Trash2 size={12} />
-                          Remove
+                          {t.claimRemove}
                         </button>
                       </div>
                     ))}
@@ -1501,7 +1487,7 @@ export default function ReimbursementPage() {
                   className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={15} />
-                  {saving ? "Saving..." : "Add Claim"}
+                  {saving ? "Saving..." : t.claimAdd}
                 </button>
 
                 <button
@@ -1510,7 +1496,7 @@ export default function ReimbursementPage() {
                   disabled={saving || draftClaims.length === 0}
                   className="h-10 rounded-lg bg-red-600 text-xs font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-slate-300"
                 >
-                  Submit Claim
+                  {t.claimSubmit}
                 </button>
               </div>
             </>
@@ -1521,7 +1507,7 @@ export default function ReimbursementPage() {
             <section className="space-y-4">
               {requestsLoading ? (
                 <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-500">
-                  Memuat status pengajuan...
+                  {t.claimStatusReimburs}
                 </div>
               ) : requestsError ? (
                 <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
