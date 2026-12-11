@@ -91,8 +91,11 @@ export default function LoginPage() {
         return;
       }
 
-      if (result?.url) {
-        window.location.href = result.url;
+      // Memastikan proses login berhasil
+      if (result?.ok && !result.error) {
+        // Mengarahkan pengguna ke dashboard menggunakan
+        // alamat host yang sedang diakses browser
+        window.location.replace("/");
       }
     } catch {
       setError("Terjadi kesalahan saat login. Silakan coba lagi.");
@@ -102,9 +105,9 @@ export default function LoginPage() {
   }
 
   return (
-    
-        <main className="nexus-login-background relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-6 font-sans text-slate-800">
-          <section className="relative z-10 w-full max-w-[360px] rounded-xl border border-white/70 bg-white/80 px-5 py-6 shadow-xl shadow-sky-900/10 backdrop-blur- sm:px-7">
+
+    <main className="nexus-login-background relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-6 font-sans text-slate-800">
+      <section className="relative z-10 w-full max-w-[360px] rounded-xl border border-white/70 bg-white/80 px-5 py-6 shadow-xl shadow-sky-900/10 backdrop-blur- sm:px-7">
         {/* Logo NEXUS */}
         <div className="mb-8 flex justify-center">
           <img
@@ -116,7 +119,7 @@ export default function LoginPage() {
 
         {/* Heading */}
         <div className="mb-7 text-center">
-         
+
           <h1 className="text-1.xl font-bold tracking-tight text-slate-900">
             {mode === "login" ? "Welcome Back" : "Create Account"}
           </h1>
@@ -136,11 +139,10 @@ export default function LoginPage() {
               setMode("login");
               setError("");
             }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-              mode === "login"
-                 ? "bg-white text-slate-900 shadow-sm"
-                 : "text-slate-700 hover:bg-white/40"
-            }`}
+            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${mode === "login"
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-700 hover:bg-white/40"
+              }`}
           >
             Login
           </button>
@@ -151,11 +153,10 @@ export default function LoginPage() {
               setMode("signin");
               setError("");
             }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-              mode === "signin"
-                 ? "bg-white text-slate-900 shadow-sm"
-                 : "text-slate-700 hover:bg-white/40"
-            }`}
+            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${mode === "signin"
+              ? "bg-white text-slate-900 shadow-sm"
+              : "text-slate-700 hover:bg-white/40"
+              }`}
           >
             Sign In
           </button>
@@ -164,32 +165,32 @@ export default function LoginPage() {
         {/* Form */}
         <form onSubmit={handleSubmit} className="space-y-4">
 
-        {/* Employee ID hanya muncul saat Sign In */}
-        {mode === "signin" && (
-          <div>
-            <label
-              htmlFor="employeeCode"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Employee ID
-            </label>
+          {/* Employee ID hanya muncul saat Sign In */}
+          {mode === "signin" && (
+            <div>
+              <label
+                htmlFor="employeeCode"
+                className="mb-2 block text-sm font-medium text-slate-700"
+              >
+                Employee ID
+              </label>
 
-            <div className="relative">
-              <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
+              <div className="relative">
+                <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
 
-              <input
-                id="employeeCode"
-                type="text"
-                autoComplete="off"
-                placeholder="Enter your Employee ID"
-                value={employeeCode}
-                onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
-                required
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
-              />
+                <input
+                  id="employeeCode"
+                  type="text"
+                  autoComplete="off"
+                  placeholder="Enter your Employee ID"
+                  value={employeeCode}
+                  onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
+                  required
+                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
+                />
+              </div>
             </div>
-          </div>
-        )}
+          )}
 
           {/* Email */}
           <div>
@@ -326,7 +327,7 @@ export default function LoginPage() {
             </p>
           )}
 
-          {/* Tombol utama */}     
+          {/* Tombol utama */}
           <button
             type="submit"
             disabled={isLoading}
