@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 import { validateAttendanceLocation } from "@/lib/attendance-location-validator";
+import { getAttendanceWorkMode } from "@/lib/attendance-work-mode";
 
 // ==========================================
 // API VALIDASI LOKASI ABSENSI KARYAWAN
@@ -79,8 +80,14 @@ export async function POST(request: Request) {
         // Mengambil data lokasi dari perangkat karyawan
         const body = await request.json().catch(() => null);
 
-        // Memvalidasi lokasi menggunakan utility terpusat
-        const result = validateAttendanceLocation(body);
+        // Memeriksa apakah karyawan memiliki izin WFA aktif
+        const workModeResult = await getAttendanceWorkMode(employee.id);
+
+        // Memvalidasi lokasi berdasarkan mode kerja dari database
+        const result = validateAttendanceLocation(
+            body,
+            workModeResult.workMode
+        );
 
         // Menolak data lokasi tidak valid atau kedaluwarsa
         if (
@@ -102,6 +109,12 @@ export async function POST(request: Request) {
             allowed: result.allowed,
             reason: result.reason,
             message: result.message,
+
+            // Informasi mode kerja berdasarkan database
+            workMode: workModeResult.workMode,
+            wfaRequestId: workModeResult.wfaRequestId,
+
+            // Informasi validasi GPS
             officeName: result.officeName,
             distance: result.distance,
             accuracy: result.accuracy,
