@@ -8,6 +8,7 @@ import { ArrowLeft, Save, Loader2 } from "lucide-react";
 
 interface Employee {
   id: string;
+  userId: string | null;
   employeeCode: string;
   fullName: string;
   phone: string | null;
@@ -15,6 +16,11 @@ interface Employee {
   position: string | null;
   workLocation: string | null;
   joinDate: string | null;
+  user: {
+    email: string;
+    status: string;
+    role: string;
+  } | null;
 }
 
 export default function EditEmployeePage() {
@@ -25,6 +31,7 @@ export default function EditEmployeePage() {
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
+  const [accountLinked, setAccountLinked] = useState(false);
 
   const [form, setForm] = useState({
     employeeCode: "",
@@ -34,6 +41,9 @@ export default function EditEmployeePage() {
     position: "",
     workLocation: "",
     joinDate: "",
+    email: "",
+    password: "",
+    role: "EMPLOYEE",
   });
 
   useEffect(() => {
@@ -58,7 +68,13 @@ export default function EditEmployeePage() {
           joinDate: employee.joinDate
             ? new Date(employee.joinDate).toISOString().slice(0, 10)
             : "",
+          email: employee.user?.email || "",
+          password: "",
+          role: employee.user?.role || "EMPLOYEE",
         });
+
+        setAccountLinked(Boolean(employee.userId));
+
       } catch (err) {
         setError(
           err instanceof Error ? err.message : "Terjadi kesalahan."
@@ -72,7 +88,7 @@ export default function EditEmployeePage() {
   }, [id]);
 
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) {
     setForm({
       ...form,
@@ -158,6 +174,78 @@ export default function EditEmployeePage() {
             Lengkapi informasi identitas karyawan.
           </p>
         </div>
+
+        <section className="rounded-2xl border border-blue-100 bg-blue-50/70 p-5">
+        <h2 className="font-semibold text-[#0756A5]">Login Account</h2>
+
+        {accountLinked ? (
+          <p className="mt-2 text-sm text-slate-600">
+            Akun sudah terhubung: {form.email} ({form.role}). Pengubahan akun
+            tidak dilakukan melalui form ini.
+          </p>
+        ) : (
+          <>
+            <p className="mt-2 text-sm text-slate-600">
+              Buat akun login untuk karyawan ini.
+            </p>
+
+            <div className="mt-4 grid gap-4 md:grid-cols-2">
+              <div>
+                <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Email Login *
+                </label>
+                <input
+                  name="email"
+                  type="email"
+                  value={form.email}
+                  onChange={handleChange}
+                  autoComplete="email"
+                  required
+                  className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm"
+                />
+              </div>
+
+              <div>
+                <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Role Akun *
+                </label>
+                <select
+                  name="role"
+                  value={form.role}
+                  onChange={handleChange}
+                  required
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3 text-sm"
+                >
+                  <option value="EMPLOYEE">Employee</option>
+                  <option value="GA">GA</option>
+                  <option value="BRANCH_HEAD">Branch Head</option>
+                  <option value="TREASURER">Finance / Bendahara</option>
+                </select>
+              </div>
+
+              <div className="md:col-span-2">
+                <label className="mb-2 block text-sm font-medium text-gray-700">
+                  Password Awal *
+                </label>
+                <input
+                  name="password"
+                  type="password"
+                  value={form.password}
+                  onChange={handleChange}
+                  autoComplete="new-password"
+                  minLength={12}
+                  required
+                  className="w-full rounded-xl border border-gray-200 px-4 py-3 text-sm"
+                />
+                <p className="mt-1 text-xs text-slate-500">
+                  Minimal 12 karakter. Bagikan kepada karyawan secara terpisah dan
+                  aman.
+                </p>
+              </div>
+            </div>
+          </>
+        )}
+        </section>
 
         <div className="grid gap-5 md:grid-cols-2">
           {[

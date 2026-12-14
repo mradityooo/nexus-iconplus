@@ -13,6 +13,13 @@ export async function GET() {
       );
     }
 
+    if (!["GA", "ADMIN"].includes(session.user.role)) {
+    return NextResponse.json(
+        { message: "Anda tidak memiliki akses." },
+        { status: 403 }
+      );
+    }
+
     const drivers = await prisma.driver.findMany({
       orderBy: { createdAt: "desc" },
     });

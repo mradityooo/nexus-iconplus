@@ -41,6 +41,9 @@ const statistics = [
   },
 ];
 
+export const instant = false;
+
+
 export default async function AdminDashboard() {
   const session = await auth();
 
@@ -51,6 +54,19 @@ export default async function AdminDashboard() {
 )
   ) {
     redirect("/login");
+  }
+
+    if (
+    !session?.user ||
+    !["GA", "ADMIN", "BRANCH_HEAD", "TREASURER"].includes(
+      session.user.role
+    )
+  ) {
+    redirect("/login");
+  }
+
+  if (["BRANCH_HEAD", "TREASURER"].includes(session.user.role)) {
+    redirect("/admin/claims");
   }
 
   return (

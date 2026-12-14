@@ -7,6 +7,7 @@ type Props = {
   requestId: string;
   status: string;
   reviewerRole: string;
+  claimCount: number;
 };
 
 const roleStage: Record<string, string> = {
@@ -29,17 +30,25 @@ export default function ClaimReviewActions({
   requestId,
   status,
   reviewerRole,
+  claimCount,
 }: Props) {
   const router = useRouter();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
   const canReview = roleStage[reviewerRole] === status;
+  const hasItems = claimCount > 0;
+
 
   async function submitReview(
     action: "APPROVE" | "REJECT",
     reviewNote?: string
   ) {
+        if (!hasItems) {
+      setError("Pengajuan tidak memiliki item klaim.");
+      return;
+    }
+
     setLoading(true);
     setError("");
 
@@ -88,6 +97,20 @@ export default function ClaimReviewActions({
         {roleStage[reviewerRole]
           ? ". Request ini belum berada pada tahap review akun Anda."
           : ". Akun Anda tidak memiliki tahap review untuk request ini."}
+      </section>
+    );
+  }
+
+  if (!hasItems) {
+    return (
+      <section className="rounded-xl border border-amber-200 bg-amber-50 p-5">
+        <h2 className="font-semibold text-amber-900">
+          Pengajuan tidak dapat direview
+        </h2>
+        <p className="mt-1 text-sm text-amber-800">
+          Request ini tidak memiliki item klaim. Hubungi GA/ADMIN untuk
+          penanganan lebih lanjut.
+        </p>
       </section>
     );
   }

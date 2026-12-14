@@ -1,12 +1,25 @@
-
 import { NextResponse } from "next/server";
+import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
 
 export async function GET() {
   try {
-    const count = await prisma.businessTravelRequest.count();
+    const session = await auth();
 
-console.log("ADMIN BUSINESS TRAVEL COUNT:", count);
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, message: "Silakan login terlebih dahulu." },
+        { status: 401 }
+      );
+    }
+
+    if (!["GA", "ADMIN"].includes(session.user.role)) {
+      return NextResponse.json(
+        { success: false, message: "Anda tidak memiliki akses." },
+        { status: 403 }
+      );
+    }
+
     const businessTravels =
       await prisma.businessTravelRequest.findMany({
         include: {

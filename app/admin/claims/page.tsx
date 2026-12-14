@@ -1,3 +1,4 @@
+
 import Link from "next/link";
 import { auth } from "@/auth";
 import { prisma } from "@/lib/prisma";
@@ -51,6 +52,7 @@ const validStatuses = [
   "REJECTED",
 ] as const;
 
+type ClaimRequestStatus = (typeof validStatuses)[number];
 
 const validCategories = [
   "CAR_WASH",
@@ -68,9 +70,24 @@ export default async function ClaimsPage({
 }: ClaimsPageProps) {
   const session = await auth();
 
-  if (!session?.user || !["GA", "ADMIN"].includes(session.user.role)) {
+  if (
+    !session?.user ||
+    !["GA", "ADMIN", "BRANCH_HEAD", "TREASURER"].includes(
+      session.user.role
+    )
+  ) {
     redirect("/login");
   }
+
+  const reviewerStatus:
+    | "PENDING_BRANCH_HEAD"
+    | "PENDING_TREASURER"
+    | null =
+    session.user.role === "BRANCH_HEAD"
+      ? "PENDING_BRANCH_HEAD"
+      : session.user.role === "TREASURER"
+        ? "PENDING_TREASURER"
+        : null;
 
   const params = await searchParams;
   const q = params.q?.trim() ?? "";
@@ -93,7 +110,12 @@ export default async function ClaimsPage({
    * Jika q dan kategori dipakai bersamaan, keduanya harus cocok.
    */
   const where = {
-    ...(status ? { status } : {}),
+      ...(reviewerStatus
+    ? { status: reviewerStatus }
+    : status
+      ? { status }
+      : {}),
+
     ...(q || category
       ? {
           AND: [
@@ -250,7 +272,8 @@ export default async function ClaimsPage({
         </p>
       </div>
 
-      {/* Statistics */}
+       {/* Statistics */}
+      {!reviewerStatus && (
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
@@ -300,6 +323,7 @@ export default async function ClaimsPage({
           );
         })}
       </div>
+      )}
 
       {/* Claim Requests Table */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
@@ -526,7 +550,7 @@ export default async function ClaimsPage({
                   ? "pointer-events-none border-slate-100 text-slate-300"
                   : "border-slate-200 text-slate-600 hover:bg-slate-50"
               }`}
-            >
+            >   
               <ChevronRight size={15} />
             </Link>
           </div>

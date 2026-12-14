@@ -11,22 +11,29 @@ import {
   CalendarCheck,
   Plane,
   ShieldCheck,
+  ReceiptText,
   LogOut,
 } from "lucide-react";
 import { signOut } from "next-auth/react";
+import { strict } from "assert";
 
 const menus = [
   { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
   { label: "Employees", href: "/admin/employees", icon: Users },
   { label: "Vehicles", href: "/admin/vehicles", icon: CarFront },
   { label: "Drivers", href: "/admin/drivers", icon: UserRound },
+  { label: "Claims", href: "/admin/claims", icon: ReceiptText},
   { label: "Reservations", href: "/admin/reservations", icon: CalendarCheck },
   { label: "Business Travel", href: "/admin/business-travels", icon: Plane },
   { label: "Accounts", href: "/admin/accounts", icon: ShieldCheck },
 ];
 
-export default function AdminSidebar() {
+export default function AdminSidebar ({ role } : { role: string }) {
   const pathname = usePathname();
+
+  const visiblesMenus = ["BRANCH_HEAD", "TREASURER"].includes(role) 
+    ? menus.filter((item) => item.href === "/admin/claims")
+    : menus;
 
   return (
     <aside className="flex h-full w-64 flex-col border-r border-slate-200 bg-white">
@@ -44,7 +51,7 @@ export default function AdminSidebar() {
           Main Menu
         </p>
 
-        {menus.map((item) => {
+        {visiblesMenus.map((item) => {
           const Icon = item.icon;
 
           const active =

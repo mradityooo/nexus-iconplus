@@ -39,6 +39,13 @@ export async function POST(request: Request) {
     }
 
     if (!["GA", "ADMIN"].includes(session.user.role)) {
+    return NextResponse.json(
+        { message: "Anda tidak memiliki akses." },
+        { status: 403 }
+      );
+    }
+
+    if (!["GA", "ADMIN"].includes(session.user.role)) {
       return NextResponse.json(
         { message: "Anda tidak memiliki akses." },
         { status: 403 }

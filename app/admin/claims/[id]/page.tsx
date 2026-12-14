@@ -165,6 +165,17 @@ export default async function ClaimRequestDetailPage({
     notFound();
   }
 
+  const requiredStatus =
+  session.user.role === "BRANCH_HEAD"
+    ? "PENDING_BRANCH_HEAD"
+    : session.user.role === "TREASURER"
+      ? "PENDING_TREASURER"
+      : null;
+
+  if (requiredStatus && claimRequest.status !== requiredStatus) {
+    redirect("/admin/claims");
+  }
+
   const requestStatus = claimRequest.status;
   const requestStatusLabel =
     requestStatusLabels[requestStatus] ?? requestStatus;
@@ -580,6 +591,7 @@ export default async function ClaimRequestDetailPage({
         requestId={claimRequest.id}
         status={claimRequest.status}
         reviewerRole={session.user.role}
+        claimCount={claimRequest.claims.length}
       />
     </div>
   );

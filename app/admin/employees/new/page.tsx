@@ -34,10 +34,13 @@ export default function AddEmployeePage() {
     position: "",
     workLocation: "",
     joinDate: "",
+    email: "",
+    password: "",
+    role: "EMPLOYEE",
   });
 
   function handleChange(
-    e: React.ChangeEvent<HTMLInputElement>
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>
   ) {
     setForm({
       ...form,
@@ -314,16 +317,71 @@ export default function AddEmployeePage() {
               <BadgeCheck size={21} />
             </div>
 
-            <div>
+            <div className="w-full">
               <h3 className="text-sm font-bold text-[#0756A5]">
-                Employee Account Information
+                Login Account
               </h3>
-
-              <p className="mt-2 text-sm leading-6 text-slate-600">
-                An employee account will not be created automatically.
-                The employee can register through the NEXUS User Portal
-                using the Employee ID provided by the administrator.
+              <p className="mt-1 text-sm text-slate-600">
+                Akun login akan dibuat dan ditautkan ke profil karyawan ini.
               </p>
+
+              <div className="mt-4 grid gap-4 md:grid-cols-2">
+                <div>
+                  <label className={labelClass} htmlFor="email">
+                    Email Login *
+                  </label>
+                  <input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={form.email}
+                    onChange={handleChange}
+                    autoComplete="email"
+                    required
+                    className={inputClass}
+                  />
+                </div>
+
+                <div>
+                  <label className={labelClass} htmlFor="role">
+                    Role Akun *
+                  </label>
+                  <select
+                    id="role"
+                    name="role"
+                    value={form.role}
+                    onChange={handleChange}
+                    required
+                    className={inputClass}
+                  >
+                    <option value="EMPLOYEE">Employee</option>
+                    <option value="GA">GA</option>
+                    <option value="BRANCH_HEAD">Branch Head</option>
+                    <option value="TREASURER">Finance / Bendahara</option>
+                  </select>
+                </div>
+
+                <div className="md:col-span-2">
+                  <label className={labelClass} htmlFor="password">
+                    Password Awal *
+                  </label>
+                  <input
+                    id="password"
+                    name="password"
+                    type="password"
+                    value={form.password}
+                    onChange={handleChange}
+                    autoComplete="new-password"
+                    minLength={12}
+                    required
+                    className={inputClass}
+                  />
+                  <p className="mt-1 text-xs text-slate-500">
+                    Minimal 12 karakter. Berikan password kepada karyawan secara
+                    terpisah dan aman.
+                  </p>
+                </div>
+              </div>
             </div>
           </div>
         </section>

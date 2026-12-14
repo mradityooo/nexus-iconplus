@@ -34,6 +34,14 @@ export default async function EmployeesPage({
     redirect("/login");
   }
 
+  const reviewerStatus =
+  session.user.role === "BRANCH_HEAD"
+    ? "PENDING_BRANCH_HEAD"
+    : session.user.role === "TREASURER"
+      ? "PENDING_TREASURER"
+      : null;
+
+
   const params = await searchParams;
   const q = params.q?.trim() ?? "";
   const department = params.department ?? "";

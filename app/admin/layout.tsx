@@ -1,18 +1,28 @@
 import { Suspense } from "react";
 import AdminSidebar from "@/components/admin-sidebar";
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
 
-export default function AdminLayout({
+export const instant = false;
+
+export default async function AdminLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const session = await auth();
+
+  if (!session?.user) {
+    redirect("/login");
+  }
+
   return (
     <div className="flex min-h-screen bg-slate-50">
       <div className="fixed inset-y-0 left-0 z-40 hidden lg:block">
         <Suspense
           fallback={<div className="w-64 shrink-0" aria-hidden="true" />}
         >
-          <AdminSidebar />
+          <AdminSidebar role={session.user.role} />
         </Suspense>
       </div>
 
@@ -28,7 +38,7 @@ export default function AdminLayout({
           </div>
 
           <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-100 font-bold text-[#0095DA]">
-            GA
+            {session.user.role}
           </div>
         </header>
 

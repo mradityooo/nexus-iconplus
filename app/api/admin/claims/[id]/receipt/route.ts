@@ -18,12 +18,17 @@ export async function GET(
     // Verifikasi session
     const session = await auth();
 
-    if (!session?.user || !["GA", "ADMIN"].includes(session.user.role)) {
-      return NextResponse.json(
-        { message: "Unauthorized" },
-        { status: 401 }
-      );
-    }
+  if (
+    !session?.user ||
+    !["GA", "ADMIN", "BRANCH_HEAD", "TREASURER"].includes(
+      session.user.role
+    )
+  ) {
+    return NextResponse.json(
+      { message: "Unauthorized" },
+      { status: 403 }
+    );
+  }
 
     const { id } = await params;
 
@@ -33,6 +38,11 @@ export async function GET(
       select: {
         id: true,
         receiptUrl: true,
+        request: {
+          select: {
+            status: true,
+          },
+        },
       },
     });
 
@@ -40,6 +50,23 @@ export async function GET(
       return NextResponse.json(
         { message: "Claim not found" },
         { status: 404 }
+      );
+    }
+
+    const requiredStatus =
+    session.user.role === "BRANCH_HEAD"
+    ? "PENDING_BRANCH_HEAD"
+    : session.user.role === "TREASURER"
+      ? "PENDING_TREASURER"
+      : null;
+
+    if (
+      requiredStatus &&
+      claim.request?.status !== requiredStatus
+    ) {
+      return NextResponse.json(
+        { message: "Anda tidak memiliki akses ke bukti klaim ini." },
+        { status: 403 }
       );
     }
 
@@ -73,4 +100,4 @@ export async function GET(
       { status: 500 }
     );
   }
-}
+} 

@@ -55,7 +55,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
             return null;
           }
 
-          if (!["GA", "ADMIN"].includes(user.role)) {
+          if (!["GA", "ADMIN", "BRANCH_HEAD", "TREASURER"].includes(user.role)) {
             console.log("[ADMIN AUTH] Role tidak diizinkan");
             return null;
           }

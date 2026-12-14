@@ -7,6 +7,22 @@ export async function GET(
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {
+    const session = await auth();
+
+    if (!session?.user?.id) {
+      return NextResponse.json(
+        { success: false, message: "Silakan login terlebih dahulu." },
+        { status: 401 }
+      );
+    }
+
+    if (!["GA", "ADMIN"].includes(session.user.role ?? "")) {
+      return NextResponse.json(
+        { success: false, message: "Anda tidak memiliki akses." },
+        { status: 403 }
+      );
+    }
+
     const { id } = await params;
 
     const businessTravel = await prisma.businessTravelRequest.findUnique({
@@ -51,7 +67,6 @@ export async function GET(
     );
   }
 }
-
 
 export async function PATCH(
   request: Request,
