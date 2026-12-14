@@ -367,7 +367,7 @@ export default function VehicleReservationPage() {
           <section className="mb-7 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xs font-bold text-slate-900">
-                {t.findAvailableVehicle}
+                {t.findavailablevehicle}
               </h2>
               <Search size={15} className="text-slate-600" />
             </div>
@@ -487,7 +487,7 @@ export default function VehicleReservationPage() {
               className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
-              {searching ? "Searching..." : '{t.findavailablevehicle}'}
+              {searching ? "Searching..." : t.findavailablevehicle}
             </button>
             </form>
 

@@ -578,7 +578,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
 
                   <p className="mt-0.5 text-[9px] text-slate-500">
                     {review
-                      ? `Nama: ${
+                      ? ` ${
                           review.reviewer.employee?.fullName ??
                           review.reviewer.email
                         }${
@@ -591,9 +591,9 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                         : "Belum diproses"}
                   </p>
 
-                  {isCurrent ? " — sedang diproses" : ""}
+                  {/* {isCurrent ? " — sedang diproses" : ""}
                   {isRejected ? " — ditolak" : ""}
-                  {isApproved ? " — disetujui" : ""}
+                  {isApproved ? " — disetujui" : ""} */}
                 </div>
                 </li>
               );
@@ -629,7 +629,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                   {request.status === "PAID"
                     ? "Klaim selesai / cair"
                     : request.status === "PROCESSING_PAYMENT"
-                      ? "Menunggu pencairan"
+                      ? "Dibayarkan"
                       : "Pencairan"}
                 </p>
               </div>
