@@ -443,7 +443,10 @@ const translations = {
       claimNo: "Tambahkan transaksi untuk melihatnya di sini",
       claimView: "Lihat Kwitansi",
       claimTotalReimburs: "Total Reimbursment",
-      claimStatusReimburs: "Memuat status pengajuan..."
+      claimStatusReimburs: "Memuat status pengajuan...",
+      claimBranch: "Kepala Cabang",
+      claimFinance: "keuangan",
+      claimDone: "Dibayar"
   },
 
 
@@ -837,7 +840,7 @@ const translations = {
       claimDescription: "Submit and track your operational expense claims.",
       claimNew: "New Claim",
       claimMine: "My Claims",
-      claimSummary: "Claim Summary",
+      claimSummary: "Summary",
       claimCategory: "Category",
       claimDate: "Transaction Date",
       claimReference: "Reference Number",
@@ -881,7 +884,10 @@ const translations = {
       claimNoAdd: "No claims added",
       claimNo: "Add a transaction to see it here",
       claimView: "View Receipt",
-      claimStatusReimburs: "Loading specialization status..."
+      claimStatusReimburs: "Loading specialization status...",
+      claimBranch: "Branch Head",
+      claimFinance: "Finance",
+      claimDone: "Paid"
     },
 
 } as const;

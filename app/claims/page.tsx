@@ -134,18 +134,18 @@ const enumToCategory: Record<string, string> = {
 const formatRupiah = (amount: number) =>
   "Rp. " + amount.toLocaleString("id-ID");
 
-const reviewStages = [
-  { stage: "GA", label: "GA (General Affairs)" },
-  { stage: "BRANCH_HEAD", label: "Kepala Cabang (Branch Head)" },
-  { stage: "TREASURER", label: "Finance (Bendahara)" },
-] as const;
-
 function ClaimRequestsProgress({
   requests,
 }: {
   requests: ClaimRequestProgress[];
 }) {
   const { t } = useLanguage();
+    const reviewStages = [
+    { stage: "GA", label: "General Affairs" },
+    { stage: "BRANCH_HEAD", label: t.claimBranch },
+    { stage: "TREASURER", label: t.claimFinance },
+  ] as const;
+
 
   const requestStatusLabels: Record<string, string> = {
   PENDING_GA: t.claimWaitingReview,
@@ -467,10 +467,10 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
     <section className="space-y-4">
       <div>
         <h2 className="text-sm font-bold text-slate-900">
-          Status Pengajuan Klaim
+          {t.claimStatus}
         </h2>
         <p className="mt-1 text-[10px] text-slate-500">
-          Pantau proses setiap pengajuan yang sudah dikirim.
+          {t.claimTrackProgress}
         </p>
       </div>
 
@@ -481,7 +481,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10px] text-slate-500">Nomor pengajuan</p>
+              <p className="text-[10px] text-slate-500">{t.claimRequestNumber}</p>
               <p className="mt-0.5 break-all text-xs font-bold text-slate-900">
                 {request.requestNumber}
               </p>
@@ -525,10 +525,10 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
               <Check size={12} strokeWidth={3} />
             </span>
             <div>
-              <p className="text-[10px] font-semibold text-slate-700">
-                Pemohon
+              <p className="text-[10px] font-semibold text-green-700">
+                {t.claimApplicant}
               </p>
-              <p className="mt-0.5 text-[10px] text-slate-600">
+              <p className="mt-0.5 text-[9px] text-slate-700">
                 {request.employee.fullName}
                 {request.employee.position
                   ? ` (${request.employee.position})`
@@ -599,41 +599,38 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
               );
             })}
 
-            <li className="relative z-10 flex gap-3">
-              <span
-                className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[9px] font-bold ${
+          <li className="relative z-10 flex gap-3">
+            <span
+              className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full border text-[9px] font-bold ${
+                request.status === "PROCESSING_PAYMENT" ||
+                request.status === "PAID"
+                  ? "border-emerald-500 bg-emerald-500 text-white"
+                  : "border-slate-300 bg-white text-slate-400"
+              }`}
+            >
+              {request.status === "PROCESSING_PAYMENT" ||
+              request.status === "PAID"
+                ? "✓"
+                : ""}
+            </span>
+
+            <div>
+              <p
+                className={`text-[10px] font-semibold ${
+                  request.status === "PROCESSING_PAYMENT" ||
                   request.status === "PAID"
-                    ? "border-emerald-500 bg-emerald-500 text-white"
-                    : request.status === "PROCESSING_PAYMENT"
-                      ? "border-blue-600 bg-blue-50 text-blue-700"
-                      : "border-slate-300 bg-white text-slate-400"
+                    ? "text-emerald-700"
+                    : "text-slate-500"
                 }`}
               >
                 {request.status === "PAID"
-                  ? "✓"
+                  ? "Klaim selesai / cair"
                   : request.status === "PROCESSING_PAYMENT"
-                    ? "•"
-                    : ""}
-              </span>
-
-              <div>
-                <p
-                  className={`text-[10px] font-semibold ${
-                    request.status === "PAID"
-                      ? "text-emerald-700"
-                      : request.status === "PROCESSING_PAYMENT"
-                        ? "text-blue-700"
-                        : "text-slate-500"
-                  }`}
-                >
-                  {request.status === "PAID"
-                    ? "Klaim selesai / cair"
-                    : request.status === "PROCESSING_PAYMENT"
-                      ? "Dibayarkan"
-                      : "Pencairan"}
-                </p>
-              </div>
-            </li>
+                    ? "Menunggu pencairan"
+                    : "Pencairan"}
+              </p>
+            </div>
+          </li>
           </ol>
 
           {request.status === "REJECTED" && request.reviewNote && (
