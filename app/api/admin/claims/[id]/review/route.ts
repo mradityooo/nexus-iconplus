@@ -46,7 +46,7 @@ export async function PATCH(
     TREASURER: {
       stage: "TREASURER",
       currentStatus: "PENDING_TREASURER",
-      nextStatus: "PROCESSING_PAYMENT",
+      nextStatus: "PAID",
     },
   } as const;
 
