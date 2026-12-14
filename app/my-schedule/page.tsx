@@ -164,41 +164,6 @@ export default function MySchedulePage() {
             </p>
           </section>
 
-          {/* Statistics */}
-          <section className="mb-6 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <div className="flex items-center gap-2">
-                <CalendarDays
-                  size={16}
-                  className="text-sky-700"
-                />
-                <p className="text-[10px] text-slate-500">
-                  Jadwal Mendatang
-                </p>
-              </div>
-
-              <p className="mt-2 text-2xl font-bold text-slate-950">
-                {upcoming.length}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2
-                  size={16}
-                  className="text-emerald-600"
-                />
-                <p className="text-[10px] text-slate-500">
-                  Jadwal Selesai
-                </p>
-              </div>
-
-              <p className="mt-2 text-2xl font-bold text-slate-950">
-                {completed.length}
-              </p>
-            </div>
-          </section>
-
           {/* Tabs */}
           <section className="mb-5 rounded-full bg-[#DEDEDE] p-1">
             <div className="grid grid-cols-2 gap-1">

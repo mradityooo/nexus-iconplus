@@ -449,7 +449,6 @@ const translations = {
       claimDone: "Dibayar"
   },
 
-
   en: {
       employeePortal: "Employee Portal",
       greeting: "Good morning",
