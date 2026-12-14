@@ -21,6 +21,7 @@ interface ClaimsPageProps {
     status?: string;
     category?: string;
     page?: string;
+    view?: string;
   }>;
 }
 
@@ -79,17 +80,47 @@ export default async function ClaimsPage({
     redirect("/login");
   }
 
-  const reviewerStatus:
-    | "PENDING_BRANCH_HEAD"
-    | "PENDING_TREASURER"
-    | null =
+  const params = await searchParams;
+
+  const reviewerStage: "BRANCH_HEAD" | "TREASURER" | null =
     session.user.role === "BRANCH_HEAD"
-      ? "PENDING_BRANCH_HEAD"
+      ? "BRANCH_HEAD"
       : session.user.role === "TREASURER"
-        ? "PENDING_TREASURER"
+        ? "TREASURER"
         : null;
 
-  const params = await searchParams;
+  const reviewerScope =
+    reviewerStage === "BRANCH_HEAD"
+      ? {
+          OR: [
+            { status: "PENDING_BRANCH_HEAD" as const },
+            {
+              reviews: {
+                some: {
+                  reviewerId: session.user.id,
+                  stage: "BRANCH_HEAD" as const,
+                },
+              },
+            },
+          ],
+        }
+      : reviewerStage === "TREASURER"
+        ? {
+            OR: [
+              { status: "PENDING_TREASURER" as const },
+              {
+                reviews: {
+                  some: {
+                    reviewerId: session.user.id,
+                    stage: "TREASURER" as const,
+                  },
+                },
+              },
+            ],
+          }
+        : {};
+
+
   const q = params.q?.trim() ?? "";
 
   // Hanya terima nilai filter yang valid.
@@ -110,11 +141,8 @@ export default async function ClaimsPage({
    * Jika q dan kategori dipakai bersamaan, keduanya harus cocok.
    */
   const where = {
-      ...(reviewerStatus
-    ? { status: reviewerStatus }
-    : status
-      ? { status }
-      : {}),
+     ...reviewerScope,
+    ...(status ? { status } : {}),
 
     ...(q || category
       ? {
@@ -187,9 +215,10 @@ export default async function ClaimsPage({
     rejected,
   ] = await Promise.all([
     prisma.claimRequest.count({ where }),
-    prisma.claimRequest.count(),
+    prisma.claimRequest.count({ where: reviewerScope }),
     prisma.claimRequest.count({
       where: {
+       ...reviewerScope,
         status: {
           in: [
             "PENDING_GA",
@@ -273,7 +302,7 @@ export default async function ClaimsPage({
       </div>
 
        {/* Statistics */}
-      {!reviewerStatus && (
+     
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         {[
           {
@@ -323,7 +352,7 @@ export default async function ClaimsPage({
           );
         })}
       </div>
-      )}
+      
 
       {/* Claim Requests Table */}
       <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
