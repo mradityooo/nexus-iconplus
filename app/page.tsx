@@ -254,11 +254,7 @@ export default function HomePage() {
                   <img
                     src={service.icon}
                     alt={service.name}
-                    className="h-[42px] w-[42px] object-contain brightness-0 saturate-100"
-                    style={{
-                      filter:
-                        "brightness(0) saturate(100%) invert(40%) sepia(94%) saturate(1700%) hue-rotate(165deg) brightness(95%) contrast(102%)",
-                    }}
+                    className="h-[42px] w-[42px] object-contain"
                   />
 
                   </div>

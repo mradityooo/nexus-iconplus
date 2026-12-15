@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA2EE"/><stop offset="1" stop-color="#0A57A5"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D6FBE"/><stop offset="1" stop-color="#08407F"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7A800"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D3162F"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F4FF"/><stop offset="1" stop-color="#9CD3F7"/></linearGradient>
+</defs>
+<rect x="8" y="9" width="35" height="34" rx="6" fill="url(#b)"/>
+<path d="M8 15a6 6 0 0 1 6-6h23a6 6 0 0 1 6 6v4H8z" fill="url(#bd)"/>
+<rect x="14" y="5" width="3.5" height="8" rx="1.7" fill="#FFC400"/><rect x="33" y="5" width="3.5" height="8" rx="1.7" fill="#FFC400"/>
+<circle cx="16" cy="27" r="2.2" fill="#fff"/><circle cx="25" cy="27" r="2.2" fill="#fff"/><circle cx="34" cy="27" r="2.2" fill="#fff"/><circle cx="16" cy="34" r="2.2" fill="#fff"/><circle cx="25" cy="34" r="2.2" fill="#fff"/><circle cx="34" cy="34" r="2.2" fill="#fff"/><circle cx="16" cy="40" r="2.2" fill="#fff"/><circle cx="25" cy="40" r="2.2" fill="#fff"/>
+<circle cx="13" cy="14" r="10" fill="url(#y)" stroke="#fff" stroke-width="2"/>
+<path d="M13 8v6l4 3" fill="none" stroke="#0A57A5" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>

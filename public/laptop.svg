@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA2EE"/><stop offset="1" stop-color="#0A57A5"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D6FBE"/><stop offset="1" stop-color="#08407F"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7A800"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D3162F"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F4FF"/><stop offset="1" stop-color="#9CD3F7"/></linearGradient>
+</defs>
+<rect x="7" y="6" width="34" height="28" rx="4" fill="url(#bd)"/>
+<rect x="10" y="9" width="28" height="22" rx="2" fill="url(#c)"/>
+<path d="M20 12 L20 27 L24 23.500 L27 29.500 L30 28 L27 22 L32.500 22Z" fill="url(#y)" stroke="#F29D00" stroke-width="1" stroke-linejoin="round"/>
+<rect x="2" y="36" width="44" height="6" rx="3" fill="url(#b)"/>
+<rect x="18" y="36" width="12" height="2.5" rx="1.2" fill="#9CD3F7"/></svg>
