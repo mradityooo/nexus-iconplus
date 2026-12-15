@@ -287,7 +287,7 @@ async function removeTravel(id: string) {
           </section>
 
           {/* Stats */}
-          <section className="mb-6 grid grid-cols-3 gap-2">
+          {/* <section className="mb-6 grid grid-cols-3 gap-2">
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
               <p className="text-[10px] text-slate-500">{t.travelTotalRequests}</p>
               <p className="mt-1 text-xl font-bold text-black">
@@ -306,7 +306,7 @@ async function removeTravel(id: string) {
                 {formatRupiah(totalCost)}
               </p>
             </div>
-          </section>
+          </section> */}
 
           {/* Navigation */}
           <section className="mb-3 rounded-full bg-[#DEDEDE] p-1">

@@ -264,7 +264,8 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="h-10 w-full rounded-sm border border-white/35 bg-[#0c376b]/20 pl-12 pr-4 text-base text-white outline-none placeholder:text-white/50 focus:border-white/70"
+              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+                         pl-12 pr-4 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
             />
           </div>
 
@@ -279,7 +280,8 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               minLength={8}
               required
-              className="h-10 w-full rounded-sm border border-white/35 bg-[#0c376b]/20 pl-12 pr-14 text-base text-white outline-none placeholder:text-white/50 focus:border-white/70"
+              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+                         pl-12 pr-14 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
             />
             <button
               type="button"

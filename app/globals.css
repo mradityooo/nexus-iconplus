@@ -208,4 +208,14 @@
   .nexus-login-background::after {
     content: none;
   }
+
+  .login-glass-input:-webkit-autofill,
+  .login-glass-input:-webkit-autofill:hover,
+  .login-glass-input:-webkit-autofill:focus,
+  .login-glass-input:-webkit-autofill:active {
+    -webkit-text-fill-color: white;
+    caret-color: white;
+    -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.15) inset;
+    transition: background-color 99999s ease-out 0s;
+  }
   }

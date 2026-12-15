@@ -213,7 +213,7 @@ export default function VehicleHistoryPage() {
           </section>
 
           {/* Statistics */}
-          <section className="mb-6 grid grid-cols-3 gap-2">
+          {/* <section className="mb-6 grid grid-cols-3 gap-2">
             <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
               <p className="text-[10px] text-black">
                 Total Request
@@ -240,7 +240,7 @@ export default function VehicleHistoryPage() {
                 {cancelledCount}
               </p>
             </div>
-          </section>
+          </section> */}
 
           {/* Search */}
           <section className="mb-4">
