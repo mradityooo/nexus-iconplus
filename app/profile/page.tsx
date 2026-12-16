@@ -64,6 +64,7 @@ export default function ProfilePage() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const [personalInfoOpen, setPersonalInfoOpen] = useState(false);
   const [passwords, setPasswords] = useState({
     current: "",
     next: "",
@@ -119,7 +120,14 @@ export default function ProfilePage() {
   function startEditing() {
     setDraft({ ...profile });
     setEditing(true);
+    setPersonalInfoOpen(true);
     setNotice("");
+
+    window.setTimeout(() => {
+      document
+        .getElementById("personal-info-details")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 0);
   }
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
@@ -328,15 +336,18 @@ export default function ProfilePage() {
                 </span>
               </div>
 
-              {/* {!editing && (
+              {!editing && (
                 <button
-                  type="button"
-                  onClick={startEditing}
-                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
-                >
-                  {p.edit}
-                </button>
-              )} */}
+  type="button"
+  onClick={() => fileInputRef.current?.click()}
+  disabled={photoUploading}
+  aria-label={p.changePhoto}
+  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 disabled:opacity-60"
+>
+  {p.edit}
+</button>
+
+              )}
             </div>
 
             {photoUploading && (
@@ -373,16 +384,103 @@ export default function ProfilePage() {
             </h2>
 
             <nav className="divide-y divide-slate-100">
-              <Link
-                href="/profile/personal-info"
-                className="flex min-h-14 items-center gap-3 px-1 transition active:opacity-70"
+            <div className="border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => setPersonalInfoOpen((open) => !open)}
+                aria-expanded={personalInfoOpen}
+                aria-controls="personal-info-details"
+                className="flex min-h-14 w-full items-center gap-3 px-1 text-left"
               >
                 <UserRound size={17} className="shrink-0 text-slate-500" />
                 <span className="flex-1 text-xs font-medium text-slate-800">
                   Informasi Pribadi
                 </span>
-                <ChevronRight size={17} className="text-slate-400" />
-              </Link>
+                <ChevronRight
+                  size={17}
+                  className={`text-slate-400 transition-transform ${
+                    personalInfoOpen ? "rotate-90" : ""
+                  }`}
+                />
+              </button>
+
+            {personalInfoOpen && (
+              <div id="personal-info-details" className="px-1 pb-4 pl-8">
+                {editing ? (
+                  <form onSubmit={saveProfile} className="space-y-3">
+                    {fields.map(({ key }) => (
+                      <div key={key}>
+                        <label
+                          htmlFor={`profile-${key}`}
+                          className="mb-1 block text-[11px] font-medium text-slate-500"
+                        >
+                          {labels[key]}
+                        </label>
+
+                        <input
+                          id={`profile-${key}`}
+                          type={key === "email" ? "email" : "text"}
+                          value={draft[key]}
+                          readOnly={key === "employeeId" || key === "email"}
+                          onChange={(event) =>
+                            setDraft((previous) => ({
+                              ...previous,
+                              [key]: event.target.value,
+                            }))
+                          }
+                          className={`w-full rounded-lg border px-3 py-2 text-xs outline-none ${
+                            key === "employeeId" || key === "email"
+                              ? "border-slate-200 bg-slate-50 text-slate-500"
+                              : "border-slate-300 bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                          }`}
+                        />
+                      </div>
+                    ))}
+
+                    <div className="flex gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={cancelEditing}
+                        className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                      >
+                        Batal
+                      </button>
+
+                      <button
+                        type="submit"
+                        disabled={saving}
+                        className="flex-1 rounded-full bg-sky-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                      >
+                        {saving ? "Menyimpan..." : "Simpan"}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="space-y-3">
+                    {fields.map(({ key }) => (
+                      <div key={key}>
+                        <p className="text-[11px] font-medium text-slate-500">
+                          {labels[key]}
+                        </p>
+                        <p className="mt-0.5 break-words text-xs text-slate-800">
+                          {profile[key] || "—"}
+                        </p>
+                      </div>
+                    ))}
+
+                    <button
+                      type="button"
+                      onClick={startEditing}
+                      className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                    >
+                      Edit Profil
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
+
+            </div>
 
               <div className="border-b border-slate-100">
                 <button
@@ -442,7 +540,7 @@ export default function ProfilePage() {
                           }
                           required
                           minLength={8}
-                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-sm outline-none focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none transition focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
                         />
                       </div>
                     ))}
@@ -451,7 +549,7 @@ export default function ProfilePage() {
 
                     <button
                       type="submit"
-                      className="w-full rounded-lg bg-sky-700 px-4 py-2.5 text-sm font-semibold text-white hover:bg-sky-800"
+                      className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-white-700 px-4 py-2 text-xs font-semibold text-white transition bg-sky-700"
                     >
                       {p.savePassword}
                     </button>
