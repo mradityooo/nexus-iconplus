@@ -419,10 +419,6 @@ export type InspectionTemplateUpdateOneRequiredWithoutItemsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.InspectionTemplateUpdateToOneWithWhereWithoutItemsInput, Prisma.InspectionTemplateUpdateWithoutItemsInput>, Prisma.InspectionTemplateUncheckedUpdateWithoutItemsInput>
 }
 
-export type BoolFieldUpdateOperationsInput = {
-  set?: boolean
-}
-
 export type InspectionTemplateCreateWithoutItemsInput = {
   id?: string
   name: string

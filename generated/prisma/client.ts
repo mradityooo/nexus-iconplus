@@ -52,6 +52,11 @@ export type User = Prisma.UserModel
  */
 export type Employee = Prisma.EmployeeModel
 /**
+ * Model News
+ * 
+ */
+export type News = Prisma.NewsModel
+/**
  * Model Vehicle
  * 
  */
