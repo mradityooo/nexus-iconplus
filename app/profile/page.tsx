@@ -276,7 +276,7 @@ export default function ProfilePage() {
 
 
         {/* Ringkasan profil di area biru */}
-        <div className="px-6 pt-5">
+        <div className="px-6 pb-9 pt-5">
           <section className="py-2 text-white">
             <div className="flex items-center gap-4">
               <div className="relative h-[68px] w-[68px] shrink-0">
@@ -319,36 +319,34 @@ export default function ProfilePage() {
                 <h2 className="truncate text-base font-bold text-white">
                   {profile.name || (profileLoading ? "Memuat profil..." : "Nama belum tersedia")}
                 </h2>
-                <p className="mt-1 truncate text-sm text-white/75">
+                <p className="mt-0 truncate text-xs text-white/75">
                   {profile.email}
                 </p>
-                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[11px] font-medium text-emerald-700">
-                  <Check size={12} />
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700">
+                  {/* <Check size={12} /> */}
                   {p.active}
                 </span>
               </div>
 
-              {!editing && (
+              {/* {!editing && (
                 <button
                   type="button"
                   onClick={startEditing}
-                  className="shrink-0 rounded-lg border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
+                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10"
                 >
                   {p.edit}
                 </button>
-              )}
+              )} */}
             </div>
 
             {photoUploading && (
               <p className="mt-3 text-xs text-white/70">Mengunggah foto...</p>
             )}
-
-            <p className="mt-3 text-[11px] text-white/70">{p.uploadHint}</p>
           </section>
         </div>
 
         {/* Panel putih: mulai tepat di bawah teks uploadHint */}
-        <div className="relative -mt-1 flex-1 rounded-t-[24px] bg-white px-6 pb-8 pt-6">
+        <div className="relative -mt-4 flex-1 rounded-t-[24px] bg-white px-6 pb-8 pt-6">
 
           {/* Pesan status */}
           {notice && (
