@@ -338,14 +338,14 @@ export default function ProfilePage() {
 
               {!editing && (
                 <button
-  type="button"
-  onClick={() => fileInputRef.current?.click()}
-  disabled={photoUploading}
-  aria-label={p.changePhoto}
-  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 disabled:opacity-60"
->
-  {p.edit}
-</button>
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={photoUploading}
+                  aria-label={p.changePhoto}
+                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 disabled:opacity-60"
+                >
+                  {p.edit}
+                </button>
 
               )}
             </div>
