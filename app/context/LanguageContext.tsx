@@ -1,5 +1,6 @@
 "use client";
 
+import { profile } from "console";
 import {
   createContext,
   useContext,
@@ -446,7 +447,40 @@ const translations = {
       claimStatusReimburs: "Memuat status pengajuan...",
       claimBranch: "Kepala Cabang",
       claimFinance: "keuangan",
-      claimDone: "Dibayar"
+      claimDone: "Dibayar",
+
+      profile: {
+      title: "Profil Saya",
+      subtitle: "Informasi pribadi dan pengaturan akun",
+      active: "Karyawan Aktif",
+      personalInfo: "Informasi Pribadi",
+      employeeId: "ID Karyawan",
+      fullName: "Nama Lengkap",
+      email: "Email Perusahaan",
+      phone: "Nomor Telepon",
+      department: "Departemen",
+      position: "Jabatan",
+      location: "Lokasi Kerja",
+      joinDate: "Tanggal Bergabung",
+      edit: "Edit Profil",
+      save: "Simpan Perubahan",
+      cancel: "Batal",
+      changePhoto: "Ganti Foto",
+      changePassword: "Ubah Kata Sandi",
+      passwordSubtitle: "Perbarui kata sandi akun Anda",
+      currentPassword: "Kata Sandi Saat Ini",
+      newPassword: "Kata Sandi Baru",
+      confirmPassword: "Konfirmasi Kata Sandi",
+      savePassword: "Perbarui Kata Sandi",
+      success: "Profil berhasil diperbarui",
+      passwordSuccess: "Kata sandi berhasil diperbarui",
+      passwordMismatch: "Konfirmasi kata sandi tidak cocok",
+      passwordRequired: "Semua kolom kata sandi wajib diisi",
+      passwordDemo: "Fitur kata sandi masih berupa prototype",
+      uploadHint: "PNG atau JPG, maksimal 5 MB",
+      account: "Pengaturan Akun",
+      photoError: "Ukuran foto maksimal 5 MB",
+      }
   },
 
   en: {
@@ -886,7 +920,40 @@ const translations = {
       claimStatusReimburs: "Loading specialization status...",
       claimBranch: "Branch Head",
       claimFinance: "Finance",
-      claimDone: "Paid"
+      claimDone: "Paid",
+
+      profile: {
+      title: "My Profile",
+      subtitle: "Personal information and account settings",
+      active: "Active Employee",
+      personalInfo: "Personal Information",
+      employeeId: "Employee ID",
+      fullName: "Full Name",
+      email: "Work Email",
+      phone: "Phone Number",
+      department: "Department",
+      position: "Position",
+      location: "Work Location",
+      joinDate: "Join Date",
+      edit: "Edit Profile",
+      save: "Save Changes",
+      cancel: "Cancel",
+      changePhoto: "Change Photo",
+      changePassword: "Change Password",
+      passwordSubtitle: "Update your account password",
+      currentPassword: "Current Password",
+      newPassword: "New Password",
+      confirmPassword: "Confirm Password",
+      savePassword: "Update Password",
+      success: "Profile updated successfully",
+      passwordSuccess: "Password updated successfully",
+      passwordMismatch: "Password confirmation does not match",
+      passwordRequired: "All password fields are required",
+      passwordDemo: "Password feature is still a prototype",
+      uploadHint: "PNG or JPG, up to 5 MB",
+      account: "Account Settings",
+      photoError: "Photo must be 5 MB or less",
+      }
     },
 
 } as const;
