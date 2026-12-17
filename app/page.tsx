@@ -384,60 +384,23 @@ useEffect(() => {
 
               return (
                 <div className="overflow-hidden rounded-md bg-slate-100">
-                  <Link href="/news" className="group block">
-                    <div className="relative aspect-[16/7] w-full overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-blue-100">
-                      {item.imageUrl && (
-                        <img
-                          src={item.imageUrl}
-                          alt=""
-                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                        />
-                      )}
-                    </div>
+                <Link href={`/news/${item.id}`} className="group block">
+                  <div className="relative aspect-[16/7] w-full overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-blue-100">
+                    {item.imageUrl && (
+                      <img
+                        src={item.imageUrl}
+                        alt=""
+                        className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                      />
+                    )}
+                  </div>
 
-                    <div className="bg-cyan-50/80 px-3 py-3">
-                      <h4 className="text-[13px] font-semibold leading-snug text-slate-900">
-                        {item.title}
-                      </h4>
-                      {item.summary && (
-                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                          {item.summary}
-                        </p>
-                      )}
-                    </div>
-                  </Link>
-
-                  {newsItems.length > 1 && (
-                    <div className="flex items-center justify-between px-3 py-2">
-                      <button
-                        type="button"
-                        aria-label="Berita sebelumnya"
-                        onClick={() =>
-                          setActiveNewsIndex(
-                            (activeNewsIndex - 1 + newsItems.length) % newsItems.length
-                          )
-                        }
-                        className="rounded px-3 py-1 text-sm font-semibold text-slate-700 hover:bg-white"
-                      >
-                        ‹
-                      </button>
-
-                      <span className="text-xs text-slate-500">
-                        {activeNewsIndex + 1} / {newsItems.length}
-                      </span>
-
-                      <button
-                        type="button"
-                        aria-label="Berita berikutnya"
-                        onClick={() =>
-                          setActiveNewsIndex((activeNewsIndex + 1) % newsItems.length)
-                        }
-                        className="rounded px-3 py-1 text-sm font-semibold text-slate-700 hover:bg-white"
-                      >
-                        ›
-                      </button>
-                    </div>
-                  )}
+                  <div className="bg-cyan-50/80 px-3 py-3">
+                    <h4 className="text-[13px] font-semibold leading-snug text-slate-900">
+                      {item.title}
+                    </h4>
+                  </div>
+                </Link>
                 </div>
               );
             })()
