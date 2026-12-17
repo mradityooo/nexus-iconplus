@@ -20,6 +20,7 @@ import {
   UserRound,
   CircleHelp,
   X,
+  Sun,
 } from "lucide-react";
 
 import { signOut } from "next-auth/react";
@@ -69,7 +70,19 @@ export default function ProfilePage() {
     current: "",
     next: "",
     confirm: "",
+    
   });
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+  const timer = window.setTimeout(() => {
+    setIsDarkMode(
+      document.documentElement.classList.contains("dark")
+    );
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
   async function loadProfile() {
@@ -258,6 +271,17 @@ export default function ProfilePage() {
     { key: "location", icon: MapPin },
     { key: "joinDate", icon: Clock3 },
   ];
+
+  function setDarkMode(enabled: boolean) {
+  setIsDarkMode(enabled);
+  document.documentElement.classList.toggle("dark", enabled);
+
+  try {
+    localStorage.setItem("nexus-theme", enabled ? "dark" : "light");
+     } catch {
+    // Abaikan jika localStorage tidak tersedia.
+    }
+  }
 
   return (
   <main className="min-h-dvh bg-[#07517A]">
@@ -580,29 +604,45 @@ export default function ProfilePage() {
           </section>
 
           <section className="mt-6">
-            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Bantuan
-            </h2>
-          <button
-              type="button"
-              onClick={() => {
-                const root = document.documentElement;
-                const isDark = root.classList.toggle("dark");
+            <div className="flex min-h-14 items-center justify-between border-b border-slate-100 px-1">
+              <span className="flex items-center gap-3">
+                <Sun size={17} className="shrink-0 text-slate-500" />
+                <span className="text-xs font-medium text-slate-800">
+                  Mode Gelap
+                </span>
+              </span>
 
-                try {
-                  localStorage.setItem("nexus-theme", isDark ? "dark" : "light");
-                } catch {
-                  // Tema tetap berubah untuk sesi ini jika penyimpanan browser tidak tersedia.
-                }
-              }}
-              className="flex w-full items-center justify-between border-b border-slate-100 px-1 py-4 text-left"
-            >
-            <span className="flex items-center gap-3">
-              <span aria-hidden="true" className="text-lg text-slate-500">☾</span>
-              <span className="flex-1 text-xs font-medium text-slate-800">Mode Gelap</span>
-            </span>
-            <span aria-hidden="true" className="text-slate-400">›</span>
-          </button>
+              <div
+                role="group"
+                aria-label="Mode Gelap"
+                className="grid grid-cols-2 gap-1 rounded-full bg-[#DEDEDE] p-1"
+              >
+              <button
+                type="button"
+                aria-label="Mode terang"
+                aria-pressed={!isDarkMode}
+                onClick={() => setDarkMode(false)}
+                className={`h-4 w-4 rounded-full transition-all duration-200 ${
+                  !isDarkMode
+                    ? "bg-white shadow-sm"
+                    : "hover:bg-white/40"
+                }`}
+              />
+
+                <button
+                  type="button"
+                  aria-label="Mode Gelap"
+                  aria-pressed={isDarkMode}
+                  onClick={() => setDarkMode(true)}
+                  className={`h-4 w-4 rounded-full transition-all duration-200 ${
+                    isDarkMode
+                      ? "bg-white shadow-sm"
+                      : "hover:bg-white/40"
+                  }`}
+                />
+            
+              </div>
+            </div>
           </section>
 
           {/* Logout */}

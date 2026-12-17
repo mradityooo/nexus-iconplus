@@ -1,4 +1,4 @@
-
+import ThemeInitializer from "./components/ThemeInitializer";
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
@@ -36,28 +36,15 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
 
-  return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `
-              try {
-                if (localStorage.getItem("nexus-theme") === "dark") {
-                  document.documentElement.classList.add("dark");
-                }
-              } catch {}
-            `,
-          }}
-        />
-      </head>
-
-      <body className="min-h-full flex flex-col">
-        <Providers>{children}</Providers>
-      </body>
-    </html>
-  );
+return (
+  <html
+    lang="en"
+    className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+  >
+    <body className="min-h-full flex flex-col">
+      <ThemeInitializer />
+      <Providers>{children}</Providers>
+    </body>
+  </html>
+);
 }
