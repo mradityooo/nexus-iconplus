@@ -311,11 +311,11 @@ export default function LoginPage() {
           )}
 
           {mode === "login" && (
-            <div className="flex justify-end">
+            <div className="-translate-y-3 flex justify-end">
               <button
                 type="button"
                 onClick={() => setError("Fitur Forgot Password belum tersedia.")}
-                className="text-sm font-medium text-amber-300"
+                className="text-xs font-medium text-amber-300"
               >
                 Forgot password?
               </button>
@@ -337,7 +337,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[#ffb91f] px-5 text-base font-semibold text-white transition hover:bg-[#f4aa08] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[#ffb91f] px-5 text-sm font-semibold text-white transition hover:bg-[#f4aa08] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading
               ? "Please wait..."

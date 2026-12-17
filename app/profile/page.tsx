@@ -579,6 +579,32 @@ export default function ProfilePage() {
             </nav>
           </section>
 
+          <section className="mt-6">
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Bantuan
+            </h2>
+          <button
+              type="button"
+              onClick={() => {
+                const root = document.documentElement;
+                const isDark = root.classList.toggle("dark");
+
+                try {
+                  localStorage.setItem("nexus-theme", isDark ? "dark" : "light");
+                } catch {
+                  // Tema tetap berubah untuk sesi ini jika penyimpanan browser tidak tersedia.
+                }
+              }}
+              className="flex w-full items-center justify-between border-b border-slate-100 px-1 py-4 text-left"
+            >
+            <span className="flex items-center gap-3">
+              <span aria-hidden="true" className="text-lg text-slate-500">☾</span>
+              <span className="flex-1 text-xs font-medium text-slate-800">Mode Gelap</span>
+            </span>
+            <span aria-hidden="true" className="text-slate-400">›</span>
+          </button>
+          </section>
+
           {/* Logout */}
           <button
             type="button"

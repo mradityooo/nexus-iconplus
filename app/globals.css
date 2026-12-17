@@ -218,4 +218,35 @@
     -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.15) inset;
     transition: background-color 99999s ease-out 0s;
   }
+
+  html.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  }
+
+  html.dark .bg-white {
+    background-color: #1e293b !important;
+  }
+
+  html.dark .bg-slate-50,
+  html.dark .bg-slate-100 {
+    background-color: #273449 !important;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-600,
+  html.dark .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+
+  html.dark .border-slate-100,
+  html.dark .border-slate-200,
+  html.dark .border-slate-300 {
+    border-color: #475569 !important;
+  }
   }
