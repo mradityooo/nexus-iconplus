@@ -107,11 +107,24 @@ const activities = [
   },
 ];
 
+type NewsItem = {
+  id: string;
+  title: string;
+  summary: string | null;
+  content: string;
+  imageUrl: string | null;
+  publishedAt: string | null;
+};
+
 export default function HomePage() {
   const { language, setLanguage, t } = useLanguage();
   const [accountName, setAccountName] = useState("");
   const router = useRouter();
   const firstName = accountName.trim().split(/\s+/)[0] || "Pengguna";
+  const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
+  const [newsLoading, setNewsLoading] = useState(true);
+  const [newsError, setNewsError] = useState("");
+  const [activeNewsIndex, setActiveNewsIndex] = useState(0);
 
   useEffect(() => {
   async function loadAccountName() {
@@ -134,6 +147,48 @@ export default function HomePage() {
 
   void loadAccountName();
   }, []);
+
+  useEffect(() => {
+  let cancelled = false;
+
+  fetch("/api/news", { cache: "no-store" })
+    .then(async (response) => {
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Gagal memuat berita.");
+      }
+
+      return result.data as NewsItem[];
+    })
+    .then((items) => {
+      if (!cancelled) setNewsItems(items);
+    })
+    .catch((error: unknown) => {
+      if (!cancelled) {
+        setNewsError(
+          error instanceof Error ? error.message : "Gagal memuat berita."
+        );
+      }
+    })
+    .finally(() => {
+      if (!cancelled) setNewsLoading(false);
+    });
+
+  return () => {
+    cancelled = true;
+  };
+  }, []);
+
+useEffect(() => {
+  if (newsItems.length < 2) return;
+
+  const timer = window.setInterval(() => {
+    setActiveNewsIndex((index) => (index + 1) % newsItems.length);
+  }, 5000);
+
+  return () => window.clearInterval(timer);
+}, [newsItems.length]);
 
   return (
     <main
@@ -304,32 +359,90 @@ export default function HomePage() {
           </section>
   
         {/* News */}
-          <section className="-mt-4">
-            <div className="mb-3 border-b border-slate-300 pb-2">
-              <h3 className="text-[17px] font-bold tracking-[-0.35px] text-slate-900">
-                {t.news}
-              </h3>
-            </div>
+        <section className="-mt-4">
+          <div className="mb-3 border-b border-slate-300 pb-2">
+            <h3 className="text-[17px] font-bold tracking-[-0.35px] text-slate-900">
+              {t.news}
+            </h3>
+          </div>
 
-            <Link
-              href="/news"
-              className="group block overflow-hidden rounded-md bg-slate-100 transition active:scale-[0.99]"
-            >
-              <div className="relative aspect-[16/7] w-full overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-blue-100">
-                {/* <img
-                  src="/news-banner.jpg"
-                  alt="NEXUS News"
-                  className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
-                /> */}
-              </div>
-              <div className="bg-cyan-50/80 px-3 py-3">
-              <h4 className="text-[12px] font-medium leading-relaxed text-black-1000 transition group-hover:text-blue-800">
-                {t.newsPlaceholder}
-              </h4>
+          {newsLoading ? (
+            <div className="rounded-md bg-slate-100 p-5 text-sm text-slate-500">
+              Memuat berita...
             </div>
-            </Link>
-          </section>
+          ) : newsError ? (
+            <div className="rounded-md bg-slate-100 p-5 text-sm text-slate-600">
+              Berita belum dapat dimuat.
+            </div>
+          ) : newsItems.length === 0 ? (
+            <div className="rounded-md bg-slate-100 p-5 text-sm text-slate-600">
+              Belum ada berita terbit.
+            </div>
+          ) : (
+            (() => {
+              const item = newsItems[activeNewsIndex];
 
+              return (
+                <div className="overflow-hidden rounded-md bg-slate-100">
+                  <Link href="/news" className="group block">
+                    <div className="relative aspect-[16/7] w-full overflow-hidden bg-gradient-to-br from-sky-100 via-slate-100 to-blue-100">
+                      {item.imageUrl && (
+                        <img
+                          src={item.imageUrl}
+                          alt=""
+                          className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.02]"
+                        />
+                      )}
+                    </div>
+
+                    <div className="bg-cyan-50/80 px-3 py-3">
+                      <h4 className="text-[13px] font-semibold leading-snug text-slate-900">
+                        {item.title}
+                      </h4>
+                      {item.summary && (
+                        <p className="mt-1 line-clamp-2 text-xs leading-relaxed text-slate-600">
+                          {item.summary}
+                        </p>
+                      )}
+                    </div>
+                  </Link>
+
+                  {newsItems.length > 1 && (
+                    <div className="flex items-center justify-between px-3 py-2">
+                      <button
+                        type="button"
+                        aria-label="Berita sebelumnya"
+                        onClick={() =>
+                          setActiveNewsIndex(
+                            (activeNewsIndex - 1 + newsItems.length) % newsItems.length
+                          )
+                        }
+                        className="rounded px-3 py-1 text-sm font-semibold text-slate-700 hover:bg-white"
+                      >
+                        ‹
+                      </button>
+
+                      <span className="text-xs text-slate-500">
+                        {activeNewsIndex + 1} / {newsItems.length}
+                      </span>
+
+                      <button
+                        type="button"
+                        aria-label="Berita berikutnya"
+                        onClick={() =>
+                          setActiveNewsIndex((activeNewsIndex + 1) % newsItems.length)
+                        }
+                        className="rounded px-3 py-1 text-sm font-semibold text-slate-700 hover:bg-white"
+                      >
+                        ›
+                      </button>
+                    </div>
+                  )}
+                </div>
+              );
+            })()
+          )}
+        </section>
 
         </div>
       </div>
