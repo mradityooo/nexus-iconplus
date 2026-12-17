@@ -304,4 +304,37 @@
   html.dark .theme-switch-thumb {
     transform: translateX(30px);
   }
+
+  /* Kontras teks saat mode gelap */
+  html.dark .text-black {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-600,
+  html.dark .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+
+  /* Panel berita */
+  html.dark .bg-cyan-50\/80 {
+    background-color: #1e293b !important;
+  }
+
+  /* Garis pemisah */
+  html.dark .border-slate-300,
+  html.dark .border-slate-200,
+  html.dark .border-slate-100 {
+    border-color: #334155 !important;
+  }
+
+  html.dark .home-logo {
+  filter: brightness(0) invert(1);
+  }
+
   }

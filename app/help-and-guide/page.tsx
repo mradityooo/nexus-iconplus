@@ -216,7 +216,7 @@ export default function HelpAndGuidePage() {
             <img
               src="/nexus.png"
               alt="NEXUS"
-              className="h-10 w-auto object-contain"
+             className="home-logo h-10 w-auto object-contain"
             />
           </div>
         </header>

@@ -299,13 +299,12 @@ export default function VehicleReservationPage() {
             >
               <ArrowLeft size={18} />
             </Link>
-
-            <div className="flex min-w-0 items-center gap-2.5">
-            <img
-              src="/nexus.png"
-              alt="NEXUS"
-              className="h-10 w-auto object-contain"
-            />
+          <div className="flex min-w-0 items-center gap-2.5">
+          <img
+            src="/nexus.png"
+            alt="NEXUS"
+            className="home-logo h-10 w-auto object-contain"
+          />
           </div>
             </div>
         </header>

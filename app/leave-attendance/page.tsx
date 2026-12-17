@@ -296,7 +296,7 @@ function checkOut() {
   alt="NEXUS"
   width={120}
   height={40}
-  className="h-10 w-auto object-contain"
+ className="home-logo h-10 w-auto object-contain"
 />
           </div>
 

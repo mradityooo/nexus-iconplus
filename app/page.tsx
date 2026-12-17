@@ -198,11 +198,11 @@ useEffect(() => {
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-5 pt-5">
           <div className="flex min-w-0 items-center gap-2.5">
-            <img
-              src="/nexus.png"
-              alt="NEXUS"
-              className="h-10 w-auto object-contain"
-            />
+          <img
+            src="/nexus.png"
+            alt="NEXUS"
+            className="home-logo h-10 w-auto object-contain"
+          />
           </div>
 
         <div className="flex shrink-0 items-center gap-2">
