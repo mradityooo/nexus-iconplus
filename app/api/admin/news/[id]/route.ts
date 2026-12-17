@@ -51,10 +51,7 @@ export async function GET(_request: Request, { params }: RouteContext) {
   }
 }
 
-export async function PATCH(
-  request: Request,
-  { params }: RouteContext
-) {
+export async function PATCH(request: Request, { params }: RouteContext) {
   try {
     const denied = await authorizeAdmin();
     if (denied) return denied;
@@ -81,15 +78,13 @@ export async function PATCH(
     } = {};
 
     if (body.title !== undefined) {
-      if (typeof body.title !== "string" || !body.title.trim()) {
+      if (
+        typeof body.title !== "string" ||
+        !body.title.trim() ||
+        body.title.trim().length > 180
+      ) {
         return NextResponse.json(
-          { success: false, message: "Judul berita tidak boleh kosong." },
-          { status: 400 }
-        );
-      }
-      if (body.title.trim().length > 180) {
-        return NextResponse.json(
-          { success: false, message: "Judul maksimal 180 karakter." },
+          { success: false, message: "Judul wajib diisi, maksimal 180 karakter." },
           { status: 400 }
         );
       }
@@ -109,7 +104,7 @@ export async function PATCH(
     if (body.summary !== undefined) {
       if (body.summary !== null && typeof body.summary !== "string") {
         return NextResponse.json(
-          { success: false, message: "Ringkasan berita tidak valid." },
+          { success: false, message: "Ringkasan tidak valid." },
           { status: 400 }
         );
       }
@@ -131,7 +126,7 @@ export async function PATCH(
     if (body.sortOrder !== undefined) {
       if (!Number.isInteger(body.sortOrder)) {
         return NextResponse.json(
-          { success: false, message: "Urutan berita harus berupa angka bulat." },
+          { success: false, message: "Urutan harus berupa angka bulat." },
           { status: 400 }
         );
       }
@@ -145,18 +140,15 @@ export async function PATCH(
           { status: 400 }
         );
       }
+
       data.isPublished = body.isPublished;
       data.publishedAt = body.isPublished
         ? current.publishedAt ?? new Date()
         : null;
     }
 
-    const news = await prisma.news.update({
-      where: { id },
-      data,
-    });
-
-    return NextResponse.json({ success: true, data: news });
+    const updated = await prisma.news.update({ where: { id }, data });
+    return NextResponse.json({ success: true, data: updated });
   } catch (error) {
     console.error("PATCH ADMIN NEWS ERROR:", error);
     return NextResponse.json(
@@ -183,7 +175,10 @@ export async function DELETE(_request: Request, { params }: RouteContext) {
 
     await prisma.news.delete({ where: { id } });
 
-    return NextResponse.json({ success: true, message: "Berita dihapus." });
+    return NextResponse.json({
+      success: true,
+      message: "Berita berhasil dihapus.",
+    });
   } catch (error) {
     console.error("DELETE ADMIN NEWS ERROR:", error);
     return NextResponse.json(
