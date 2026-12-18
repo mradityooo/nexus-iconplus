@@ -208,4 +208,133 @@
   .nexus-login-background::after {
     content: none;
   }
+
+  .login-glass-input:-webkit-autofill,
+  .login-glass-input:-webkit-autofill:hover,
+  .login-glass-input:-webkit-autofill:focus,
+  .login-glass-input:-webkit-autofill:active {
+    -webkit-text-fill-color: white;
+    caret-color: white;
+    -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.15) inset;
+    transition: background-color 99999s ease-out 0s;
+  }
+
+  html.dark body {
+  background-color: #0f172a;
+  color: #e2e8f0;
+  }
+
+  html.dark .bg-white {
+    background-color: #1e293b !important;
+  }
+
+  html.dark .bg-slate-50,
+  html.dark .bg-slate-100 {
+    background-color: #273449 !important;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-600,
+  html.dark .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+
+  html.dark .border-slate-100,
+  html.dark .border-slate-200,
+  html.dark .border-slate-300 {
+    border-color: #475569 !important;
+  }
+
+  .theme-switch-track {
+  position: relative;
+  display: flex;
+  width: 58px;
+  height: 28px;
+  align-items: center;
+  justify-content: flex-end;
+  border-radius: 9999px;
+  background: #cbd5e1;
+  padding: 0 6px;
+  transition: background-color 180ms ease;
+  }
+
+  .theme-switch-off,
+  .theme-switch-on {
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .theme-switch-on {
+    display: none;
+  }
+
+  .theme-switch-thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+    transition: transform 180ms ease;
+  }
+
+  html.dark .theme-switch-track {
+    justify-content: flex-start;
+    background: #0284c7;
+    padding-left: 8px;
+  }
+
+  html.dark .theme-switch-off {
+    display: none;
+  }
+
+  html.dark .theme-switch-on {
+    display: inline;
+  }
+
+  html.dark .theme-switch-thumb {
+    transform: translateX(30px);
+  }
+
+  /* Kontras teks saat mode gelap */
+  html.dark .text-black {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-900,
+  html.dark .text-slate-800,
+  html.dark .text-slate-700 {
+    color: #e2e8f0 !important;
+  }
+
+  html.dark .text-slate-600,
+  html.dark .text-slate-500 {
+    color: #cbd5e1 !important;
+  }
+
+  /* Panel berita */
+  html.dark .bg-cyan-50\/80 {
+    background-color: #1e293b !important;
+  }
+
+  /* Garis pemisah */
+  html.dark .border-slate-300,
+  html.dark .border-slate-200,
+  html.dark .border-slate-100 {
+    border-color: #334155 !important;
+  }
+
+  html.dark .home-logo {
+  filter: brightness(0) invert(1);
+  }
+
   }

@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48" height="48"><defs>
+<linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3FA2EE"/><stop offset="1" stop-color="#0A57A5"/></linearGradient>
+<linearGradient id="bd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1D6FBE"/><stop offset="1" stop-color="#08407F"/></linearGradient>
+<linearGradient id="y" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFE45C"/><stop offset="1" stop-color="#F7A800"/></linearGradient>
+<linearGradient id="r" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FF6A5C"/><stop offset="1" stop-color="#D3162F"/></linearGradient>
+<linearGradient id="c" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#E4F4FF"/><stop offset="1" stop-color="#9CD3F7"/></linearGradient>
+</defs>
+<path d="M24 4 A18 18 0 1 1 15 38 L5 44 L9 33 A18 18 0 0 1 24 4Z" fill="url(#b)"/>
+<path d="M18.500 18 Q18.500 11.500 24.500 11.500 Q30.500 11.500 30.500 17.500 Q30.500 21.500 25.500 24 Q24.500 24.800 24.500 27" fill="none" stroke="url(#y)" stroke-width="4.500" stroke-linecap="round"/>
+<circle cx="24.500" cy="33" r="2.800" fill="url(#y)"/></svg>

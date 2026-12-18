@@ -211,7 +211,7 @@ const priorityLabels: Record<string, string> = {
             <img
               src="/nexus.png"
               alt="NEXUS"
-              className="h-10 w-auto object-contain"
+             className="home-logo h-10 w-auto object-contain"
             />
           </div>
         </header>
@@ -227,7 +227,7 @@ const priorityLabels: Record<string, string> = {
               {t.request.title}
             </h2>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-slate-">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
               {t.request.description}
             </p>
           </section>

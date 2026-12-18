@@ -1,5 +1,6 @@
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import {
@@ -19,12 +20,12 @@ import {
 
 type Vehicle = {
   id: string;
-  vehicleCode: string;
   name: string;
   plateNumber: string;
+  vehicleCode: string;
   vehicleType: string | null;
-  seatCapacity: number;
-  status: "AVAILABLE" | "MAINTENANCE" | "INACTIVE";
+  availabilityStatus: "AVAILABLE" | "PENDING" | "BOOKED";
+  bookedBy: string | null;
 };
 
 type Driver = {
@@ -45,6 +46,8 @@ function getTodayLocal() {
 }
 
 export default function VehicleReservationPage() {
+  const {t} = useLanguage();
+
   const [driverType, setDriverType] = useState<"with" | "without">("with");
   const [usageDate, setUsageDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
@@ -73,9 +76,9 @@ export default function VehicleReservationPage() {
   const [submitting, setSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState("");
 
-  const displayedVehicles = searched ? searchResults : vehicles;
+  const displayedVehicles = searched ? searchResults : [];
 
-  const selectedVehicleData = vehicles.find(
+  const selectedVehicleData = displayedVehicles.find(
     (vehicle) => vehicle.id === selectedVehicle
   );
 
@@ -118,7 +121,9 @@ export default function VehicleReservationPage() {
 
     try {
       const [vehicleResponse, driverResponse] = await Promise.all([
-        fetch(`/api/vehicles?${params.toString()}`, { cache: "no-store" }),
+        fetch(`/api/vehicles/availability?${params.toString()}`, { 
+          cache: "no-store",
+         }),
         fetch(`/api/drivers?${params.toString()}`, { cache: "no-store" }),
       ]);
 
@@ -199,13 +204,14 @@ export default function VehicleReservationPage() {
         headers: {
           "Content-Type": "application/json",
         },
-        body: JSON.stringify({
-          vehicleId: selectedVehicleData.id,
-          driverId: driverType === "with" ? selectedDriver : null,
-          usageDate,
-          destination: destination.trim(),
-          purpose: purpose.trim(),
-        }),
+      body: JSON.stringify({
+        vehicleId: selectedVehicleData.id,
+        driverId: driverType === "with" ? selectedDriver : null,
+        startAt: startAt.toISOString(),
+        endAt: endAt.toISOString(),
+        destination: destination.trim(),
+        purpose: purpose.trim(),
+      }),
       });
 
       const result = await response.json();
@@ -293,13 +299,12 @@ export default function VehicleReservationPage() {
             >
               <ArrowLeft size={18} />
             </Link>
-
-            <div className="flex min-w-0 items-center gap-2.5">
-            <img
-              src="/nexus.png"
-              alt="NEXUS"
-              className="h-10 w-auto object-contain"
-            />
+          <div className="flex min-w-0 items-center gap-2.5">
+          <img
+            src="/nexus.png"
+            alt="NEXUS"
+            className="home-logo h-10 w-auto object-contain"
+          />
           </div>
             </div>
         </header>
@@ -308,15 +313,15 @@ export default function VehicleReservationPage() {
           {/* Page title */}
           <section className="mb-5">
             <p className="text-[11px] font-semibold uppercase tracking-[0px] text-red-600">
-                Operational Services
+                {t.operationalServices}
             </p>
 
             <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-                Vehicle Reservation
+                {t.vehicleReservationTitle}
             </h1>
 
             <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-black">
-               Reserve an operational vehicle
+               {t.vehicleReservationDescription}
             </p>
          </section>
 
@@ -336,7 +341,7 @@ export default function VehicleReservationPage() {
                 }`}
               >
                 <Users size={14} />
-                With Driver
+                {t.withDriver}
               </button>
 
               <button
@@ -352,7 +357,7 @@ export default function VehicleReservationPage() {
                 }`}
               >
                 <UserRound size={14} />
-                Without Driver
+                {t.withoutDriver}
               </button>
             </div>
           </section>
@@ -361,7 +366,7 @@ export default function VehicleReservationPage() {
           <section className="mb-7 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
             <div className="mb-3 flex items-center justify-between">
               <h2 className="text-xs font-bold text-slate-900">
-                Find Available Vehicle
+                {t.findavailablevehicle}
               </h2>
               <Search size={15} className="text-slate-600" />
             </div>
@@ -374,7 +379,7 @@ export default function VehicleReservationPage() {
             <div className="grid grid-cols-2 gap-x-3 gap-y-4">
               <div>
                 <label className={labelClass} htmlFor="usageDate">
-                  Usage Date <span className="text-red-600">*</span>
+                  {t.usageDate} <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="usageDate"
@@ -388,7 +393,7 @@ export default function VehicleReservationPage() {
 
               <div>
                 <label className={labelClass} htmlFor="returnDate">
-                  Return Date <span className="text-red-600">*</span>
+                  {t.returnDate} <span className="text-red-600">*</span>
                 </label>
                 <input
                   id="returnDate"
@@ -405,7 +410,7 @@ export default function VehicleReservationPage() {
             <div className="grid grid-cols-2 gap-x-3 gap-y-5">
               <div>
                 <label className={labelClass} htmlFor="destination">
-                  Destination <span className="text-red-600">*</span>
+                  {t.destination} <span className="text-red-600">*</span>
                 </label>
 
                 <div className="relative">
@@ -418,7 +423,7 @@ export default function VehicleReservationPage() {
                     type="text"
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
-                    placeholder="Enter location"
+                    placeholder={t.enterlocation}
                     className={`${inputClass} pl-7`}
                     required
                   />
@@ -428,7 +433,7 @@ export default function VehicleReservationPage() {
               {driverType === "with" && (
                 <div>
                   <label className={labelClass} htmlFor="driver">
-                    Select Driver <span className="text-red-600">*</span>
+                    {t.selectDriver} <span className="text-red-600">*</span>
                   </label>
 
                   <div className="relative">
@@ -461,14 +466,14 @@ export default function VehicleReservationPage() {
 
             <div>
               <label className={labelClass} htmlFor="purpose">
-                Purpose <span className="text-red-600">*</span>
+                {t.purpose} <span className="text-red-600">*</span>
               </label>
 
               <textarea
                 id="purpose"
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                placeholder="Enter the purpose of your trip"
+                placeholder={t.enterpurpose}
                 className="min-h-20 w-full resize-none rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
                 maxLength={1000}
                 required
@@ -481,7 +486,7 @@ export default function VehicleReservationPage() {
               className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
-              {searching ? "Searching..." : "Find Available Vehicle"}
+              {searching ? "Searching..." : t.findavailablevehicle}
             </button>
             </form>
 
@@ -491,9 +496,11 @@ export default function VehicleReservationPage() {
           <section className="mt-6">
             <div className="mb-3 flex items-end justify-between border-b border-slate-200 pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">Vehicle List</h2>
+                <h2 className="text-sm font-bold text-slate-900">{t.vehiclelist}</h2>
                 <p className="mt-1 text-[11px] text-slate-500">
-                  {displayedVehicles.length} available vehicle(s)
+                  {searched
+                  ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`
+                  : "Cari tanggal untuk melihat status kendaraan"}
                 </p>
               </div>
 
@@ -507,54 +514,66 @@ export default function VehicleReservationPage() {
             </div>
 
             <div className="space-y-2">
-              {displayedVehicles.map((vehicle) => {
-                const isSelected = selectedVehicle === vehicle.id;
-                const isAvailable = vehicle.status === "AVAILABLE";
+            {displayedVehicles.map((vehicle) => {
+              const isSelected = selectedVehicle === vehicle.id;
+              const isAvailable = vehicle.availabilityStatus === "AVAILABLE";
 
-                return (
-                  <button
-                    key={vehicle.id}
-                    type="button"
-                    disabled={!isAvailable}
-                    aria-pressed={isSelected}
-                    onClick={() => setSelectedVehicle(vehicle.id)}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+              const statusLabel =
+                vehicle.availabilityStatus === "BOOKED"
+                  ? `Booked · ${vehicle.bookedBy ?? "Pemesan"}`
+                  : vehicle.availabilityStatus === "PENDING"
+                    ? `Pending · ${vehicle.bookedBy ?? "Pemesan"}`
+                    : "Available";
+
+              const statusClass =
+                vehicle.availabilityStatus === "BOOKED"
+                  ? "bg-red-50 text-red-700"
+                  : vehicle.availabilityStatus === "PENDING"
+                    ? "bg-amber-50 text-amber-700"
+                    : "bg-emerald-50 text-emerald-700";
+
+              return (
+                <button
+                  key={vehicle.id}
+                  type="button"
+                  disabled={!isAvailable}
+                  aria-pressed={isSelected}
+                  onClick={() => {
+                    if (isAvailable) setSelectedVehicle(vehicle.id);
+                  }}
+                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    isSelected
+                      ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
+                      : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
+                  } disabled:cursor-not-allowed disabled:opacity-50`}
+                >
+                  <span
+                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       isSelected
-                        ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
-                        : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
-                    } disabled:cursor-not-allowed disabled:opacity-50`}
+                        ? "bg-white text-red-600"
+                        : "bg-slate-100 text-slate-500"
+                    }`}
                   >
-                    <span
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                        isSelected
-                          ? "bg-white text-red-600"
-                          : "bg-slate-100 text-slate-500"
-                      }`}
-                    >
-                      <CarFront size={22} />
-                    </span>
+                    <CarFront size={22} />
+                  </span>
 
-                    <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-bold text-slate-900">
-                        {vehicle.name}
-                      </span>
-                      <span className="mt-1 block truncate text-[10px] text-slate-500">
-                        {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
-                      </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-xs font-bold text-slate-900">
+                      {vehicle.name}
                     </span>
+                    <span className="mt-1 block truncate text-[10px] text-slate-500">
+                      {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
+                    </span>
+                  </span>
 
-                    <span
-                      className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full ${
-                        isSelected
-                          ? "bg-red-600 text-white"
-                          : "border-2 border-emerald-500 bg-white"
-                      }`}
-                    >
-                      {isSelected && <Check size={12} strokeWidth={3} />}
-                    </span>
-                  </button>
-                );
-              })}
+                  <span
+                    className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${statusClass}`}
+                  >
+                    {statusLabel}
+                  </span>
+                </button>
+              );
+            })}
             </div>
           </section>
 
@@ -579,9 +598,13 @@ export default function VehicleReservationPage() {
                   </p>
                 </div>
 
-                <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
-                  Available
-                </span>
+              <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
+                {selectedVehicleData.availabilityStatus === "AVAILABLE"
+                  ? "Available"
+                  : selectedVehicleData.availabilityStatus === "PENDING"
+                    ? "Pending"
+                    : `Booked · ${selectedVehicleData.bookedBy ?? "Pemesan"}`}
+              </span>
               </div>
 
               <div className="mt-4 space-y-2 border-t border-red-100 pt-3 text-[10px] text-slate-600">

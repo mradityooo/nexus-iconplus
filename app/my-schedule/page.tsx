@@ -142,7 +142,7 @@ export default function MySchedulePage() {
             <img
               src="/nexus.png"
               alt="NEXUS"
-              className="h-10 w-auto object-contain"
+             className="home-logo h-10 w-auto object-contain"
             />
           </div>
         </header>
@@ -159,44 +159,9 @@ export default function MySchedulePage() {
               My Schedule
             </h1>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-slate-">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
               Kelola dan pantau jadwal kendaraan serta perjalanan dinas Anda.
             </p>
-          </section>
-
-          {/* Statistics */}
-          <section className="mb-6 grid grid-cols-2 gap-2">
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <div className="flex items-center gap-2">
-                <CalendarDays
-                  size={16}
-                  className="text-sky-700"
-                />
-                <p className="text-[10px] text-slate-500">
-                  Jadwal Mendatang
-                </p>
-              </div>
-
-              <p className="mt-2 text-2xl font-bold text-slate-950">
-                {upcoming.length}
-              </p>
-            </div>
-
-            <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
-              <div className="flex items-center gap-2">
-                <CheckCircle2
-                  size={16}
-                  className="text-emerald-600"
-                />
-                <p className="text-[10px] text-slate-500">
-                  Jadwal Selesai
-                </p>
-              </div>
-
-              <p className="mt-2 text-2xl font-bold text-slate-950">
-                {completed.length}
-              </p>
-            </div>
           </section>
 
           {/* Tabs */}

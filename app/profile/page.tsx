@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useRef, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import {
@@ -18,7 +18,9 @@ import {
   Phone,
   ShieldCheck,
   UserRound,
+  CircleHelp,
   X,
+  Sun,
 } from "lucide-react";
 
 import { signOut } from "next-auth/react";
@@ -46,42 +48,10 @@ const emptyProfile: ProfileData = {
   joinDate: "",
 };
 
-
-const p = {
-  title: "Profil Saya",
-  subtitle: "Informasi pribadi dan pengaturan akun",
-  active: "Karyawan Aktif",
-  personalInfo: "Informasi Pribadi",
-  employeeId: "ID Karyawan",
-  fullName: "Nama Lengkap",
-  email: "Email Perusahaan",
-  phone: "Nomor Telepon",
-  department: "Departemen",
-  position: "Jabatan",
-  location: "Lokasi Kerja",
-  joinDate: "Tanggal Bergabung",
-  edit: "Edit Profil",
-  save: "Simpan Perubahan",
-  cancel: "Batal",
-  changePhoto: "Ganti Foto",
-  changePassword: "Ubah Kata Sandi",
-  passwordSubtitle: "Perbarui kata sandi akun Anda",
-  currentPassword: "Kata Sandi Saat Ini",
-  newPassword: "Kata Sandi Baru",
-  confirmPassword: "Konfirmasi Kata Sandi",
-  savePassword: "Perbarui Kata Sandi",
-  success: "Profil berhasil diperbarui",
-  passwordSuccess: "Kata sandi berhasil diperbarui",
-  passwordMismatch: "Konfirmasi kata sandi tidak cocok",
-  passwordRequired: "Semua kolom kata sandi wajib diisi",
-  passwordDemo: "Fitur kata sandi masih berupa prototype",
-  uploadHint: "PNG atau JPG, maksimal 5 MB",
-  account: "Pengaturan Akun",
-  photoError: "Ukuran foto maksimal 5 MB",
-};
-
 export default function ProfilePage() {
-  const [language] = useState<"id">("id");
+  const {t} = useLanguage();
+  const p = t.profile;
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const [photoUploading, setPhotoUploading] = useState(false);
@@ -95,11 +65,24 @@ export default function ProfilePage() {
   const [photo, setPhoto] = useState<string | null>(null);
   const [notice, setNotice] = useState("");
   const [passwordOpen, setPasswordOpen] = useState(false);
+  const [personalInfoOpen, setPersonalInfoOpen] = useState(false);
   const [passwords, setPasswords] = useState({
     current: "",
     next: "",
     confirm: "",
+    
   });
+  const [isDarkMode, setIsDarkMode] = useState(false);
+
+  useEffect(() => {
+  const timer = window.setTimeout(() => {
+    setIsDarkMode(
+      document.documentElement.classList.contains("dark")
+    );
+    }, 0);
+
+    return () => window.clearTimeout(timer);
+  }, []);
 
   useEffect(() => {
   async function loadProfile() {
@@ -150,7 +133,14 @@ export default function ProfilePage() {
   function startEditing() {
     setDraft({ ...profile });
     setEditing(true);
+    setPersonalInfoOpen(true);
     setNotice("");
+
+    window.setTimeout(() => {
+      document
+        .getElementById("personal-info-details")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+    }, 0);
   }
 
   async function saveProfile(event: FormEvent<HTMLFormElement>) {
@@ -282,349 +272,400 @@ export default function ProfilePage() {
     { key: "joinDate", icon: Clock3 },
   ];
 
+  function setDarkMode(enabled: boolean) {
+  setIsDarkMode(enabled);
+  document.documentElement.classList.toggle("dark", enabled);
+
+  try {
+    localStorage.setItem("nexus-theme", enabled ? "dark" : "light");
+     } catch {
+    // Abaikan jika localStorage tidak tersedia.
+    }
+  }
+
   return (
-  <main className="min-h-screen bg-slate-100">
-    <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white shadow-sm">
-      {/* Header */}
-      <header className="flex items-center justify-between px-5 pb-4 pt-5">
-        <div className="flex items-center gap-3">
-          <Link
-            href="/"
-            aria-label="Kembali ke Home"
-            className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-900 transition hover:bg-slate-50"
-          >
-            <ArrowLeft size={18} />
-          </Link>
+  <main className="min-h-dvh bg-[#07517A]">
+    <div className="mx-auto flex min-h-dvh w-full max-w-[480px] flex-col bg-[#07517A]">
 
-          <img
-            src="/nexus.png"
-            alt="NEXUS"
-            className="h-10 w-auto object-contain"
-          />
-        </div>
-      </header>
+        {/* Header */}
+        <header className="flex items-center justify-between bg-[#07517A] px-5 pb-4 pt-5">
+          <div className="flex min-w-0 items-center gap-3">
+            <Link
+              href="/"
+              aria-label="Back to Home"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/30 text-white transition hover:bg-white/10"
+            >
+              <ArrowLeft size={18} />
+            </Link>
 
-      <div className="px-5 pb-8 pt-2">
-        {/* Konten profil dimulai di sini */}
+            <img
+              src="/nexus.png"
+              alt="NEXUS"
+              className="h-10 w-auto object-contain brightness-0 invert"
+            />
+          </div>
+        </header>
 
-      {profileLoading && (
-        <div className="mb-4 rounded-xl border border-slate-200 bg-slate-50 px-4 py-3 text-xs text-slate-500">
-          Memuat informasi profil...
-        </div>
-      )}
 
-        {/* Profile banner */}
-        <section className="relative isolate overflow-hidden rounded-3xl bg-gradient-to-br from-[#063B76] via-[#087BB7] to-[#00A5D1] p-5 text-white shadow-lg shadow-sky-900/10 sm:p-8">
-          <div className="pointer-events-none absolute -right-12 -top-20 -z-10 h-64 w-64 rounded-full border border-white/15" />
-          <div className="pointer-events-none absolute -right-3 -top-10 -z-10 h-48 w-48 rounded-full border border-white/15" />
+        {/* Ringkasan profil di area biru */}
+        <div className="px-6 pb-9 pt-5">
+          <section className="py-2 text-white">
+            <div className="flex items-center gap-4">
+              <div className="relative h-[68px] w-[68px] shrink-0">
+                <div className="relative flex h-[68px] w-[68px] items-center justify-center overflow-hidden rounded-full bg-sky-100 text-xl font-semibold text-sky-700">
+                  {photo ? (
+                    <Image
+                      src={photo}
+                      alt={profile.name || "Foto profil"}
+                      fill
+                      unoptimized
+                      sizes="68px"
+                      className="object-cover"
+                    />
+                  ) : (
+                    profile.name.trim().charAt(0).toUpperCase() || "?"
+                  )}
+                </div>
 
-          <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-            <div className="relative h-24 w-24 shrink-0">
-              <div className="relative flex h-24 w-24 items-center justify-center overflow-hidden rounded-full border-4 border-white/30 bg-white/15">
-                {photo ? (
-                  <Image
-                    src={photo}
-                    alt={profile.name}
-                    fill
-                    unoptimized
-                    sizes="96px"
-                    className="object-cover"
-                  />
-                ) : (
-                  <UserRound size={42} strokeWidth={1.5} />
-                )}
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={photoUploading}
+                  aria-label={p.changePhoto}
+                  className="absolute -bottom-1 -right-1 flex h-7 w-7 items-center justify-center rounded-full border-2 border-white bg-sky-700 text-white shadow-sm transition hover:bg-sky-800 disabled:opacity-60"
+                >
+                  <Camera size={14} />
+                </button>
+
+                <input
+                  ref={fileInputRef}
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp"
+                  onChange={handlePhotoChange}
+                  className="hidden"
+                  aria-label={p.changePhoto}
+                />
               </div>
 
-              <button
-                type="button"
-                onClick={() => fileInputRef.current?.click()}
-                aria-label={p.changePhoto}
-                className="absolute bottom-0 right-0 flex h-8 w-8 items-center justify-center rounded-full border-2 border-[#087BB7] bg-white text-sky-800 shadow-sm transition hover:bg-sky-50"
-              >
-                <Camera size={15} />
-              </button>
-
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept="image/png,image/jpeg,image/webp"
-                onChange={handlePhotoChange}
-                className="hidden"
-                aria-label={p.changePhoto}
-              />
-            </div>
-
-            <div className="min-w-0 flex-1">
-              <div className="mb-2 flex flex-wrap items-center gap-2">
-                <span className="inline-flex items-center gap-1 rounded-full border border-emerald-200/30 bg-emerald-300/15 px-2.5 py-1 text-xs font-medium text-emerald-50">
-                  <Check size={13} />
+              <div className="min-w-0 flex-1">
+                <h2 className="truncate text-base font-bold text-white">
+                  {profile.name || (profileLoading ? "Memuat profil..." : "Nama belum tersedia")}
+                </h2>
+                <p className="mt-0 truncate text-xs text-white/75">
+                  {profile.email}
+                </p>
+                <span className="mt-2 inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-medium text-emerald-700">
+                  {/* <Check size={12} /> */}
                   {p.active}
                 </span>
               </div>
 
-              <h2 className="break-words text-xl font-bold sm:text-2xl">
-                {profile.name}
-              </h2>
+              {!editing && (
+                <button
+                  type="button"
+                  onClick={() => fileInputRef.current?.click()}
+                  disabled={photoUploading}
+                  aria-label={p.changePhoto}
+                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 disabled:opacity-60"
+                >
+                  {p.edit}
+                </button>
 
-              <p className="mt-1 break-all text-sm text-sky-100">
-                {profile.email}
-              </p>
-
-              <p className="mt-2 text-sm text-white/80">
-                {profile.position} · {profile.department}
-              </p>
-
-              <p className="mt-2 text-xs text-white/65">
-                {p.employeeId}: {profile.employeeId}
-              </p>
-
-              <p className="mt-2 text-xs text-white/75">
-                {p.uploadHint}
-              </p>
+              )}
             </div>
 
-            <button
-              type="button"
-              onClick={startEditing}
-              className="inline-flex min-h-10 shrink-0 items-center justify-center gap-2 rounded-xl border border-white/25 bg-white/10 px-4 py-2 text-sm font-semibold text-white transition hover:bg-white/20"
+            {photoUploading && (
+              <p className="mt-3 text-xs text-white/70">Mengunggah foto...</p>
+            )}
+          </section>
+        </div>
+
+        {/* Panel putih: mulai tepat di bawah teks uploadHint */}
+        <div className="relative -mt-4 flex-1 rounded-t-[24px] bg-white px-6 pb-8 pt-6">
+
+          {/* Pesan status */}
+          {notice && (
+            <div
+              role="status"
+              className="flex items-start justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800"
             >
-              <Edit3 size={16} />
-              {p.edit}
-            </button>
-          </div>
-        </section>
-
-        {/* Notice */}
-        {notice && (
-          <div
-            role="status"
-            className="mt-5 flex items-start justify-between gap-3 rounded-xl border border-sky-200 bg-sky-50 px-4 py-3 text-sm text-sky-800"
-          >
-            <span>{notice}</span>
-            <button
-              type="button"
-              onClick={() => setNotice("")}
-              aria-label={language === "id" ? "Tutup pesan" : "Dismiss message"}
-            >
-              <X size={17} />
-            </button>
-          </div>
-        )}
-
-
-        {/* Personal information */}
-        <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div className="mb-4 flex items-center justify-between gap-2">
-            <div className="min-w-0">
-              <h2 className="text-base font-bold text-slate-900">
-                {p.personalInfo}
-              </h2>
-              <p className="mt-0.5 text-xs text-slate-500">
-                {p.subtitle}
-              </p>
-            </div>
-
-            {!editing && (
+              <span>{notice}</span>
               <button
                 type="button"
-                onClick={startEditing}
-                className="inline-flex shrink-0 items-center gap-1 rounded-lg px-2 py-1.5 text-xs font-semibold text-sky-700 transition hover:bg-sky-50"
+                onClick={() => setNotice("")}
+                aria-label="Tutup pesan"
+                className="shrink-0"
               >
-                <Edit3 size={14} />
-                {p.edit}
+                <X size={17} />
               </button>
-            )}
-          </div>
-
-          <form onSubmit={saveProfile}>
-            <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2">
-              {fields.map(({ key, icon: Icon }) => (
-                <div key={key} className="min-w-0">
-                  <label
-                    htmlFor={`profile-${key}`}
-                    className="mb-1.5 flex items-center gap-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500"
-                  >
-                    <Icon size={13} className="text-sky-700" />
-                    {labels[key]}
-                  </label>
-
-                  <input
-                    id={`profile-${key}`}
-                    type={key === "email" ? "email" : "text"}
-                    value={editing ? draft[key] : profile[key]}
-                    readOnly={!editing || key === "employeeId" || key === "email"}
-                    required={
-                      editing &&
-                      key !== "employeeId" &&
-                      key !== "joinDate"
-                    }
-                    onChange={(event) =>
-                      setDraft((previous) => ({
-                        ...previous,
-                        [key]: event.target.value,
-                      }))
-                    }
-                    className={`w-full min-w-0 rounded-lg border px-3 py-2.5 text-xs outline-none transition ${
-                      editing && key !== "employeeId"
-                        ? "border-sky-200 bg-white focus:border-sky-500 focus:ring-2 focus:ring-sky-500/10"
-                        : "border-slate-100 bg-slate-50 text-slate-600"
-                    }`}
-                  />
-                </div>
-              ))}
             </div>
+          )}
 
-            {editing && (
-              <div className="mt-5 flex flex-col-reverse gap-2 border-t border-slate-100 pt-4 sm:flex-row sm:justify-end">
-                <button
-                  type="button"
-                  onClick={cancelEditing}
-                  className="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-50"
-                >
-                  {p.cancel}
-                </button>
-
-                <button
-                  type="submit"
-                  disabled={saving || profileLoading}
-                  className="inline-flex items-center justify-center gap-1.5 rounded-lg bg-[#087BB7] px-4 py-2 text-xs font-semibold text-white shadow-sm transition hover:bg-[#06699E] disabled:cursor-not-allowed disabled:opacity-60"
-                >
-                  <Check size={14} />
-                  {saving ? "Menyimpan..." : p.save}
-                </button>
-              </div>
-            )}
-          </form>
-        </section>
-  
-        {/* Account settings */}
-        <section className="mt-5 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
-          <div>
-            <h2 className="text-base font-bold text-slate-900">
-              {p.account}
+          {/* Akun */}
+          <section>
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Akun
             </h2>
 
-            <p className="mt-0.5 text-xs text-slate-500">
-              {p.passwordSubtitle}
-            </p>
-          </div>
+            <nav className="divide-y divide-slate-100">
+            <div className="border-b border-slate-100">
+              <button
+                type="button"
+                onClick={() => setPersonalInfoOpen((open) => !open)}
+                aria-expanded={personalInfoOpen}
+                aria-controls="personal-info-details"
+                className="flex min-h-14 w-full items-center gap-3 px-1 text-left"
+              >
+                <UserRound size={17} className="shrink-0 text-slate-500" />
+                <span className="flex-1 text-xs font-medium text-slate-800">
+                  Informasi Pribadi
+                </span>
+                <ChevronRight
+                  size={17}
+                  className={`text-slate-400 transition-transform ${
+                    personalInfoOpen ? "rotate-90" : ""
+                  }`}
+                />
+              </button>
 
-          <button
-            type="button"
-            onClick={() => {
-              setPasswordOpen((previous) => !previous);
-              setNotice("");
-            }}
-            aria-expanded={passwordOpen}
-            className="mt-4 flex w-full items-center gap-3 rounded-xl border border-slate-100 p-3 text-left transition hover:border-sky-200 hover:bg-sky-50/50"
-          >
-            <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-sky-50 text-sky-700">
-              <KeyRound size={18} />
-            </span>
+            {personalInfoOpen && (
+              <div id="personal-info-details" className="px-1 pb-4 pl-8">
+                {editing ? (
+                  <form onSubmit={saveProfile} className="space-y-3">
+                    {fields.map(({ key }) => (
+                      <div key={key}>
+                        <label
+                          htmlFor={`profile-${key}`}
+                          className="mb-1 block text-[11px] font-medium text-slate-500"
+                        >
+                          {labels[key]}
+                        </label>
 
-            <span className="min-w-0 flex-1">
-              <span className="block text-xs font-semibold text-slate-800">
-                {p.changePassword}
-              </span>
-              <span className="mt-1 block text-[11px] text-slate-500">
-                {p.passwordSubtitle}
-              </span>
-            </span>
+                        <input
+                          id={`profile-${key}`}
+                          type={key === "email" ? "email" : "text"}
+                          value={draft[key]}
+                          readOnly={key === "employeeId" || key === "email"}
+                          onChange={(event) =>
+                            setDraft((previous) => ({
+                              ...previous,
+                              [key]: event.target.value,
+                            }))
+                          }
+                          className={`w-full rounded-lg border px-3 py-2 text-xs outline-none ${
+                            key === "employeeId" || key === "email"
+                              ? "border-slate-200 bg-slate-50 text-slate-500"
+                              : "border-slate-300 bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                          }`}
+                        />
+                      </div>
+                    ))}
 
-            <ChevronRight
-              size={17}
-              className={`shrink-0 text-slate-400 transition-transform ${
-                passwordOpen ? "rotate-90" : ""
-              }`}
-            />
-          </button>
+                    <div className="flex gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={cancelEditing}
+                        className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                      >
+                        Batal
+                      </button>
 
-          {passwordOpen && (
-            <form
-              onSubmit={savePassword}
-              className="mt-4 space-y-3 rounded-xl bg-slate-50 p-3"
-            >
-              {(
-                [
-                  ["current", p.currentPassword],
-                  ["next", p.newPassword],
-                  ["confirm", p.confirmPassword],
-                ] as const
-              ).map(([key, label]) => (
-                <div key={key}>
-                  <label
-                    htmlFor={`password-${key}`}
-                    className="mb-1.5 block text-xs font-medium text-slate-700"
-                  >
-                    {label}
-                  </label>
+                      <button
+                        type="submit"
+                        disabled={saving}
+                        className="flex-1 rounded-full bg-sky-700 px-3 py-2 text-xs font-semibold text-white disabled:opacity-60"
+                      >
+                        {saving ? "Menyimpan..." : "Simpan"}
+                      </button>
+                    </div>
+                  </form>
+                ) : (
+                  <div className="space-y-3">
+                    {fields.map(({ key }) => (
+                      <div key={key}>
+                        <p className="text-[11px] font-medium text-slate-500">
+                          {labels[key]}
+                        </p>
+                        <p className="mt-0.5 break-words text-xs text-slate-800">
+                          {profile[key] || "—"}
+                        </p>
+                      </div>
+                    ))}
 
-                  <input
-                    id={`password-${key}`}
-                    type="password"
-                    autoComplete="new-password"
-                    value={passwords[key]}
-                    onChange={(event) =>
-                      setPasswords((previous) => ({
-                        ...previous,
-                        [key]: event.target.value,
-                      }))
-                    }
-                    required
-                    minLength={8}
-                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2.5 text-xs outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-500/10"
-                  />
-                </div>
-              ))}
+                    <button
+                      type="button"
+                      onClick={startEditing}
+                      className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                    >
+                      Edit Profil
+                    </button>
+                  </div>
+                )}
+              </div>
+            )}
 
-              <p className="text-[11px] text-amber-700">
-                {p.passwordDemo}
-              </p>
+            </div>
 
-              <div className="flex flex-col-reverse gap-2 border-t border-slate-200 pt-3 sm:flex-row sm:justify-end">
+              <div className="border-b border-slate-100">
                 <button
                   type="button"
-                  onClick={() => setPasswordOpen(false)}
-                  className="rounded-lg border border-slate-200 bg-white px-4 py-2 text-xs font-semibold text-slate-600 transition hover:bg-slate-100"
+                  onClick={() => {
+                    setPasswordOpen((open) => !open);
+                    setNotice("");
+                  }}
+                  aria-expanded={passwordOpen}
+                  aria-controls="security-password-form"
+                  className="flex min-h-14 w-full items-center gap-3 px-1 text-left"
                 >
-                  {p.cancel}
+                  <KeyRound size={17} className="shrink-0 text-slate-500" />
+                  <span className="flex-1 text-xs font-medium text-slate-800">
+                    Keamanan Akun
+                  </span>
+                  <ChevronRight
+                    size={18}
+                    className={`text-slate-400 transition-transform ${
+                      passwordOpen ? "rotate-90" : ""
+                    }`}
+                  />
                 </button>
+
+                {passwordOpen && (
+                  <form
+                    id="security-password-form"
+                    onSubmit={savePassword}
+                    className="space-y-3 pb-4 pl-8 pr-1"
+                  >
+                    {(
+                      [
+                        ["current", p.currentPassword],
+                        ["next", p.newPassword],
+                        ["confirm", p.confirmPassword],
+                      ] as const
+                    ).map(([key, label]) => (
+                      <div key={key}>
+                        <label
+                          htmlFor={`password-${key}`}
+                          className="mb-1 block text-xs font-medium text-slate-600"
+                        >
+                          {label}
+                        </label>
+                        <input
+                          id={`password-${key}`}
+                          type="password"
+                          autoComplete={
+                            key === "current" ? "current-password" : "new-password"
+                          }
+                          value={passwords[key]}
+                          onChange={(event) =>
+                            setPasswords((previous) => ({
+                              ...previous,
+                              [key]: event.target.value,
+                            }))
+                          }
+                          required
+                          minLength={8}
+                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none transition focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                        />
+                      </div>
+                    ))}
+
+                    <p className="text-xs text-amber-700">{p.passwordDemo}</p>
+
+                    <button
+                      type="submit"
+                      className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-white-700 px-4 py-2 text-xs font-semibold text-white transition bg-sky-700"
+                    >
+                      {p.savePassword}
+                    </button>
+                  </form>
+                )}
+              </div>
+            </nav>
+          </section>
+
+          {/* Bantuan */}
+          <section className="mt-6">
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
+              Bantuan
+            </h2>
+
+            <nav className="divide-y divide-slate-100">
+              <Link
+                href="/help-and-guide"
+                className="flex min-h-14 items-center gap-3 px-1 transition active:opacity-70"
+              >
+                <CircleHelp size={17} className="shrink-0 text-slate-500" />
+                <span className="flex-1 text-xs font-medium text-slate-800">
+                  Bantuan dan Panduan
+                </span>
+                <ChevronRight size={17} className="text-slate-400" />
+              </Link>
+            </nav>
+          </section>
+
+          <section className="mt-6">
+            <div className="flex min-h-14 items-center justify-between border-b border-slate-100 px-1">
+              <span className="flex items-center gap-3">
+                <Sun size={17} className="shrink-0 text-slate-500" />
+                <span className="text-xs font-medium text-slate-800">
+                  Mode Gelap
+                </span>
+              </span>
+
+              <div
+                role="group"
+                aria-label="Mode Gelap"
+                className="grid grid-cols-2 gap-1 rounded-full bg-[#DEDEDE] p-1"
+              >
+              <button
+                type="button"
+                aria-label="Mode terang"
+                aria-pressed={!isDarkMode}
+                onClick={() => setDarkMode(false)}
+                className={`h-4 w-4 rounded-full transition-all duration-200 ${
+                  !isDarkMode
+                    ? "bg-white shadow-sm"
+                    : "hover:bg-white/40"
+                }`}
+              />
 
                 <button
-                  type="submit"
-                  className="rounded-lg bg-[#087BB7] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#06699E]"
-                >
-                  {p.savePassword}
-                </button>
+                  type="button"
+                  aria-label="Mode Gelap"
+                  aria-pressed={isDarkMode}
+                  onClick={() => setDarkMode(true)}
+                  className={`h-4 w-4 rounded-full transition-all duration-200 ${
+                    isDarkMode
+                      ? "bg-white shadow-sm"
+                      : "hover:bg-white/40"
+                  }`}
+                />
+            
               </div>
-            </form>
-          )}        
-          <div className="mt-5 border-t border-slate-100 pt-4">
-            <button
-              type="button"
-              onClick={async () => {
-                const confirmed = window.confirm(
-                  "Apakah kamu yakin ingin keluar dari akun NEXUS?"
-                );
+            </div>
+          </section>
 
-                if (!confirmed) return;
+          {/* Logout */}
+          <button
+            type="button"
+            onClick={async () => {
+              const confirmed = window.confirm(
+                "Apakah kamu yakin ingin keluar dari akun NEXUS?"
+              );
+              if (!confirmed) return;
 
-                await signOut({
-                  redirectTo: "/login",
-                });
-              }}
-              className="flex w-full items-center justify-center gap-2 rounded-lg border border-red-200 bg-red-50 px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-100 active:scale-[0.99]"
-            >
-              <LogOut size={17} />
-              Logout
-            </button>
-          </div>
-        </section>
+              await signOut({ redirectTo: "/login" });
+            }}
+            className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+          >
+            
+            Logout
+          </button>
 
-        <footer className="py-7 text-center text-xs text-slate-400">
-          NEXUS · Employees Operations Portal · PLN Icon Plus
-        </footer>
-      </div>
+          <footer className="pt-5 pb-2 text-center text-xs text-slate-400">
+            NEXUS · Employees Operations Portal · PLN Icon Plus
+          </footer>
+        </div>
       </div>
     </main>
   );

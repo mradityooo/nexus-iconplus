@@ -1,6 +1,6 @@
-
 "use client";
 
+import { useLanguage } from "../context/LanguageContext";
 import { useState } from "react";
 import { signIn } from "next-auth/react";
 import {
@@ -15,6 +15,8 @@ import {
 type AuthMode = "login" | "signin";
 
 export default function LoginPage() {
+  const { language, setLanguage } = useLanguage();
+
   const [isLoading, setIsLoading] = useState(false);
   const [mode, setMode] = useState<AuthMode>("login");
   const [showPassword, setShowPassword] = useState(false);
@@ -102,252 +104,264 @@ export default function LoginPage() {
   }
 
   return (
-    
-        <main className="nexus-login-background relative flex min-h-screen items-center justify-center overflow-hidden px-5 py-6 font-sans text-slate-800">
-          <section className="relative z-10 w-full max-w-[360px] rounded-xl border border-white/70 bg-white/80 px-5 py-6 shadow-xl shadow-sky-900/10 backdrop-blur- sm:px-7">
-        {/* Logo NEXUS */}
-        <div className="mb-8 flex justify-center">
+    <main className="relative isolate flex min-h-dvh items-center justify-center overflow-hidden bg-[#0095DA] px-5 py-8 text-white">
+    <div className="absolute right-8 top-8 z-20 flex shrink-0 items-center gap-2">
+      <div className="rounded-full bg-[#DEDEDE] p-1">
+        <div className="grid grid-cols-2 gap-1">
+          <button
+            type="button"
+            aria-label="Bahasa Indonesia"
+            aria-pressed={language === "id"}
+            onClick={() => setLanguage("id")}
+            className={`flex h-5 items-center justify-center rounded-full transition-all duration-200 ${
+              language === "id" ? "bg-white shadow-sm" : "hover:bg-white/40"
+            }`}
+          >
+            <img
+              src="/id.svg"
+              alt="Indonesia"
+              className="h-5 w-5 rounded-full object-cover"
+            />
+          </button>
+
+          <button
+            type="button"
+            aria-label="English"
+            aria-pressed={language === "en"}
+            onClick={() => setLanguage("en")}
+            className={`flex h-5 items-center justify-center rounded-full transition-all duration-200 ${
+              language === "en" ? "bg-white shadow-sm" : "hover:bg-white/40"
+            }`}
+          >
+            <img
+              src="/gb.svg"
+              alt="English"
+              className="h-5 w-5 rounded-full object-cover"
+            />
+          </button>
+        </div>
+      </div>
+    </div>
+
+      {/* Aksen diagonal */}
+    <div
+      aria-hidden="true"
+      className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-[250px] overflow-hidden"
+    >
+      <svg
+        className="absolute inset-0 h-full w-full"
+        viewBox="0 0 390 250"
+        preserveAspectRatio="xMidYMax slice"
+      >
+        <defs>
+          <linearGradient id="towerFade" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stopColor="#003c76" stopOpacity="0" />
+            <stop offset="55%" stopColor="#003c76" stopOpacity=".28" />
+            <stop offset="100%" stopColor="#003c76" stopOpacity=".58" />
+          </linearGradient>
+        </defs>
+
+        {/* Langit dibuat sedikit lebih gelap menuju bawah */}
+        <rect width="390" height="250" fill="url(#towerFade)" />
+
+        {/* Kabel listrik */}
+        <g fill="none" stroke="#063b70" strokeWidth="1.4" opacity=".55">
+          <path d="M-15 53 Q38 76 72 62 T158 68 T246 57 T405 67" />
+          <path d="M-15 82 Q42 105 72 88 T158 96 T246 82 T405 93" />
+          <path d="M-15 116 Q42 136 72 121 T158 130 T246 115 T405 126" />
+        </g>
+
+        {/* Siluet menara */}
+        <g
+          fill="none"
+          stroke="#06396c"
+          strokeWidth="2"
+          strokeLinejoin="round"
+          opacity=".68"
+        >
+          {/* Menara kiri */}
+          <g transform="translate(38 28) scale(.9 1)">
+            <path d="M35 0 0 205M35 0 70 205M0 205h70" />
+            <path d="M18 45h34M11 78h48M6 115h58M2 153h66M0 188h70" />
+            <path d="m18 45 30 33M52 45 11 78M11 78l47 37M59 78 6 115M6 115l60 38M66 115 2 153M2 153l66 35M68 153 0 188" />
+            <path d="M8 35h54M-8 35h86M18 45l-20-10M52 45l20-10" />
+          </g>
+
+          {/* Menara tengah */}
+          <g transform="translate(190 52) scale(.72 .82)">
+            <path d="M35 0 0 205M35 0 70 205M0 205h70" />
+            <path d="M18 45h34M11 78h48M6 115h58M2 153h66M0 188h70" />
+            <path d="m18 45 30 33M52 45 11 78M11 78l47 37M59 78 6 115M6 115l60 38M66 115 2 153M2 153l66 35M68 153 0 188" />
+            <path d="M8 35h54M-8 35h86M18 45l-20-10M52 45l20-10" />
+          </g>
+
+          {/* Menara kanan */}
+          <g transform="translate(315 76) scale(.58 .68)">
+            <path d="M35 0 0 205M35 0 70 205M0 205h70" />
+            <path d="M18 45h34M11 78h48M6 115h58M2 153h66M0 188h70" />
+            <path d="m18 45 30 33M52 45 11 78M11 78l47 37M59 78 6 115M6 115l60 38M66 115 2 153M2 153l66 35M68 153 0 188" />
+            <path d="M8 35h54M-8 35h86M18 45l-20-10M52 45l20-10" />
+          </g>
+        </g>
+
+        {/* Siluet bukit di dasar */}
+        <path
+          d="M0 224 18 218 34 222 51 215 68 221 87 217 104 224 123 218 140 223 159 216 178 222 198 217 216 224 235 218 254 223 274 216 292 222 310 218 330 224 350 217 371 222 390 218V250H0Z"
+          fill="#06396c"
+          opacity=".72"
+        />
+      </svg>
+    </div>
+
+      <section className="relative z-10 w-full max-w-[300px] -translate-y-1">
+
+      <div className="mt-0">
+        {/* Heading */}
+        <div className="mb-10 text-center">
+          <p className="text-sm font-semibold text-white/100 -translate-y-4">Welcome to</p>
+          <div className="mb-8 flex justify-center">
           <img
             src="/nexus.png"
-            alt="NEXUS PLN Icon Plus"
-            className="h-14 w-auto object-contain"
+            alt="NEXUS"
+            className="h-13 w-auto object-contain brightness-0 invert"
           />
-        </div>
-
-        {/* Heading */}
-        <div className="mb-7 text-center">
-         
-          <h1 className="text-1.xl font-bold tracking-tight text-slate-900">
-            {mode === "login" ? "Welcome Back" : "Create Account"}
-          </h1>
-
-          <p className="mt-0 text-xs text-slate-500">
-            {mode === "login"
-              ? "Sign in to your NEXUS account"
-              : "Create your employee account"}
+          </div>
+          <p className="-translate-y-9 mb-0 text-[10px] font-medium uppercase tracking-[0.18em] text-white/80">
+            Powered by
           </p>
+          <p className="-translate-y-9 mb-0 text-[10px] font-medium uppercase tracking-[0.18em] text-white/80">
+            PLN Icon Plus
+          </p>
+          {/* <p className="mt-12 text-[20px] font-semibold leading-[1.2] tracking-[-1px] font-poppins -translate-y-8">
+            {mode === "login" ? "Login" : "Sign Up"}
+          </p> */}
         </div>
 
-        {/* Tab Login / Sign In */}
-        <div className="mb-6 grid grid-cols-2 rounded-full bg-[#DEDEDE] p-1">
-          <button
-            type="button"
-            onClick={() => {
-              setMode("login");
-              setError("");
-            }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-              mode === "login"
-                 ? "bg-white text-slate-900 shadow-sm"
-                 : "text-slate-700 hover:bg-white/40"
-            }`}
-          >
-            Login
-          </button>
-
-          <button
-            type="button"
-            onClick={() => {
-              setMode("signin");
-              setError("");
-            }}
-            className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-              mode === "signin"
-                 ? "bg-white text-slate-900 shadow-sm"
-                 : "text-slate-700 hover:bg-white/40"
-            }`}
-          >
-            Sign In
-          </button>
-        </div>
-
-        {/* Form */}
-        <form onSubmit={handleSubmit} className="space-y-4">
-
-        {/* Employee ID hanya muncul saat Sign In */}
-        {mode === "signin" && (
-          <div>
-            <label
-              htmlFor="employeeCode"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Employee ID
-            </label>
-
+        <form onSubmit={handleSubmit} className="space-y-5 -translate-y-7">
+          {mode === "signin" && (
             <div className="relative">
-              <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-
+              <UserRound className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60" />
               <input
                 id="employeeCode"
                 type="text"
                 autoComplete="off"
-                placeholder="Enter your Employee ID"
+                placeholder="Employee ID"
                 value={employeeCode}
                 onChange={(e) => setEmployeeCode(e.target.value.toUpperCase())}
                 required
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
+                className="h-10 w-full rounded-sm border border-white/35 bg-[#0c376b]/60 pl-12 pr-4 text-base text-white outline-none placeholder:text-white/50 focus:border-white/70"
               />
             </div>
-          </div>
-        )}
+          )}
 
-          {/* Email */}
-          <div>
-            <label
-              htmlFor="email"
-              className="mb-2 block text-sm font-medium text-slate-700"
-            >
-              Email Address
-            </label>
-
-            <div className="relative">
-              <Mail className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-
-              <input
-                id="email"
-                type="email"
-                autoComplete="email"
-                placeholder="Enter your email"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                required
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
-              />
-            </div>
+          <div className="relative">
+            <Mail className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/60" />
+            <input
+              id="email"
+              type="email"
+              autoComplete="email"
+              placeholder="Email address"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+                         pl-12 pr-4 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
+            />
           </div>
 
-          {/* Password */}
-          <div>
-            <label
-              htmlFor="password"
-              className="mb-2 block text-sm font-medium text-slate-700"
+          <div className="relative">
+            <LockKeyhole className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-black/60" />
+            <input
+              id="password"
+              type={showPassword ? "text" : "password"}
+              autoComplete={mode === "login" ? "current-password" : "new-password"}
+              placeholder="Password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              minLength={8}
+              required
+              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+                         pl-12 pr-14 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
+            />
+            <button
+              type="button"
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              onClick={() => setShowPassword(!showPassword)}
+              className="absolute right-4 top-1/2 -translate-y-1/2 text-white/60"
             >
-              Password
-            </label>
+              {showPassword ? <EyeOff size={21} /> : <Eye size={21} />}
+            </button>
+          </div>
 
+          {mode === "signin" && (
             <div className="relative">
-              <LockKeyhole className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-
+              <LockKeyhole className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-white/60" />
               <input
-                id="password"
+                id="confirmPassword"
                 type={showPassword ? "text" : "password"}
-                autoComplete={
-                  mode === "login"
-                    ? "current-password"
-                    : "new-password"
-                }
-                placeholder="Enter your password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
+                autoComplete="new-password"
+                placeholder="Confirm password"
+                value={confirmPassword}
+                onChange={(e) => setConfirmPassword(e.target.value)}
                 minLength={8}
                 required
-                className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-12 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
+                className="h-16 w-full rounded-2xl border border-white/35 bg-[#0c376b]/60 pl-12 pr-4 text-base text-white outline-none placeholder:text-white/50 focus:border-white/70"
               />
-
-              <button
-                type="button"
-                aria-label={
-                  showPassword ? "Hide password" : "Show password"
-                }
-                onClick={() => setShowPassword(!showPassword)}
-                className="absolute right-3 top-1/2 -translate-y-1/2 rounded-md p-1 text-slate-400 hover:text-slate-700"
-              >
-                {showPassword ? (
-                  <EyeOff className="h-5 w-5" />
-                ) : (
-                  <Eye className="h-5 w-5" />
-                )}
-              </button>
-            </div>
-          </div>
-
-          {/* Konfirmasi password hanya saat Sign In */}
-          {mode === "signin" && (
-            <div>
-              <label
-                htmlFor="confirmPassword"
-                className="mb-2 block text-sm font-medium text-slate-700"
-              >
-                Confirm Password
-              </label>
-
-              <div className="relative">
-                <LockKeyhole className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-slate-400" />
-
-                <input
-                  id="confirmPassword"
-                  type={showPassword ? "text" : "password"}
-                  autoComplete="new-password"
-                  placeholder="Confirm your password"
-                  value={confirmPassword}
-                  onChange={(e) =>
-                    setConfirmPassword(e.target.value)
-                  }
-                  minLength={8}
-                  required
-                  className="flex min-h-10 w-full items-center justify-center gap-2 rounded-md bg-white pl-12 pr-4 text-sm outline-none transition placeholder:text-slate-400 focus:border-[#0095DA] focus:ring-4 focus:ring-[#0095DA]/10"
-                />
-              </div>
             </div>
           )}
 
-          {/* Forgot Password */}
           {mode === "login" && (
-            <div className="flex justify-end">
+            <div className="-translate-y-3 flex justify-end">
               <button
                 type="button"
-                onClick={() =>
-                  setError("Fitur Forgot Password belum tersedia.")
-                }
-                className="text-xs font-semibold text-slate-600 hover:underline"
+                onClick={() => setError("Fitur Forgot Password belum tersedia.")}
+                className="text-xs font-medium text-amber-300"
               >
-                Forgot Password?
+                Forgot password?
               </button>
             </div>
           )}
 
-          {/* Pesan berhasil */}
           {success && (
-            <p
-              role="status"
-              className="rounded-lg border border-green-100 bg-green-50 px-3 py-2 text-sm text-green-700"
-            >
+            <p role="status" className="rounded-xl bg-emerald-500/15 p-3 text-sm text-emerald-100">
               {success}
             </p>
           )}
 
-          {/* Pesan error */}
           {error && (
-            <p
-              role="alert"
-              className="rounded-lg border border-red-100 bg-red-50 px-3 py-2 text-sm text-red-600"
-            >
+            <p role="alert" className="rounded-xl bg-red-500/15 p-3 text-sm text-red-100">
               {error}
             </p>
           )}
 
-          {/* Tombol utama */}     
           <button
             type="submit"
             disabled={isLoading}
-            className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[#ffb91f] px-5 text-sm font-semibold text-white transition hover:bg-[#f4aa08] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading
               ? "Please wait..."
               : mode === "login"
                 ? "Login"
                 : "Create Account"}
-
-            {!isLoading && <ArrowRight className="h-4 w-4" />}
           </button>
         </form>
+        </div>
 
-        {/* Footer */}
-        <p className="mt-8 text-center text-[11px] leading-5 text-black-1000">
-          NEXUS · Employees Operations Portal
-          <br />
-          PLN Icon Plus
-        </p>
+        {/* <p className="mt-8 text-center text-sm text-white/85">
+          {mode === "login" ? "Don't have an account?" : "Already have an account?"}{" "}
+          <button
+            type="button"
+            onClick={() => {
+              setMode(mode === "login" ? "signin" : "login");
+              setError("");
+              setSuccess("");
+            }}
+            className="font-bold underline underline-offset-4"
+          >
+            {mode === "login" ? "Sign up" : "Sign in"}
+          </button>
+        </p> */}
       </section>
     </main>
   );
