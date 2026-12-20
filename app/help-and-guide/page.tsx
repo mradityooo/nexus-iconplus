@@ -240,7 +240,7 @@ export default function HelpAndGuidePage() {
 
           {/* Search */}
           <section className="mb-6">
-            <div className="flex h-8 items-center gap-2 rounded-xl border border-border bg-card px-3 transition focus-within:border-sky-500">
+            <div className="flex h-8 items-center gap-2 rounded-lg border border-border bg-card px-3 transition focus-within:border-sky-500">
               <Search size={16} className="shrink-0 text-muted-foreground" />
 
               <input
@@ -292,7 +292,7 @@ export default function HelpAndGuidePage() {
                         active ? "Semua" : category.name
                       )
                     }
-                      className={`flex min-h-[104px] flex-col items-start rounded-xl border p-3 text-left transition active:scale-[0.98] ${
+                      className={`flex min-h-[104px] flex-col items-start rounded-lg border p-3 text-left transition active:scale-[0.98] ${
                         active
                           ? "border-sky-600 bg-sky-950/30"
                           : "border-border bg-card hover:border-sky-500 hover:bg-secondary"
@@ -390,7 +390,7 @@ export default function HelpAndGuidePage() {
                   return (
                     <article
                       key={guide.id}
-                        className={`overflow-hidden rounded-xl border transition ${
+                        className={`overflow-hidden rounded-lg border transition ${
                           expanded
                             ? "border-sky-800 bg-sky-950/20"
                             : "border-border bg-card"
@@ -443,7 +443,7 @@ export default function HelpAndGuidePage() {
           </section>
 
           {/* Request Process */}
-          <section className="mt-7 rounded-2xl border border-border bg-card p-4">
+          <section className="mt-7 rounded-lg border border-border bg-card p-4">
             <div className="flex items-center gap-2">
              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
                 <ShieldCheck size={19} />
@@ -510,14 +510,14 @@ export default function HelpAndGuidePage() {
 
             <Link
               href="/my-request"
-              className="mt-4 flex min-h-10 items-center justify-center rounded-xl bg-sky-700 text-xs font-bold text-white transition hover:bg-sky-800"
+              className="mt-4 flex min-h-8 items-center justify-center rounded-lg bg-sky-700 text-xs font-semibold text-white transition hover:bg-sky-800"
             >
               Lihat My Request
             </Link>
           </section>
 
           {/* Support Information */}
-          <section className="mt-5 rounded-2xl border border-border p-4">
+          <section className="mt-5 rounded-lg border border-border p-4">
             <div className="flex items-center gap-2">
               <MessageCircle
                 size={19}
