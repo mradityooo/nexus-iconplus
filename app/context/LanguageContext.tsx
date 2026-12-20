@@ -756,7 +756,7 @@ const translations = {
       returnInspectionTitle: "Vehicle Return Inspection",
       preUseInspectionDescription: "Check the vehicle condition before starting your trip.",
       returnInspectionDescription: "Check the vehicle condition and record the odometer when returning it.",
-      inspectionBeforeDeparture: "Before Departure",
+      inspectionBeforeDeparture: "Departure",
       inspectionReturn: "Return",
       inspectionApprovedReservation: "Approved Reservation",
       inspectionLoadingReservations: "Loading reservations...",

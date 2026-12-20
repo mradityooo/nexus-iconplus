@@ -1,3 +1,4 @@
+
 @import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
@@ -7,9 +8,11 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
   --font-heading: var(--font-sans);
+
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
@@ -18,27 +21,36 @@
   --color-sidebar-primary: var(--sidebar-primary);
   --color-sidebar-foreground: var(--sidebar-foreground);
   --color-sidebar: var(--sidebar);
+
   --color-chart-5: var(--chart-5);
   --color-chart-4: var(--chart-4);
   --color-chart-3: var(--chart-3);
   --color-chart-2: var(--chart-2);
   --color-chart-1: var(--chart-1);
+
   --color-ring: var(--ring);
   --color-input: var(--input);
   --color-border: var(--border);
   --color-destructive: var(--destructive);
+
   --color-accent-foreground: var(--accent-foreground);
   --color-accent: var(--accent);
+
   --color-muted-foreground: var(--muted-foreground);
   --color-muted: var(--muted);
+
   --color-secondary-foreground: var(--secondary-foreground);
   --color-secondary: var(--secondary);
+
   --color-primary-foreground: var(--primary-foreground);
   --color-primary: var(--primary);
+
   --color-popover-foreground: var(--popover-foreground);
   --color-popover: var(--popover);
+
   --color-card-foreground: var(--card-foreground);
   --color-card: var(--card);
+
   --radius-sm: calc(var(--radius) * 0.6);
   --radius-md: calc(var(--radius) * 0.8);
   --radius-lg: var(--radius);
@@ -48,31 +60,48 @@
   --radius-4xl: calc(var(--radius) * 2.6);
 }
 
+/* =========================================
+   LIGHT MODE
+========================================= */
+
 :root {
+  color-scheme: light;
+
   --background: oklch(1 0 0);
   --foreground: oklch(0.145 0 0);
+
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
+
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
+
   --primary: oklch(0.205 0 0);
   --primary-foreground: oklch(0.985 0 0);
+
   --secondary: oklch(0.97 0 0);
   --secondary-foreground: oklch(0.205 0 0);
+
   --muted: oklch(0.97 0 0);
   --muted-foreground: oklch(0.556 0 0);
+
   --accent: oklch(0.97 0 0);
   --accent-foreground: oklch(0.205 0 0);
+
   --destructive: oklch(0.577 0.245 27.325);
+
   --border: oklch(0.922 0 0);
   --input: oklch(0.922 0 0);
   --ring: oklch(0.708 0 0);
+
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
+
   --radius: 0.625rem;
+
   --sidebar: oklch(0.985 0 0);
   --sidebar-foreground: oklch(0.145 0 0);
   --sidebar-primary: oklch(0.205 0 0);
@@ -83,40 +112,68 @@
   --sidebar-ring: oklch(0.708 0 0);
 }
 
+/* =========================================
+   DARK MODE - NEXUS
+========================================= */
+
 .dark {
-  --background: oklch(0.145 0 0);
-  --foreground: oklch(0.985 0 0);
-  --card: oklch(0.205 0 0);
-  --card-foreground: oklch(0.985 0 0);
-  --popover: oklch(0.205 0 0);
-  --popover-foreground: oklch(0.985 0 0);
-  --primary: oklch(0.922 0 0);
-  --primary-foreground: oklch(0.205 0 0);
-  --secondary: oklch(0.269 0 0);
-  --secondary-foreground: oklch(0.985 0 0);
-  --muted: oklch(0.269 0 0);
-  --muted-foreground: oklch(0.708 0 0);
-  --accent: oklch(0.269 0 0);
-  --accent-foreground: oklch(0.985 0 0);
+  color-scheme: dark;
+
+  --background: #0f172a;
+  --foreground: #e2e8f0;
+
+  /* Card dan container utama */
+  --card: #1e293b;
+  --card-foreground: #e2e8f0;
+
+  /* Popover dan dialog */
+  --popover: #1e293b;
+  --popover-foreground: #e2e8f0;
+
+  /* Primary */
+  --primary: #e2e8f0;
+  --primary-foreground: #0f172a;
+
+  /* Secondary */
+  --secondary: #273449;
+  --secondary-foreground: #e2e8f0;
+
+  /* Muted */
+  --muted: #273449;
+  --muted-foreground: #cbd5e1;
+
+  /* Accent */
+  --accent: #334155;
+  --accent-foreground: #f1f5f9;
+
   --destructive: oklch(0.704 0.191 22.216);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.556 0 0);
+
+  /* Border dan input */
+  --border: #334155;
+  --input: #0f172a;
+  --ring: #64748b;
+
+  /* Chart */
   --chart-1: oklch(0.87 0 0);
   --chart-2: oklch(0.556 0 0);
   --chart-3: oklch(0.439 0 0);
   --chart-4: oklch(0.371 0 0);
   --chart-5: oklch(0.269 0 0);
-  --sidebar: oklch(0.205 0 0);
-  --sidebar-foreground: oklch(0.985 0 0);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.985 0 0);
-  --sidebar-accent: oklch(0.269 0 0);
-  --sidebar-accent-foreground: oklch(0.985 0 0);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.556 0 0);
+
+  /* Sidebar */
+  --sidebar: #1e293b;
+  --sidebar-foreground: #e2e8f0;
+  --sidebar-primary: #0284c7;
+  --sidebar-primary-foreground: #ffffff;
+  --sidebar-accent: #273449;
+  --sidebar-accent-foreground: #e2e8f0;
+  --sidebar-border: #334155;
+  --sidebar-ring: #64748b;
 }
 
+/* =========================================
+   GLOBAL BASE STYLE
+========================================= */
 
 @layer base {
   * {
@@ -146,111 +203,92 @@
   button {
     -webkit-tap-highlight-color: transparent;
   }
-  
-  .nexus-home-background {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    background: #ffffff;
-  }
+}
 
-  .nexus-home-background::before {
-    content: "";
-    position: absolute;
-    z-index: -1;
-    pointer-events: none;
+/* =========================================
+   HOME BACKGROUND
+========================================= */
 
-    /* Cahaya biru besar di bagian atas */
-    width: 440px;
-    height: 360px;
-    top: -175px;
-    left: 50%;
-    transform: translateX(-50%);
+.nexus-home-background {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: var(--background);
+}
 
-    background: radial-gradient(
-      ellipse at center,
-      rgba(0, 91, 187, 0.95) 0%,
-      rgba(0, 119, 220, 0.78) 22%,
-      rgba(0, 156, 218, 0.48) 45%,
-      rgba(80, 190, 245, 0.22) 65%,
-      rgba(180, 225, 255, 0.08) 82%,
-      transparent 100%
-    );
+.nexus-home-background::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  pointer-events: none;
 
-    filter: blur(50px);
-  }
+  width: 440px;
+  height: 360px;
+  top: -175px;
+  left: 50%;
+  transform: translateX(-50%);
 
-  /* NEXUS Login — PLN Icon Plus Vector Background */
-  .nexus-login-background {
-    position: relative;
-    isolation: isolate;
-    min-height: 100vh;
-    min-height: 100dvh;
-    overflow: hidden;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 91, 187, 0.95) 0%,
+    rgba(0, 119, 220, 0.78) 22%,
+    rgba(0, 156, 218, 0.48) 45%,
+    rgba(80, 190, 245, 0.22) 65%,
+    rgba(180, 225, 255, 0.08) 82%,
+    transparent 100%
+  );
 
-    background-color: #eaf8ff;
-    background-image:
-      linear-gradient(
-        to bottom,
-        rgba(255, 255, 255, 0.12) 0%,
-        rgba(255, 255, 255, 0.02) 48%,
-        rgba(234, 248, 255, 0.08) 100%
-      ),
-      url("/background.png");
+  filter: blur(50px);
+}
 
-    background-repeat: no-repeat;
-    background-position: center center;
-    background-size: cover;
-  }
+/* =========================================
+   LOGIN BACKGROUND
+========================================= */
 
-  /* Matikan dekorasi CSS dari background lama */
-  .nexus-login-background::before,
-  .nexus-login-background::after {
-    content: none;
-  }
+.nexus-login-background {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  min-height: 100dvh;
+  overflow: hidden;
 
-  .login-glass-input:-webkit-autofill,
-  .login-glass-input:-webkit-autofill:hover,
-  .login-glass-input:-webkit-autofill:focus,
-  .login-glass-input:-webkit-autofill:active {
-    -webkit-text-fill-color: white;
-    caret-color: white;
-    -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.15) inset;
-    transition: background-color 99999s ease-out 0s;
-  }
+  background-color: #eaf8ff;
+  background-image:
+    linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.12) 0%,
+      rgba(255, 255, 255, 0.02) 48%,
+      rgba(234, 248, 255, 0.08) 100%
+    ),
+    url("/background.png");
 
-  html.dark body {
-  background-color: #0f172a;
-  color: #e2e8f0;
-  }
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+}
 
-  html.dark .bg-white {
-    background-color: #1e293b !important;
-  }
+.nexus-login-background::before,
+.nexus-login-background::after {
+  content: none;
+}
 
-  html.dark .bg-slate-50,
-  html.dark .bg-slate-100 {
-    background-color: #273449 !important;
-  }
+/* Login autofill */
 
-  html.dark .text-slate-900,
-  html.dark .text-slate-800,
-  html.dark .text-slate-700 {
-    color: #e2e8f0 !important;
-  }
+.login-glass-input:-webkit-autofill,
+.login-glass-input:-webkit-autofill:hover,
+.login-glass-input:-webkit-autofill:focus,
+.login-glass-input:-webkit-autofill:active {
+  -webkit-text-fill-color: white;
+  caret-color: white;
+  -webkit-box-shadow: 0 0 0 1000px rgba(255, 255, 255, 0.15) inset;
+  transition: background-color 99999s ease-out 0s;
+}
 
-  html.dark .text-slate-600,
-  html.dark .text-slate-500 {
-    color: #cbd5e1 !important;
-  }
+/* =========================================
+   THEME SWITCH
+========================================= */
 
-  html.dark .border-slate-100,
-  html.dark .border-slate-200,
-  html.dark .border-slate-300 {
-    border-color: #475569 !important;
-  }
-
-  .theme-switch-track {
+.theme-switch-track {
   position: relative;
   display: flex;
   width: 58px;
@@ -261,80 +299,54 @@
   background: #cbd5e1;
   padding: 0 6px;
   transition: background-color 180ms ease;
-  }
+}
 
-  .theme-switch-off,
-  .theme-switch-on {
-    color: white;
-    font-size: 9px;
-    font-weight: 700;
-    line-height: 1;
-  }
+.theme-switch-off,
+.theme-switch-on {
+  color: white;
+  font-size: 9px;
+  font-weight: 700;
+  line-height: 1;
+}
 
-  .theme-switch-on {
-    display: none;
-  }
+.theme-switch-on {
+  display: none;
+}
 
-  .theme-switch-thumb {
-    position: absolute;
-    top: 3px;
-    left: 3px;
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: white;
-    box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
-    transition: transform 180ms ease;
-  }
+.theme-switch-thumb {
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: white;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 20%);
+  transition: transform 180ms ease;
+}
 
-  html.dark .theme-switch-track {
-    justify-content: flex-start;
-    background: #0284c7;
-    padding-left: 8px;
-  }
+html.dark .theme-switch-track {
+  justify-content: flex-start;
+  background: #0284c7;
+  padding-left: 8px;
+}
 
-  html.dark .theme-switch-off {
-    display: none;
-  }
+html.dark .theme-switch-off {
+  display: none;
+}
 
-  html.dark .theme-switch-on {
-    display: inline;
-  }
+html.dark .theme-switch-on {
+  display: inline;
+}
 
-  html.dark .theme-switch-thumb {
-    transform: translateX(30px);
-  }
+html.dark .theme-switch-thumb {
+  transform: translateX(30px);
+}
 
-  /* Kontras teks saat mode gelap */
-  html.dark .text-black {
-    color: #e2e8f0 !important;
-  }
+/* =========================================
+   HOME LOGO
+========================================= */
 
-  html.dark .text-slate-900,
-  html.dark .text-slate-800,
-  html.dark .text-slate-700 {
-    color: #e2e8f0 !important;
-  }
-
-  html.dark .text-slate-600,
-  html.dark .text-slate-500 {
-    color: #cbd5e1 !important;
-  }
-
-  /* Panel berita */
-  html.dark .bg-cyan-50\/80 {
-    background-color: #1e293b !important;
-  }
-
-  /* Garis pemisah */
-  html.dark .border-slate-300,
-  html.dark .border-slate-200,
-  html.dark .border-slate-100 {
-    border-color: #334155 !important;
-  }
-
-  html.dark .home-logo {
+html.dark .home-logo {
   filter: brightness(0) invert(1);
-  }
-
-  }
+}

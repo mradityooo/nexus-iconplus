@@ -128,8 +128,8 @@ const filters = [
 ] as const;
 
 const statusStyle: Record<VehicleStatus, string> = {
-  Completed: "bg-emerald-50 text-emerald-700",
-  Cancelled: "bg-red-50 text-red-700",
+  Completed: "bg-emerald-950/40 text-emerald-300",
+  Cancelled: "bg-red-950/40 text-red-300",
 };
 
 const statusLabel: Record<VehicleStatus, string> = {
@@ -173,8 +173,8 @@ export default function VehicleHistoryPage() {
   }, [history, filter, search]);
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white shadow-sm">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background shadow-sm">
 
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-4 pt-5">
@@ -182,7 +182,7 @@ export default function VehicleHistoryPage() {
             <Link
               href="/"
               aria-label="Kembali ke Home"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-900 transition hover:bg-slate-50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -203,40 +203,40 @@ export default function VehicleHistoryPage() {
               Vehicle Management
             </p>
 
-            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-slate-950">
+            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-foreground">
               Vehicle History
             </h1>
 
-            <p className="mt-1 text-xs leading-5 text-black">
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
               Riwayat penggunaan kendaraan operasional Anda.
             </p>
           </section>
 
           {/* Statistics */}
           {/* <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Total Request
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {history.length}
               </p>
             </div>
 
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Finish
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {completedCount}
               </p>
             </div>
 
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Canceled
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {cancelledCount}
               </p>
             </div>
@@ -244,15 +244,15 @@ export default function VehicleHistoryPage() {
 
           {/* Search */}
           <section className="mb-4">
-            <div className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 focus-within:border-sky-500">
-              <Search size={17} className="text-slate-400" />
+            <div className="flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 focus-within:border-sky-500">
+              <Search size={17} className="text-muted-foreground" />
 
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari kendaraan atau nomor pengajuan..."
-                className="h-full w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400"
+                className="h-full w-full bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
           </section>
@@ -271,7 +271,7 @@ export default function VehicleHistoryPage() {
                   className={`shrink-0 rounded-full border px-4 py-2 text-[10px] font-semibold transition ${
                     filter === item.id
                       ? "border-sky-700 bg-sky-700 text-white"
-                      : "border-slate-200 bg-white text-slate-600"
+                      : "border-border bg-card text-muted-foreground"
                   }`}
                 >
                   {item.label}
@@ -284,32 +284,32 @@ export default function VehicleHistoryPage() {
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-950">
+                <h2 className="text-base font-bold text-foreground">
                   Riwayat Kendaraan
                 </h2>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Catatan penggunaan kendaraan sebelumnya.
                 </p>
               </div>
 
-              <span className="rounded-full bg-sky-50 px-3 py-1.5 text-[10px] font-bold text-sky-700">
+              <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-[10px] font-bold text-sky-300">
                 {filteredHistory.length} Data
               </span>
             </div>
 
             {filteredHistory.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center">
+              <div className="rounded-2xl border border-dashed border-border py-12 text-center">
                 <CarFront
                   size={36}
-                  className="mx-auto mb-3 text-slate-300"
+                  className="mx-auto mb-3 text-muted-foreground"
                 />
 
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-muted-foreground">
                   Riwayat tidak ditemukan
                 </p>
 
-                <p className="mt-1 px-5 text-xs leading-5 text-slate-500">
+                <p className="mt-1 px-5 text-xs leading-5 text-muted-foreground">
                   Coba gunakan kata kunci atau filter lainnya.
                 </p>
 
@@ -319,7 +319,7 @@ export default function VehicleHistoryPage() {
                     setSearch("");
                     setFilter("All");
                   }}
-                  className="mt-4 text-xs font-bold text-sky-700"
+                  className="mt-4 text-xs font-bold text-sky-400"
                 >
                   Reset Filter
                 </button>
@@ -332,7 +332,7 @@ export default function VehicleHistoryPage() {
                   return (
                     <article
                       key={item.id}
-                      className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+                      className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
                     >
                       {/* History Card */}
                       <button
@@ -343,22 +343,22 @@ export default function VehicleHistoryPage() {
                           )
                         }
                         aria-expanded={expanded}
-                        className="w-full p-4 text-left transition hover:bg-slate-50/70"
+                        className="w-full p-4 text-left transition hover:bg-secondary"
                       >
                         <div className="flex items-start gap-3">
 
-                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-800">
+                          <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
                             <CarFront size={23} />
                           </div>
 
                           <div className="min-w-0 flex-1">
                             <div className="flex items-start justify-between gap-2">
                               <div className="min-w-0">
-                                <h3 className="text-sm font-bold text-slate-950">
+                                <h3 className="text-sm font-bold text-foreground">
                                   {item.vehicle}
                                 </h3>
 
-                                <p className="mt-1 text-[10px] font-medium text-slate-500">
+                                <p className="mt-1 text-[10px] font-medium text-muted-foreground">
                                   {item.plateNumber}
                                 </p>
                               </div>
@@ -371,7 +371,7 @@ export default function VehicleHistoryPage() {
                             </div>
 
                             <div className="mt-3 space-y-1.5">
-                              <p className="flex items-center gap-1.5 text-[10px] text-slate-600">
+                              <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                                 <CalendarDays
                                   size={12}
                                   className="shrink-0"
@@ -379,7 +379,7 @@ export default function VehicleHistoryPage() {
                                 {item.date}
                               </p>
 
-                              <p className="flex items-center gap-1.5 text-[10px] text-slate-600">
+                              <p className="flex items-center gap-1.5 text-[10px] text-muted-foreground">
                                 <MapPin
                                   size={12}
                                   className="shrink-0"
@@ -390,14 +390,14 @@ export default function VehicleHistoryPage() {
                               </p>
                             </div>
 
-                            <p className="mt-2 text-[10px] font-medium text-slate-500">
+                            <p className="mt-2 text-[10px] font-medium text-muted-foreground">
                               {item.id}
                             </p>
                           </div>
 
                           <ChevronDown
                             size={16}
-                            className={`mt-1 shrink-0 text-slate-400 transition-transform ${
+                            className={`mt-1 shrink-0 text-muted-foreground transition-transform ${
                               expanded ? "rotate-180" : ""
                             }`}
                           />
@@ -406,19 +406,19 @@ export default function VehicleHistoryPage() {
 
                       {/* Detail */}
                       {expanded && (
-                        <div className="border-t border-slate-100 bg-slate-50/60 p-4">
+                        <div className="border-t border-border bg-secondary/60 p-4">
 
                           <div className="mb-4 flex items-center gap-2">
-                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                            <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
                               <ClipboardList size={18} />
                             </div>
 
                             <div>
-                              <h4 className="text-xs font-bold text-slate-900">
+                              <h4 className="text-xs font-bold text-foreground">
                                 Detail Penggunaan
                               </h4>
 
-                              <p className="text-[10px] text-slate-500">
+                              <p className="text-[10px] text-muted-foreground">
                                 {item.id}
                               </p>
                             </div>
@@ -428,54 +428,54 @@ export default function VehicleHistoryPage() {
 
                             {/* Usage */}
                             <div>
-                              <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                              <p className="mb-2 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                                 Informasi Penggunaan
                               </p>
 
                               <div className="space-y-3">
                                 <div className="flex gap-2">
-                                  <Clock3 size={14} className="mt-0.5 text-slate-400" />
+                                  <Clock3 size={14} className="mt-0.5 text-muted-foreground" />
                                   <div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-muted-foreground">
                                       Waktu Penggunaan
                                     </p>
-                                    <p className="mt-0.5 text-xs font-medium text-slate-800">
+                                    <p className="mt-0.5 text-xs font-medium text-foreground">
                                       {item.time}
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex gap-2">
-                                  <Navigation size={14} className="mt-0.5 text-slate-400" />
+                                  <Navigation size={14} className="mt-0.5 text-muted-foreground" />
                                   <div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-muted-foreground">
                                       Lokasi Awal
                                     </p>
-                                    <p className="mt-0.5 text-xs font-medium text-slate-800">
+                                    <p className="mt-0.5 text-xs font-medium text-foreground">
                                       {item.origin}
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex gap-2">
-                                  <MapPin size={14} className="mt-0.5 text-slate-400" />
+                                  <MapPin size={14} className="mt-0.5 text-muted-foreground" />
                                   <div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-muted-foreground">
                                       Tujuan
                                     </p>
-                                    <p className="mt-0.5 text-xs font-medium text-slate-800">
+                                    <p className="mt-0.5 text-xs font-medium text-foreground">
                                       {item.destination}
                                     </p>
                                   </div>
                                 </div>
 
                                 <div className="flex gap-2">
-                                  <UserRound size={14} className="mt-0.5 text-slate-400" />
+                                  <UserRound size={14} className="mt-0.5 text-muted-foreground" />
                                   <div>
-                                    <p className="text-[10px] text-slate-400">
+                                    <p className="text-[10px] text-muted-foreground">
                                       Pengemudi
                                     </p>
-                                    <p className="mt-0.5 text-xs font-medium text-slate-800">
+                                    <p className="mt-0.5 text-xs font-medium text-foreground">
                                       {item.driver}
                                     </p>
                                   </div>
@@ -486,49 +486,49 @@ export default function VehicleHistoryPage() {
                             {/* Vehicle Condition */}
                             {item.status === "Completed" && (
                               <>
-                                <div className="border-t border-slate-200 pt-3">
-                                  <p className="mb-3 text-[10px] font-bold uppercase tracking-wide text-slate-400">
+                                <div className="border-t border-border pt-3">
+                                  <p className="mb-3 text-[10px] font-bold uppercase tracking-wide text-muted-foreground">
                                     Kondisi Kendaraan
                                   </p>
 
                                   <div className="grid grid-cols-2 gap-2">
-                                    <div className="rounded-xl border border-slate-200 bg-white p-3">
+                                    <div className="rounded-xl border border-border bg-card p-3">
                                       <Gauge
                                         size={16}
-                                        className="text-sky-700"
+                                        className="text-red-400"
                                       />
-                                      <p className="mt-2 text-[10px] text-slate-400">
+                                      <p className="mt-2 text-[10px] text-muted-foreground">
                                         Odometer Awal
                                       </p>
-                                      <p className="mt-1 text-xs font-bold text-slate-800">
+                                      <p className="mt-1 text-xs font-bold text-foreground">
                                         {item.startOdometer}
                                       </p>
                                     </div>
 
-                                    <div className="rounded-xl border border-slate-200 bg-white p-3">
+                                    <div className="rounded-xl border border-border bg-card p-3">
                                       <Gauge
                                         size={16}
-                                        className="text-emerald-600"
+                                        className="text-emerald-400"
                                       />
-                                      <p className="mt-2 text-[10px] text-slate-400">
+                                      <p className="mt-2 text-[10px] text-muted-foreground">
                                         Odometer Akhir
                                       </p>
-                                      <p className="mt-1 text-xs font-bold text-slate-800">
+                                      <p className="mt-1 text-xs font-bold text-foreground">
                                         {item.endOdometer}
                                       </p>
                                     </div>
 
-                                    <div className="col-span-2 rounded-xl border border-slate-200 bg-white p-3">
+                                    <div className="col-span-2 rounded-xl border border-border bg-card p-3">
                                       <div className="flex items-center gap-2">
                                         <Fuel
                                           size={16}
-                                          className="text-sky-700"
+                                          className="text-red-400"
                                         />
                                         <div>
-                                          <p className="text-[10px] text-slate-400">
+                                          <p className="text-[10px] text-muted-foreground">
                                             Sisa Bahan Bakar
                                           </p>
-                                          <p className="mt-1 text-xs font-bold text-slate-800">
+                                          <p className="mt-1 text-xs font-bold text-foreground">
                                             {item.fuel}
                                           </p>
                                         </div>
@@ -537,12 +537,12 @@ export default function VehicleHistoryPage() {
                                   </div>
                                 </div>
 
-                                <div className="rounded-xl border border-slate-200 bg-white p-3">
-                                  <p className="text-[10px] font-bold text-slate-800">
+                                <div className="rounded-xl border border-border bg-card p-3">
+                                  <p className="text-[10px] font-bold text-foreground">
                                     Catatan Penggunaan
                                   </p>
 
-                                  <p className="mt-1 text-xs leading-5 text-slate-600">
+                                  <p className="mt-1 text-xs leading-5 text-muted-foreground">
                                     {item.notes}
                                   </p>
                                 </div>
@@ -550,18 +550,18 @@ export default function VehicleHistoryPage() {
                             )}
 
                             {item.status === "Cancelled" && (
-                              <div className="rounded-xl border border-red-100 bg-red-50 p-3">
+                              <div className="rounded-xl border border-red-900/50 bg-red-950/30 p-3">
                                 <div className="flex items-center gap-2">
                                   <XCircle
                                     size={15}
                                     className="text-red-600"
                                   />
-                                  <p className="text-[10px] font-bold text-red-700">
+                                  <p className="text-[10px] font-bold text-red-300">
                                     Penggunaan Dibatalkan
                                   </p>
                                 </div>
 
-                                <p className="mt-1 text-xs leading-5 text-red-600">
+                                <p className="mt-1 text-xs leading-5 text-red-300">
                                   {item.notes}
                                 </p>
                               </div>
@@ -578,8 +578,8 @@ export default function VehicleHistoryPage() {
           </section>
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[10px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[10px] text-muted-foreground">
               NEXUS · Employees Operations Portal · PLN Icon Plus
             </p>
           </footer>

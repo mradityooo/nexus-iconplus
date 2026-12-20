@@ -452,11 +452,11 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
 
   if (requests.length === 0) {
     return (
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-bold text-slate-900">
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-bold text-foreground">
           {t.claimStatus}
         </h2>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-muted-foreground">
           Belum ada pengajuan klaim yang dikirim.
         </p>
       </section>
@@ -466,10 +466,10 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-sm font-bold text-slate-900">
+        <h2 className="text-sm font-bold text-foreground">
           {t.claimStatus}
         </h2>
-        <p className="mt-1 text-[10px] text-slate-500">
+        <p className="mt-1 text-[10px] text-muted-foreground">
           {t.claimTrackProgress}
         </p>
       </div>
@@ -477,15 +477,15 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
       {requests.map((request) => (
         <article
           key={request.id}
-          className="rounded-xl border border-slate-200 bg-white p-4"
+          className="rounded-xl border border-border bg-card p-4"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10px] text-slate-500">{t.claimRequestNumber}</p>
-              <p className="mt-0.5 break-all text-xs font-bold text-slate-900">
+              <p className="text-[10px] text-muted-foreground">{t.claimRequestNumber}</p>
+              <p className="mt-0.5 break-all text-xs font-bold text-foreground">
                 {request.requestNumber}
               </p>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[10px] text-muted-foreground">
                 {new Date(request.createdAt).toLocaleDateString("id-ID")}
                 {" · "}
                 {request.claims.length} item
@@ -507,9 +507,9 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px]">
-            <span className="text-slate-600">Total pengajuan</span>
-            <span className="font-bold text-slate-900">
+          <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[11px]">
+            <span className="text-muted-foreground">Total pengajuan</span>
+            <span className="font-bold text-foreground">
               {formatRupiah(Number(request.totalAmount))}
             </span>
           </div>
@@ -528,7 +528,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
               <p className="text-[10px] font-semibold text-green-700">
                 {t.claimApplicant}
               </p>
-              <p className="mt-0.5 text-[9px] text-slate-700">
+              <p className="mt-0.5 text-[9px] text-muted-foreground">
                 {request.employee.fullName}
                 {request.employee.position
                   ? ` (${request.employee.position})`
@@ -553,7 +553,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                   ? "border-emerald-500 bg-emerald-500 text-white"
                   : isCurrent
                     ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-400";
+                    : "border-border bg-card text-muted-foreground";
 
               return (
                 <li key={stage.stage} className="relative z-10 flex gap-3">
@@ -571,12 +571,12 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                         ? "text-emerald-700"
                         : isCurrent
                           ? "text-blue-700"
-                          : "text-slate-500"
+                          : "text-muted-foreground"
                   }`}
                 >
                   {stage.label}
 
-                  <p className="mt-0.5 text-[9px] text-slate-500">
+                  <p className="mt-0.5 text-[9px] text-muted-foreground">
                     {review
                       ? ` ${
                           review.reviewer.employee?.fullName ??
@@ -605,7 +605,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                 request.status === "PROCESSING_PAYMENT" ||
                 request.status === "PAID"
                   ? "border-emerald-500 bg-emerald-500 text-white"
-                  : "border-slate-300 bg-white text-slate-400"
+                  : "border-border bg-card text-muted-foreground"
               }`}
             >
               {request.status === "PROCESSING_PAYMENT" ||
@@ -620,7 +620,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                   request.status === "PROCESSING_PAYMENT" ||
                   request.status === "PAID"
                     ? "text-emerald-700"
-                    : "text-slate-500"
+                    : "text-muted-foreground"
                 }`}
               >
                 {request.status === "PAID"
@@ -645,7 +645,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
           )}
 
           {request.notes && (
-            <p className="mt-3 border-t border-slate-100 pt-3 text-[9px] text-slate-500">
+            <p className="mt-3 border-t border-border pt-3 text-[9px] text-muted-foreground">
               Catatan Anda: {request.notes}
             </p>
           )}
@@ -824,9 +824,9 @@ export default function ReimbursementPage() {
   
 
   const inputClass =
-    "h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
+    "h-10 w-full rounded-md border border-border bg-card px-2.5 text-xs text-foreground outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
 
-  const labelClass = "mb-1.5 block text-[11px] font-semibold text-slate-700";
+  const labelClass = "mb-1.5 block text-[11px] font-semibold text-muted-foreground";
 
   async function addClaim(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -1052,17 +1052,17 @@ export default function ReimbursementPage() {
 
   return (
     <main
-      className="min-h-screen bg-white"
+      className="min-h-screen bg-card"
       style={{ backgroundImage: "url('/background.png')" }}
     >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-card">
         {/* Header */}
-        <header className="flex items-center justify-between bg-white px-5 pb-4 pt-5">
+        <header className="flex items-center justify-between bg-card px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-muted-foreground transition hover:bg-slate-50"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -1088,13 +1088,13 @@ export default function ReimbursementPage() {
               {t.claimTitle}
             </h1>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-foreground">
               {t.claimDescription}
             </p>
           </section>
 
           {/* Navigation */}
-          <div className="mb-5 grid grid-cols-3 gap-1 rounded-full bg-[#DEDEDE] p-1">
+          <div className="mb-5 grid grid-cols-3 gap-1 rounded-full bg-secondary p-1">
             {[
               { id: "form", label: t.claimNew },
               { id: "claims", label: t.claimMine },
@@ -1113,8 +1113,8 @@ export default function ReimbursementPage() {
                 }}
                 className={`h-9 rounded-full text-[11px] font-bold transition ${
                   view === item.id
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:bg-white/40"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-card/40"
                 }`}
               >
                 {item.label}
@@ -1123,7 +1123,7 @@ export default function ReimbursementPage() {
           </div>
 
           {message && (
-            <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+            <div className="mb-4 rounded-lg border border-border bg-slate-50 px-3 py-2 text-[11px] text-muted-foreground">
               {message}
             </div>
           )}
@@ -1132,7 +1132,7 @@ export default function ReimbursementPage() {
           {view === "form" && (
             <>
               <section className="mb-5">
-                <h2 className="mb-3 text-[14px] font-bold text-slate-900">
+                <h2 className="mb-3 text-[14px] font-bold text-foreground">
                   {t.claimCategory}
                 </h2>
 
@@ -1152,12 +1152,12 @@ export default function ReimbursementPage() {
                           className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
                             active
                               ? "border-blue-600 bg-red-50 text-blue-600"
-                              : "border-slate-200 bg-white text-slate-500"
+                              : "border-border bg-card text-muted-foreground"
                           }`}
                         >
                           <Icon size={19} strokeWidth={1.6} />
                         </span>
-                        <span className="text-center text-[8px] text-slate-600">
+                        <span className="text-center text-[8px] text-muted-foreground">
                           {categoryLabels[item.name] ?? item.name}
                         </span>
                       </button>
@@ -1166,12 +1166,12 @@ export default function ReimbursementPage() {
                 </div>
               </section>
 
-              <section className="mb-5 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
+              <section className="mb-5 rounded-xl border border-border/80 bg-card p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-xs font-bold text-slate-900">
+                  <h2 className="text-xs font-bold text-foreground">
                     {t.claimDetailTransaction}
                   </h2>
-                  <ReceiptText size={15} className="text-slate-600" />
+                  <ReceiptText size={15} className="text-muted-foreground" />
                 </div>
 
                 <div className="mb-4 h-px bg-slate-400/80" />
@@ -1355,10 +1355,10 @@ export default function ReimbursementPage() {
                   setReceiptFile(file);
                   setMessage("");
                 }}
-                className="w-full rounded-md border border-slate-200 bg-white p-2 text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-blue-600"
+                className="w-full rounded-md border border-border bg-card p-2 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-blue-600"
               />
 
-              <p className="mt-1 text-[9px] text-slate-500">
+              <p className="mt-1 text-[9px] text-muted-foreground">
                 {t.inspectionPhotoLimit}
               </p>
 
@@ -1387,10 +1387,10 @@ export default function ReimbursementPage() {
               <section className="mb-5">
                 <div className="mb-3 flex items-center justify-between">
                   <div>
-                    <h2 className="text-[14px] font-bold text-slate-900">
+                    <h2 className="text-[14px] font-bold text-foreground">
                       {t.claimMine}
                     </h2>
-                    <p className="mt-0.5 text-[10px] text-slate-500">
+                    <p className="mt-0.5 text-[10px] text-muted-foreground">
                       {t.claimManage}
                     </p>
                   </div>
@@ -1404,7 +1404,7 @@ export default function ReimbursementPage() {
 
                 {loading ? (
                 <div className="py-10 text-center">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Loading claims...
                   </p>
                 </div>
@@ -1414,10 +1414,10 @@ export default function ReimbursementPage() {
                       size={30}
                       className="mx-auto mb-2 text-slate-300"
                     />
-                    <p className="text-xs font-semibold text-slate-700">
+                    <p className="text-xs font-semibold text-muted-foreground">
                       {t.claimNoAdd}
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-500">
+                    <p className="mt-1 text-[10px] text-muted-foreground">
                       {t.claimNo}
                     </p>
                   </div>
@@ -1427,14 +1427,14 @@ export default function ReimbursementPage() {
                       <div key={claim.id} className="py-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
-                            <p className="text-[11px] font-bold text-slate-900">
+                            <p className="text-[11px] font-bold text-foreground">
                               {index + 1}. {claim.category}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-slate-500">
+                            <p className="mt-0.5 text-[10px] text-muted-foreground">
                               {claim.date} · {claim.description}
                             </p>
                             {claim.reference && (
-                              <p className="mt-0.5 text-[9px] text-slate-400">
+                              <p className="mt-0.5 text-[9px] text-muted-foreground">
                                 {claim.reference}
                               </p>
                             )}
@@ -1451,7 +1451,7 @@ export default function ReimbursementPage() {
                             </a>
                           )}
 
-                          <p className="shrink-0 text-[11px] font-bold text-slate-900">
+                          <p className="shrink-0 text-[11px] font-bold text-foreground">
                             {formatRupiah(claim.amount)}
                           </p>
                         </div>
@@ -1470,7 +1470,7 @@ export default function ReimbursementPage() {
                 )}
 
                 <div className="mt-3 border-t border-slate-400 pt-3">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-900">
+                  <div className="flex items-center justify-between text-xs font-bold text-foreground">
                     <span>Total Reimbursement</span>
                     <span>{formatRupiah(total)}</span>
                   </div>
@@ -1503,7 +1503,7 @@ export default function ReimbursementPage() {
           {view === "summary" && (
             <section className="space-y-4">
               {requestsLoading ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-500">
+                <div className="rounded-xl border border-border bg-card p-5 text-xs text-muted-foreground">
                   {t.claimStatusReimburs}
                 </div>
               ) : requestsError ? (
@@ -1516,8 +1516,8 @@ export default function ReimbursementPage() {
             </section>
           )}
 
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[9px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[9px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>

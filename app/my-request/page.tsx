@@ -56,13 +56,13 @@ const filters = [
 ] as const;
 
 const statusStyle: Record<RequestStatus, string> = {
-  Submitted: "bg-slate-100 text-slate-700",
-  "Under Review": "bg-blue-50 text-blue-700",
-  "Pending Approval": "bg-amber-50 text-amber-700",
-  Approved: "bg-emerald-50 text-emerald-700",
-  Rejected: "bg-red-50 text-red-700",
-  Cancelled: "bg-slate-100 text-slate-600",
-  Completed: "bg-emerald-50 text-emerald-700",
+  Submitted: "bg-secondary text-muted-foreground",
+  "Under Review": "bg-blue-950/40 text-blue-300",
+  "Pending Approval": "bg-amber-950/40 text-amber-300",
+  Approved: "bg-emerald-950/40 text-emerald-300",
+  Rejected: "bg-red-950/40 text-red-300",
+  Cancelled: "bg-secondary text-muted-foreground",
+  Completed: "bg-emerald-950/40 text-emerald-300",
 };
 
 const statusLabel: Record<RequestStatus, string> = {
@@ -228,8 +228,8 @@ export default function MyRequestPage() {
   }, []);
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white shadow-sm">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background shadow-sm">
 
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-4 pt-5">
@@ -237,7 +237,7 @@ export default function MyRequestPage() {
             <Link
               href="/"
               aria-label="Kembali ke Home"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-900 transition hover:bg-slate-50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -258,48 +258,47 @@ export default function MyRequestPage() {
               Employee Services
             </p>
 
-            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-slate-950">
+            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-foreground">
               My Request
             </h1>
 
-            <p className="mt-1 text-xs leading-5 text-black">
+            <p className="mt-1 text-xs leading-5 text-foreground">
               Pantau seluruh pengajuan dan proses persetujuan Anda.
             </p>
           </section>
 
-          {/* Summary */}
+          {/* Summary
           <section className="mb-5 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Total Request
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {totalCount}
               </p>
             </div>
 
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Dalam Proses
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {progressCount}
               </p>
             </div>
 
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-              <p className="text-[10px] text-black">
+            <div className="rounded-sm border border-border bg-slate-50 p-3">
+              <p className="text-[10px] text-foreground">
                 Disetujui
               </p>
-              <p className="mt-1 text-xl font-bold text-black">
+              <p className="mt-1 text-xl font-bold text-foreground">
                 {approvedCount}
               </p>
             </div>
-          </section>
-
+          </section> */}
           
           {/* Filter */}
-          <section className="mb-5 rounded-full bg-[#DEDEDE] p-1">
+          <section className="mb-5 rounded-full bg-secondary p-1">
             <div className="grid grid-cols-4 gap-1">
               {filters.map((item) => (
                 <button
@@ -311,8 +310,8 @@ export default function MyRequestPage() {
                   }}
                   className={`flex h-9 min-w-0 items-center justify-center rounded-full px-1 text-[10px] font-bold transition-all duration-200 ${
                     filter === item.id
-                      ? "bg-white text-black shadow-sm"
-                      : "text-black hover:bg-white/40"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-foreground hover:bg-card/40"
                   }`}
                 >
                   <span className="truncate">{item.label}</span>
@@ -325,10 +324,10 @@ export default function MyRequestPage() {
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-950">
+                <h2 className="text-base font-bold text-foreground">
                   Daftar Pengajuan
                 </h2>
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Riwayat dan status seluruh pengajuan Anda.
                 </p>
               </div>
@@ -339,27 +338,27 @@ export default function MyRequestPage() {
             </div>
 
             {loading ? (
-              <p className="py-8 text-center text-sm text-slate-500">
+              <p className="py-8 text-center text-sm text-muted-foreground">
                 Memuat pengajuan...
               </p>
             ) : loadError ? (
-              <p className="rounded-xl bg-red-50 p-4 text-sm text-red-700">
+              <p className="rounded-xl border border-red-900/50 bg-red-950/30 p-4 text-sm text-red-300">
                 {loadError}
               </p>
             ) : filteredRequests.length === 0 ? (
               // pertahankan tampilan empty state yang sudah ada
 
-              <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center">
+              <div className="rounded-2xl border border-dashed border-border py-12 text-center">
                 <ClipboardList
                   size={34}
                   className="mx-auto mb-3 text-slate-300"
                 />
 
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-muted-foreground">
                   Belum ada pengajuan
                 </p>
 
-                <p className="mt-1 text-xs text-slate-500">
+                <p className="mt-1 text-xs text-muted-foreground">
                   Pengajuan dengan kategori ini belum tersedia.
                 </p>
               </div>
@@ -373,7 +372,7 @@ export default function MyRequestPage() {
                   return (
                     <article
                       key={item.id}
-                      className="overflow-hidden rounded-2xl border border-slate-100 bg-white shadow-sm"
+                      className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm"
                     >
                       {/* Request Card */}
                       <button
@@ -384,16 +383,16 @@ export default function MyRequestPage() {
                           )
                         }
                         aria-expanded={isExpanded}
-                        className="w-full p-4 text-left transition hover:bg-slate-50/70"
+                        className="w-full p-4 text-left transition hover:bg-secondary"
                       >
                         <div className="flex items-start gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-slate-100 text-slate-800">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-secondary text-muted-foreground">
                             <Icon size={21} />
                           </div>
 
                           <div className="min-w-0 flex-1">
                             <div className="flex flex-wrap items-center justify-between gap-2">
-                              <h3 className="text-sm font-bold text-slate-950">
+                              <h3 className="text-sm font-bold text-foreground">
                                 {item.type}
                               </h3>
 
@@ -404,21 +403,21 @@ export default function MyRequestPage() {
                               </span>
                             </div>
 
-                            <p className="mt-1 text-[10px] text-slate-500">
+                            <p className="mt-1 text-[10px] text-muted-foreground">
                               {item.id}
                             </p>
 
-                            <p className="mt-2 text-xs leading-5 text-slate-700">
+                            <p className="mt-2 text-xs leading-5 text-muted-foreground">
                               {item.description}
                             </p>
 
                             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                              <span className="flex items-center gap-1 text-[10px] text-slate-500">
+                              <span className="flex items-center gap-1 text-[10px] text-muted-foreground">
                                 <CalendarDays size={12} />
                                 {item.date}
                               </span>
 
-                              <span className="text-[10px] font-semibold text-slate-800">
+                              <span className="text-[10px] font-semibold text-foreground">
                                 {item.amount}
                               </span>
                             </div>
@@ -426,7 +425,7 @@ export default function MyRequestPage() {
 
                           <ChevronDown
                             size={17}
-                            className={`mt-1 shrink-0 text-slate-400 transition-transform ${
+                            className={`mt-1 shrink-0 text-muted-foreground transition-transform ${
                               isExpanded ? "rotate-180" : ""
                             }`}
                           />
@@ -435,13 +434,13 @@ export default function MyRequestPage() {
 
                       {/* Expanded Details */}
                       {isExpanded && (
-                        <div className="border-t border-slate-100 bg-slate-50/60 p-4">
+                        <div className="border-t border-border bg-slate/60 p-4">
 
                           <div className="mb-4">
-                            <h4 className="text-xs font-bold text-slate-900">
+                            <h4 className="text-xs font-bold text-foreground">
                               Progress Pengajuan
                             </h4>
-                            <p className="mt-1 text-[10px] text-slate-500">
+                            <p className="mt-1 text-[10px] text-muted-foreground">
                               Tahapan pemeriksaan dan persetujuan.
                             </p>
                           </div>
@@ -496,7 +495,7 @@ export default function MyRequestPage() {
                                       className={`absolute left-[15px] top-8 h-7 w-0.5 ${
                                         completed
                                           ? "bg-emerald-400"
-                                          : "bg-slate-200"
+                                          : "bg-border"
                                       }`}
                                     />
                                   )}
@@ -509,7 +508,7 @@ export default function MyRequestPage() {
                                           ? "bg-emerald-100 text-emerald-700"
                                           : active
                                             ? "bg-sky-100 text-sky-700"
-                                            : "bg-slate-200 text-slate-400"
+                                            : "bg-secondary text-muted-foreground"
                                     }`}
                                   >
                                     {rejectedStep ? (
@@ -528,7 +527,7 @@ export default function MyRequestPage() {
                                             ? "text-emerald-700"
                                             : active
                                               ? "text-sky-700"
-                                              : "text-slate-400"
+                                              : "text-muted-foreground"
                                       }`}
                                     >
                                       {rejectedStep
@@ -536,7 +535,7 @@ export default function MyRequestPage() {
                                         : step.title}
                                     </p>
 
-                                    <p className="mt-1 text-[11px] leading-4 text-black">
+                                    <p className="mt-1 text-[11px] leading-4 text-foreground">
                                          {actors[index].name} - {actors[index].role}
                                     </p>
 
@@ -552,14 +551,14 @@ export default function MyRequestPage() {
                             className={`mt-3 rounded-xl border p-3 ${
                               item.status === "Rejected"
                                 ? "border-red-100 bg-red-50"
-                                : "border-slate-200 bg-white"
+                                : "border-border bg-card"
                             }`}
                           >
-                            <p className="text-[10px] font-bold text-slate-800">
+                            <p className="text-[10px] font-bold text-foreground">
                               Catatan Pengajuan
                             </p>
 
-                            <p className="mt-1 text-xs leading-5 text-slate-600">
+                            <p className="mt-1 text-xs leading-5 text-muted-foreground">
                               {item.note}
                             </p>
                           </div>
@@ -567,7 +566,7 @@ export default function MyRequestPage() {
                           {/* Source Link */}
                           <Link
                             href={item.route}
-                            className="mt-4 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-2 text-xs font-bold text-slate-700 transition hover:bg-slate-100"
+                            className="mt-4 flex min-h-10 items-center justify-center gap-2 rounded-xl border border-border bg-card px-3 py-2 text-xs font-bold text-muted-foreground transition hover:bg-secondary"
                           >
                             Lihat Layanan
                             <ExternalLink size={13} />
@@ -582,8 +581,8 @@ export default function MyRequestPage() {
           </section>
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[10px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[10px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>
