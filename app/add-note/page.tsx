@@ -83,16 +83,16 @@ const priorities: NotePriority[] = [
 ];
 
 const priorityStyle: Record<NotePriority, string> = {
-  Rendah: "bg-slate-100 text-slate-600",
-  Sedang: "bg-amber-50 text-amber-700",
-  Tinggi: "bg-red-50 text-red-700",
+  Rendah: "bg-secondary text-muted-foreground",
+  Sedang: "bg-amber-950/40 text-amber-300",
+  Tinggi: "bg-red-950/40 text-red-300",
 };
 
 const categoryStyle: Record<NoteCategory, string> = {
-  Pekerjaan: "bg-sky-50 text-sky-700",
-  Pengingat: "bg-violet-50 text-violet-700",
-  Agenda: "bg-emerald-50 text-emerald-700",
-  Lainnya: "bg-slate-100 text-slate-600",
+  Pekerjaan: "bg-sky-950/40 text-sky-300",
+  Pengingat: "bg-violet-950/40 text-violet-300",
+  Agenda: "bg-emerald-950/40 text-emerald-300",
+  Lainnya: "bg-secondary text-muted-foreground",
 };
 
 const today = () => {
@@ -271,8 +271,8 @@ export default function AddNotePage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white shadow-sm">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background shadow-sm">
 
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-4 pt-5">
@@ -280,7 +280,7 @@ export default function AddNotePage() {
             <Link
               href="/"
               aria-label="Kembali ke Home"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-900 transition hover:bg-slate-50"
+              className="flex h-9 w-9 items-center justify-center rounded-lg border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -301,43 +301,13 @@ export default function AddNotePage() {
               Personal Workspace
             </p>
 
-            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-slate-950">
+            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-foreground">
               Add Note
             </h1>
 
-            <p className="mt-1 text-xs leading-5 text-black">
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
               Catat ide, pengingat, dan aktivitas pekerjaan Anda.
             </p>
-          </section>
-
-          {/* Statistics */}
-          <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-3 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">
-                Total Catatan
-              </p>
-              <p className="mt-1 text-xl font-bold text-black">
-                {notes.length}
-              </p>
-            </div>
-
-            <div className="rounded-3 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">
-                Aktif
-              </p>
-              <p className="mt-1 text-xl font-bold text-black">
-                {activeCount}
-              </p>
-            </div>
-
-            <div className="rounded-3 bg-slate-50 p-3">
-              <p className="text-[10px] text-slate-500">
-                Selesai
-              </p>
-              <p className="mt-1 text-xl font-bold text-black">
-                {completedCount}
-              </p>
-            </div>
           </section>
 
           {/* Add Note Button */}
@@ -356,7 +326,7 @@ export default function AddNotePage() {
                 setShowForm(true);
               }
             }}
-            className="mb-5 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-[#087BB7] text-xs font-bold text-white transition hover:bg-[#06699E] active:scale-[0.99]"
+            className="mb-5 flex h-8 w-full items-center justify-center gap-2 rounded-lg bg-[#087BB7] text-xs font-bold text-white transition hover:bg-[#06699E] active:scale-[0.99]"
           >
             {showForm ? <X size={16} /> : <Plus size={17} />}
             {showForm ? "Tutup Form" : "Buat Catatan Baru"}
@@ -366,18 +336,18 @@ export default function AddNotePage() {
           {showForm && (
             <form
               onSubmit={handleSubmit}
-              className="mb-6 rounded-2xl border border-slate-200 bg-slate-50 p-4"
+              className="mb-6 rounded-2xl border border-border bg-card p-4"
             >
               <div className="mb-4 flex items-center gap-2">
-                <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+                <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-sky-950/40 text-sky-300">
                   <StickyNote size={18} />
                 </div>
 
                 <div>
-                  <h2 className="text-sm font-bold text-slate-900">
+                  <h2 className="text-sm font-bold text-foreground">
                     {editingId ? "Edit Catatan" : "Catatan Baru"}
                   </h2>
-                  <p className="text-[10px] text-slate-500">
+                  <p className="text-[10px] text-muted-foreground">
                     Lengkapi informasi catatan Anda.
                   </p>
                 </div>
@@ -385,7 +355,7 @@ export default function AddNotePage() {
 
               <div className="space-y-3">
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-[11px] font-semibold text-muted-foreground">
                     Judul Catatan
                   </label>
 
@@ -396,12 +366,12 @@ export default function AddNotePage() {
                     value={title}
                     onChange={(e) => setTitle(e.target.value)}
                     placeholder="Masukkan judul catatan"
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500"
+                    className="h-10 w-full rounded-lg border border-border bg-card px-3 text-xs text-foreground outline-none focus:border-sky-500"
                   />
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-[11px] font-semibold text-muted-foreground">
                     Isi Catatan
                   </label>
 
@@ -412,16 +382,16 @@ export default function AddNotePage() {
                     value={content}
                     onChange={(e) => setContent(e.target.value)}
                     placeholder="Tuliskan detail catatan Anda..."
-                    className="w-full resize-none rounded-lg border border-slate-200 bg-white p-3 text-xs leading-5 text-slate-800 outline-none focus:border-sky-500"
+                    className="w-full resize-none rounded-lg border border-border bg-card p-3 text-xs leading-5 text-foreground outline-none focus:border-sky-500"
                   />
 
-                  <p className="mt-1 text-right text-[9px] text-slate-400">
+                  <p className="mt-1 text-right text-[9px] text-muted-foreground">
                     {content.length}/1000 karakter
                   </p>
                 </div>
 
                 <div>
-                  <label className="mb-1.5 block text-[11px] font-semibold text-slate-700">
+                  <label className="mb-1.5 block text-[11px] font-semibold text-muted-foreground">
                     Kategori
                   </label>
 
@@ -430,7 +400,7 @@ export default function AddNotePage() {
                     onChange={(e) =>
                       setCategory(e.target.value as NoteCategory)
                     }
-                    className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500"
+                    className="h-10 w-full rounded-lg border border-border bg-card px-3 text-xs text-foreground outline-none focus:border-sky-500"
                   >
                     {categories.map((item) => (
                       <option key={item} value={item}>
@@ -442,7 +412,7 @@ export default function AddNotePage() {
 
                 <div className="grid grid-cols-2 gap-3">
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold text-slate-700">
+                    <label className="mb-1.5 block text-[11px] font-semibold text-muted-foreground">
                       Prioritas
                     </label>
 
@@ -451,7 +421,7 @@ export default function AddNotePage() {
                       onChange={(e) =>
                         setPriority(e.target.value as NotePriority)
                       }
-                      className="h-10 w-full rounded-lg border border-slate-200 bg-white px-3 text-xs text-slate-800 outline-none focus:border-sky-500"
+                      className="h-10 w-full rounded-lg border border-border bg-card px-3 text-xs text-foreground outline-none focus:border-sky-500"
                     >
                       {priorities.map((item) => (
                         <option key={item} value={item}>
@@ -462,7 +432,7 @@ export default function AddNotePage() {
                   </div>
 
                   <div>
-                    <label className="mb-1.5 block text-[11px] font-semibold text-slate-700">
+                    <label className="mb-1.5 block text-[11px] font-semibold text-muted-foreground">
                       Tanggal
                     </label>
 
@@ -471,7 +441,7 @@ export default function AddNotePage() {
                       required
                       value={noteDate}
                       onChange={(e) => setNoteDate(e.target.value)}
-                      className="h-10 w-full rounded-lg border border-slate-200 bg-white px-2 text-[10px] text-slate-800 outline-none focus:border-sky-500"
+                      className="h-10 w-full rounded-lg border border-border bg-card px-2 text-[10px] text-foreground outline-none focus:border-sky-500"
                     />
                   </div>
                 </div>
@@ -481,7 +451,7 @@ export default function AddNotePage() {
                 <button
                   type="button"
                   onClick={resetForm}
-                  className="h-10 rounded-lg border border-slate-200 bg-white text-xs font-semibold text-slate-600"
+                  className="h-10 rounded-lg border border-border bg-card text-xs font-semibold text-muted-foreground"
                 >
                   Batal
                 </button>
@@ -499,15 +469,15 @@ export default function AddNotePage() {
 
           {/* Search */}
           <section className="mb-4">
-            <div className="flex h-11 items-center gap-2 rounded-xl border border-slate-200 px-3 focus-within:border-sky-500">
-              <Search size={17} className="text-slate-400" />
+            <div className="flex h-8 items-center gap-2 rounded-lg border border-border bg-card px-3 transition focus-within:border-sky-500">
+              <Search size={17} className="text-muted-foreground" />
 
               <input
                 type="text"
                 value={search}
                 onChange={(e) => setSearch(e.target.value)}
                 placeholder="Cari catatan..."
-                className="h-full w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400"
+                className="h-full w-full bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
               />
             </div>
           </section>
@@ -524,7 +494,7 @@ export default function AddNotePage() {
                     className={`rounded-full border px-4 py-2 text-[10px] font-semibold transition ${
                       filter === item
                         ? "border-sky-700 bg-sky-700 text-white"
-                        : "border-slate-200 bg-white text-slate-600"
+                        : "border-border bg-card text-muted-foreground"
                     }`}
                   >
                     {item}
@@ -538,32 +508,32 @@ export default function AddNotePage() {
           <section>
             <div className="mb-4 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-950">
+                <h2 className="text-base font-bold text-foreground">
                   Catatan Saya
                 </h2>
 
-                <p className="mt-1 text-[10px] text-slate-500">
+                <p className="mt-1 text-[10px] text-muted-foreground">
                   Daftar catatan pribadi Anda.
                 </p>
               </div>
 
-              <span className="rounded-full bg-sky-50 px-3 py-1.5 text-[10px] font-bold text-sky-700">
+              <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-[10px] font-bold text-sky-300">
                 {filteredNotes.length} Catatan
               </span>
             </div>
 
             {filteredNotes.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center">
+              <div className="rounded-lg border border-dashed border-border py-12 text-center">
                 <FileText
                   size={35}
-                  className="mx-auto mb-3 text-slate-300"
+                  className="mx-auto mb-3 text-muted-foreground"
                 />
 
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-muted-foreground">
                   Belum ada catatan
                 </p>
 
-                <p className="mt-1 px-5 text-xs leading-5 text-slate-500">
+                <p className="mt-1 px-5 text-xs leading-5 text-muted-foreground">
                   Buat catatan baru atau ubah filter pencarian.
                 </p>
 
@@ -573,7 +543,7 @@ export default function AddNotePage() {
                     setSearch("");
                     setFilter("Semua");
                   }}
-                  className="mt-4 text-xs font-bold text-sky-700"
+                  className="mt-4 text-xs font-bold text-sky-400"
                 >
                   Reset Filter
                 </button>
@@ -583,10 +553,10 @@ export default function AddNotePage() {
                 {filteredNotes.map((note) => (
                   <article
                     key={note.id}
-                    className={`rounded-2xl border p-4 transition ${
+                    className={`rounded-lg border p-4 transition ${
                       note.completed
-                        ? "border-slate-100 bg-slate-50/70"
-                        : "border-slate-100 bg-white shadow-sm"
+                        ? "border-border bg-secondary/50"
+                        : "border-border bg-card shadow-sm"
                     }`}
                   >
                     <div className="flex items-start gap-3">
@@ -598,7 +568,7 @@ export default function AddNotePage() {
                             ? "Tandai belum selesai"
                             : "Tandai selesai"
                         }
-                        className="mt-0.5 shrink-0 text-slate-400 transition hover:text-emerald-600"
+                        className="mt-0.5 shrink-0 text-muted-foreground transition hover:text-emerald-600"
                       >
                         {note.completed ? (
                           <CheckCircle2
@@ -628,28 +598,28 @@ export default function AddNotePage() {
                         <h3
                           className={`mt-2 text-sm font-bold ${
                             note.completed
-                              ? "text-slate-400 line-through"
-                              : "text-slate-950"
+                              ? "text-muted-foreground line-through"
+                              : "text-foreground"
                           }`}
                         >
                           {note.title}
                         </h3>
 
-                        <p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-slate-500">
+                        <p className="mt-1 whitespace-pre-wrap text-[11px] leading-5 text-muted-foreground">
                           {note.content}
                         </p>
 
-                        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-slate-400">
+                        <div className="mt-3 flex items-center gap-1.5 text-[10px] text-muted-foreground">
                           <CalendarDays size={12} />
                           {formatDate(note.date)}
                         </div>
 
-                        <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3">
+                        <div className="mt-3 flex items-center justify-between border-t border-border pt-3">
                           <span
                             className={`text-[10px] font-semibold ${
                               note.completed
-                                ? "text-emerald-600"
-                                : "text-sky-700"
+                                ? "text-emerald-400"
+                                : "text-sky-400"
                             }`}
                           >
                             {note.completed ? "Selesai" : "Belum selesai"}
@@ -660,7 +630,7 @@ export default function AddNotePage() {
                               type="button"
                               onClick={() => handleEdit(note)}
                               aria-label="Edit catatan"
-                              className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 hover:text-sky-700"
+                              className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground transition hover:text-sky-400"
                             >
                               <Pencil size={13} />
                               Edit
@@ -670,7 +640,7 @@ export default function AddNotePage() {
                               type="button"
                               onClick={() => setDeleteId(note.id)}
                               aria-label="Hapus catatan"
-                              className="flex items-center gap-1 text-[10px] font-semibold text-slate-500 hover:text-red-600"
+                              className="flex items-center gap-1 text-[10px] font-semibold text-muted-foreground transition hover:text-red-400"
                             >
                               <Trash2 size={13} />
                               Hapus
@@ -686,14 +656,14 @@ export default function AddNotePage() {
           </section>
 
           {/* Privacy Information */}
-          <section className="mt-6 rounded-xl border border-slate-100 bg-slate-50 p-3">
+          <section className="mt-6 rounded-lg border border-border bg-card p-3">
             <div className="flex items-start gap-2">
               <FileText
                 size={16}
-                className="mt-0.5 shrink-0 text-sky-700"
+                className="mt-0.5 shrink-0 text-sky-400"
               />
 
-              <p className="text-[10px] leading-5 text-slate-500">
+              <p className="text-[10px] leading-5 text-muted-foreground">
                 Catatan ini bersifat pribadi dan disimpan pada browser
                 perangkat yang digunakan. Catatan belum tersinkronisasi
                 dengan akun atau perangkat lain.
@@ -702,8 +672,8 @@ export default function AddNotePage() {
           </section>
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[10px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[10px] text-muted-foreground">
               NEXUS · Employees Operations Portal · PLN Icon Plus
             </p>
           </footer>
@@ -712,25 +682,25 @@ export default function AddNotePage() {
 
       {/* Delete Confirmation */}
       {deleteId && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 px-5">
+         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 px-5">
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="delete-note-title"
-            className="w-full max-w-[360px] rounded-2xl bg-white p-5 shadow-xl"
+            className="w-full max-w-[360px] rounded-2xl bg-card p-5 shadow-xl"
           >
-            <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-red-50 text-red-600">
+            <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-red-950/40 text-red-400">
               <Trash2 size={20} />
             </div>
 
             <h3
               id="delete-note-title"
-              className="mt-4 text-base font-bold text-slate-900"
+              className="mt-4 text-base font-bold text-foreground"
             >
               Hapus Catatan?
             </h3>
 
-            <p className="mt-2 text-xs leading-5 text-slate-500">
+            <p className="mt-2 text-xs leading-5 text-muted-foreground">
               Catatan yang dihapus tidak dapat dikembalikan.
               Apakah Anda yakin ingin melanjutkan?
             </p>
@@ -739,7 +709,7 @@ export default function AddNotePage() {
               <button
                 type="button"
                 onClick={() => setDeleteId(null)}
-                className="h-10 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600"
+                className="h-10 rounded-lg border border-border text-xs font-semibold text-muted-foreground"
               >
                 Batal
               </button>

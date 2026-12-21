@@ -771,7 +771,7 @@ const result: InspectionResult | "" = !allChecked
               ? t.inspectionSuccessPreUse
               : t.inspectionSuccessReturn}
 
-            <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-3.5 text-xs">
               <div className="flex justify-between gap-3">
                 <span className="text-muted-foreground">Vehicle</span>
                 <span className="text-right font-semibold text-foreground">
