@@ -404,7 +404,7 @@ export default function ProfilePage() {
           {/* Akun */}
           <section>
             <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Akun
+              {t.profile.account}
             </h2>
 
             <nav className="divide-y divide-slate-100">
@@ -418,7 +418,7 @@ export default function ProfilePage() {
               >
                 <UserRound size={17} className="shrink-0 text-muted-foreground" />
                 <span className="flex-1 text-xs font-medium text-foreground">
-                  Informasi Pribadi
+                  {t.profile.personalInfo}
                 </span>
                 <ChevronRight
                   size={17}
@@ -497,7 +497,7 @@ export default function ProfilePage() {
                       onClick={startEditing}
                       className="flex-1 rounded-full border text-muted-foreground px-3 py-2 text-xs font-semibold text-muted-foreground"
                     >
-                      Edit Profil
+                      {t.profile.edit}
                     </button>
                   </div>
                 )}
@@ -519,7 +519,7 @@ export default function ProfilePage() {
                 >
                   <KeyRound size={17} className="shrink-0 text-muted-foreground" />
                   <span className="flex-1 text-xs font-medium text-foreground">
-                    Keamanan Akun
+                    {p.sec}
                   </span>
                   <ChevronRight
                     size={18}
@@ -586,7 +586,7 @@ export default function ProfilePage() {
           {/* Bantuan */}
           <section className="mt-6">
             <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
-              Bantuan
+              {p.help}
             </h2>
 
             <nav className="divide-y divide-slate-100">
@@ -596,7 +596,7 @@ export default function ProfilePage() {
               >
                 <CircleHelp size={17} className="shrink-0 text-muted-foreground" />
                 <span className="flex-1 text-xs font-medium text-foreground">
-                  Bantuan dan Panduan
+                  {p.helpdesk}
                 </span>
                 <ChevronRight size={17} className="text-muted-foreground" />
               </Link>
@@ -608,7 +608,7 @@ export default function ProfilePage() {
               <span className="flex items-center gap-3">
                 <Sun size={17} className="shrink-0 text-muted-foreground" />
                 <span className="text-xs font-medium text-foreground">
-                  Mode Gelap
+                  {p.darkmode}
                 </span>
               </span>
 
@@ -659,7 +659,7 @@ export default function ProfilePage() {
             className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-card px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
           >
             
-            Logout
+            {p.logout}
           </button>
 
           <footer className="pt-5 pb-2 text-center text-xs text-muted-foreground">
