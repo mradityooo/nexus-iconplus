@@ -13,6 +13,8 @@ import {
   CalendarDays,
   History,
   CircleHelp,
+  LogOut,
+  LogIn,
   FileText,
   UserRound,
 } from "lucide-react";
@@ -116,6 +118,13 @@ type NewsItem = {
   publishedAt: string | null;
 };
 
+type AttendanceApiRecord = {
+  attendanceDate: string;
+  checkInAt: string;
+  checkOutAt: string | null;
+  status: "PRESENT" | "LATE" | "ABSENT";
+};
+
 export default function HomePage() {
   const { language, setLanguage, t } = useLanguage();
   const [accountName, setAccountName] = useState("");
@@ -125,6 +134,8 @@ export default function HomePage() {
   const [newsLoading, setNewsLoading] = useState(true);
   const [newsError, setNewsError] = useState("");
   const [activeNewsIndex, setActiveNewsIndex] = useState(0);
+  const [todayCheckIn, setTodayCheckIn] = useState("--:--");
+  const [todayCheckOut, setTodayCheckOut] = useState("--:--");
 
   useEffect(() => {
   async function loadAccountName() {
@@ -180,15 +191,69 @@ export default function HomePage() {
   };
   }, []);
 
-useEffect(() => {
-  if (newsItems.length < 2) return;
+  useEffect(() => {
+    if (newsItems.length < 2) return;
 
-  const timer = window.setInterval(() => {
-    setActiveNewsIndex((index) => (index + 1) % newsItems.length);
-  }, 5000);
+    const timer = window.setInterval(() => {
+      setActiveNewsIndex((index) => (index + 1) % newsItems.length);
+    }, 5000);
 
-  return () => window.clearInterval(timer);
-}, [newsItems.length]);
+    return () => window.clearInterval(timer);
+  }, [newsItems.length]);
+
+  useEffect(() => {
+  let cancelled = false;
+
+  async function loadTodayAttendance() {
+    try {
+      const response = await fetch("/api/attendance", {
+        cache: "no-store",
+      });
+
+      if (!response.ok) {
+        throw new Error("Gagal mengambil data absensi");
+      }
+
+      const data: { attendances: AttendanceApiRecord[] } =
+        await response.json();
+
+      const today = new Intl.DateTimeFormat("en-CA", {
+        timeZone: "Asia/Jakarta",
+        year: "numeric",
+        month: "2-digit",
+        day: "2-digit",
+      }).format(new Date());
+
+      const todayRecord = data.attendances.find(
+        (item) => item.attendanceDate.slice(0, 10) === today
+      );
+
+      if (!cancelled && todayRecord) {
+        const formatTime = (value: string | null) => {
+          if (!value) return "--:--";
+
+          return new Date(value).toLocaleTimeString("en-GB", {
+            timeZone: "Asia/Jakarta",
+            hour: "2-digit",
+            minute: "2-digit",
+            hourCycle: "h23",
+          });
+        };
+
+        setTodayCheckIn(formatTime(todayRecord.checkInAt));
+        setTodayCheckOut(formatTime(todayRecord.checkOutAt));
+      }
+    } catch (error) {
+      console.error("Gagal memuat absensi hari ini:", error);
+    }
+  }
+
+  void loadTodayAttendance();
+
+  return () => {
+    cancelled = true;
+  };
+  }, []);
 
   return (
     <main
@@ -324,39 +389,56 @@ useEffect(() => {
             </div>
           </section>
 
-          {/* My Workspace */}
-          <section className="-mt-4">
-              <div className="mb-3 border-b border-border pb-2">
-              <h3 className="text-[17px] font-bold tracking-[-0.35px]">
-                {t.workspace}
-              </h3>
+        {/* Today Attendance */}
+        <section className="-mt-4">
+          <div className="mb-3 border-b border-border pb-2">
+            <h3 className="text-[17px] font-bold tracking-[-0.35px]">
+              Today Attendance
+            </h3>
+          </div>
+
+          <div className="grid grid-cols-2 gap-3">
+            {/* Clock In */}
+            <div className="rounded-lg border border-border bg-card p-3">
+              <div className="flex items-center gap-2">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-emerald-500/10">
+                  <LogIn
+                    size={17}
+                    className="text-emerald-600 dark:text-emerald-400"
+                  />
+                </div>
+
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  Clock In
+                </span>
+              </div>
+
+              <p className="mt-3 text-[20px] font-bold tracking-tight text-foreground">
+                {todayCheckIn}
+              </p>
             </div>
 
-            <div className="grid grid-cols-5 gap-1">
-              {workspace.map((item, index) => {
-                const Icon = item.icon;
+            {/* Clock Out */}
+            <div className="rounded-md border border-border bg-card p-3">
+              <div className="flex items-center gap-2">
+                <div className="flex h-5 w-5 items-center justify-center rounded-full bg-sky-500/10">
+                  <LogOut
+                    size={17}
+                    className="text-sky-600 dark:text-sky-400"
+                  />
+                </div>
 
-                return (
-                  <Link
-                      key={item.name}
-                      href={item.href}
-                      className="flex min-w-0 flex-col items-center text-center active:scale-95"
-                    >
-                    <div className="flex h-[50px] w-[50px] max-w-full items-center justify-center rounded-full border border-border/50 bg-secondary backdrop-blur-xl">
-                      <Icon
-                        className="h-[21px] w-[21px]"
-                        strokeWidth={1.7}
-                      />
-                    </div>
+                <span className="text-[11px] font-medium text-muted-foreground">
+                  Clock Out
+                </span>
+              </div>
 
-                    <span className="mt-2.5 w-full text-[10px] font-medium leading-[1.45] tracking-[-0.2px] text-foreground">
-                      {t.workspaceItems[index]}
-                    </span>
-                  </Link>
-                );
-              })}
+              <p className="mt-3 text-[20px] font-bold tracking-tight text-foreground">
+                {todayCheckOut}
+              </p>
             </div>
-          </section>
+          </div>
+        </section>
   
         {/* News */}
         <section className="-mt-4">

@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 
 import Link from "next/link";
 import {
@@ -46,10 +47,18 @@ const menuItems = [
 ];
 
 export default function AdminLayout({
+=======
+import { auth } from "@/auth";
+import { redirect } from "next/navigation";
+import AdminSidebar from "@/components/admin-sidebar";
+
+export default async function AdminLayout({
+>>>>>>> origin/fitur/administrasi-karyawan
   children,
 }: {
   children: React.ReactNode;
 }) {
+<<<<<<< HEAD
   return (
     <div className="flex min-h-screen bg-slate-50 text-slate-800">
       <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 flex-col border-r border-slate-200 bg-white lg:flex">
@@ -108,6 +117,28 @@ export default function AdminLayout({
           </form>
         </div>
       </aside>
+=======
+  const session = await auth();
+
+  // Belum login, arahkan ke halaman login
+  if (!session?.user?.id) {
+    redirect("/login");
+  }
+
+  // Hanya GA dan ADMIN yang boleh mengakses dashboard
+  if (
+    session.user.role !== "GA" &&
+    session.user.role !== "ADMIN"
+  ) {
+    redirect("/");
+  }
+
+  return (
+    <div className="flex min-h-screen bg-slate-50">
+      <div className="fixed inset-y-0 left-0 z-40 hidden lg:block">
+        <AdminSidebar />
+      </div>
+>>>>>>> origin/fitur/administrasi-karyawan
 
       <main className="min-w-0 flex-1 lg:ml-64">
         <header className="sticky top-0 z-30 flex h-20 items-center justify-between border-b border-slate-200 bg-white/90 px-6 backdrop-blur">
