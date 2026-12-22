@@ -593,7 +593,7 @@ const result: InspectionResult | "" = !allChecked
               </div>
 
               <div
-                className={`rounded-md border px-3 py-3 text-center text-[11px] font-bold ${
+                className={`rounded-md border px-1.5 py-1.5 text-center text-[11px] font-bold ${
                   result === "fit"
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                     : result === "not-fit"
