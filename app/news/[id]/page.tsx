@@ -61,20 +61,20 @@ export default function NewsDetailPage() {
 
   if (loading) {
     return (
-      <main className="mx-auto min-h-screen w-full max-w-[480px] p-5">
-        <p className="text-sm text-slate-500">Memuat berita...</p>
+      <main className="mx-auto min-h-screen w-full max-w-[480px] bg-background p-5 text-foreground">
+        <p className="text-sm text-muted-foreground">Memuat berita...</p>
       </main>
     );
   }
 
   if (error || !news) {
     return (
-      <main className="mx-auto min-h-screen w-full max-w-[480px] p-5">
+      <main className="mx-auto min-h-screen w-full max-w-[480px] bg-background p-5 text-foreground">
         <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-1000 text-slate-1000 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -87,7 +87,7 @@ export default function NewsDetailPage() {
                 />
             </div>
             </div>
-        <p className="mt-6 text-slate-700">
+        <p className="mt-6 text-muted-foreground">
           {error || "Berita tidak ditemukan."}
         </p>
       </main>
@@ -95,12 +95,12 @@ export default function NewsDetailPage() {
   }
 
   return (
-    <main className="mx-auto min-h-screen w-full max-w-[480px] bg-white px-5 pb-10 pt-5">
+    <main className="mx-auto min-h-screen w-full max-w-[480px] bg-background px-5 pb-10 pt-5 text-foreground">
   <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-1000 text-slate-1000 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -114,12 +114,12 @@ export default function NewsDetailPage() {
             </div>
             </div>
       <article className="mt-5">
-        <h1 className="text-2xl font-bold leading-tight text-slate-900">
+        <h1 className="text-2xl font-bold leading-tight text-foreground">
           {news.title}
         </h1>
 
         {news.publishedAt && (
-          <p className="mt-2 text-xs text-slate-500">
+          <p className="mt-2 text-xs text-muted-foreground">  
             {new Date(news.publishedAt).toLocaleDateString("id-ID", {
               day: "numeric",
               month: "long",
@@ -132,17 +132,17 @@ export default function NewsDetailPage() {
           <img
             src={news.imageUrl}
             alt={news.title}
-            className="mt-5 aspect-[16/9] w-full rounded-lg bg-slate-100 object-cover"
+            className="mt-5 aspect-[16/9] w-full rounded-lg bg-secondary object-cover"
           />
         )}
 
         {news.summary && (
-          <p className="mt-5 text-base font-medium leading-relaxed text-slate-700">
+          <p className="mt-5 text-base font-medium leading-relaxed text-muted-foreground">
             {news.summary}
           </p>
         )}
 
-        <div className="mt-5 whitespace-pre-wrap text-sm leading-7 text-slate-700">
+        <div className="mt-5 whitespace-pre-wrap text-justify text-sm leading-7 text-muted-foregorund">
           {news.content}
         </div>
       </article>

@@ -452,11 +452,11 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
 
   if (requests.length === 0) {
     return (
-      <section className="rounded-xl border border-slate-200 bg-white p-5">
-        <h2 className="text-sm font-bold text-slate-900">
+      <section className="rounded-xl border border-border bg-card p-5">
+        <h2 className="text-sm font-bold text-foreground">
           {t.claimStatus}
         </h2>
-        <p className="mt-2 text-xs text-slate-500">
+        <p className="mt-2 text-xs text-muted-foreground">
           Belum ada pengajuan klaim yang dikirim.
         </p>
       </section>
@@ -466,10 +466,10 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
   return (
     <section className="space-y-4">
       <div>
-        <h2 className="text-sm font-bold text-slate-900">
+        <h2 className="text-sm font-bold text-foreground">
           {t.claimStatus}
         </h2>
-        <p className="mt-1 text-[10px] text-slate-500">
+        <p className="mt-1 text-[10px] text-muted-foreground">
           {t.claimTrackProgress}
         </p>
       </div>
@@ -477,15 +477,15 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
       {requests.map((request) => (
         <article
           key={request.id}
-          className="rounded-xl border border-slate-200 bg-white p-4"
+          className="rounded-xl border border-border bg-card p-4"
         >
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <p className="text-[10px] text-slate-500">{t.claimRequestNumber}</p>
-              <p className="mt-0.5 break-all text-xs font-bold text-slate-900">
+              <p className="text-[10px] text-muted-foreground">{t.claimRequestNumber}</p>
+              <p className="mt-0.5 break-all text-xs font-bold text-foreground">
                 {request.requestNumber}
               </p>
-              <p className="mt-1 text-[10px] text-slate-500">
+              <p className="mt-1 text-[10px] text-muted-foreground">
                 {new Date(request.createdAt).toLocaleDateString("id-ID")}
                 {" · "}
                 {request.claims.length} item
@@ -493,7 +493,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
             </div>
 
             <div className="flex shrink-0 flex-col items-end gap-2">
-              <span className="rounded-full bg-blue-50 px-2.5 py-1 text-center text-[9px] font-bold text-blue-700">
+              <span className="rounded-full bg-sky-950/40 px-2.5 py-1 text-center text-[9px] font-bold text-sky-300">
                 {requestStatusLabels[request.status] ?? request.status}
               </span>
 
@@ -507,9 +507,9 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
             </div>
           </div>
 
-          <div className="mt-3 flex items-center justify-between border-t border-slate-100 pt-3 text-[11px]">
-            <span className="text-slate-600">Total pengajuan</span>
-            <span className="font-bold text-slate-900">
+          <div className="mt-3 flex items-center justify-between border-t border-border pt-3 text-[11px]">
+            <span className="text-muted-foreground">Total pengajuan</span>
+            <span className="font-bold text-foreground">
               {formatRupiah(Number(request.totalAmount))}
             </span>
           </div>
@@ -517,7 +517,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
           <ol className="relative mt-4 space-y-3">
             <span
               aria-hidden="true"
-              className="pointer-events-none absolute bottom-2 left-[9px] top-2 w-px bg-slate-200"
+              className="pointer-events-none absolute bottom-2 left-[9px] top-2 w-px bg-border"
             />
 
             <li className="relative z-10 flex gap-3">
@@ -525,10 +525,10 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
               <Check size={12} strokeWidth={3} />
             </span>
             <div>
-              <p className="text-[10px] font-semibold text-green-700">
+              <p className="text-[10px] font-semibold text-emerald-400">
                 {t.claimApplicant}
               </p>
-              <p className="mt-0.5 text-[9px] text-slate-700">
+              <p className="mt-0.5 text-[9px] text-muted-foreground">
                 {request.employee.fullName}
                 {request.employee.position
                   ? ` (${request.employee.position})`
@@ -553,7 +553,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                   ? "border-emerald-500 bg-emerald-500 text-white"
                   : isCurrent
                     ? "border-blue-600 bg-blue-50 text-blue-700"
-                    : "border-slate-300 bg-white text-slate-400";
+                    : "border-border bg-card text-muted-foreground";
 
               return (
                 <li key={stage.stage} className="relative z-10 flex gap-3">
@@ -566,17 +566,17 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                 <div
                   className={`text-[10px] font-semibold ${
                     isRejected
-                      ? "text-red-700"
+                      ? "text-red-400"
                       : isApproved
-                        ? "text-emerald-700"
+                        ? "text-emerald-400"
                         : isCurrent
-                          ? "text-blue-700"
-                          : "text-slate-500"
+                          ? "text-sky-400"
+                          : "text-muted-foreground"
                   }`}
                 >
                   {stage.label}
 
-                  <p className="mt-0.5 text-[9px] text-slate-500">
+                  <p className="mt-0.5 text-[9px] text-muted-foreground">
                     {review
                       ? ` ${
                           review.reviewer.employee?.fullName ??
@@ -605,7 +605,7 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                 request.status === "PROCESSING_PAYMENT" ||
                 request.status === "PAID"
                   ? "border-emerald-500 bg-emerald-500 text-white"
-                  : "border-slate-300 bg-white text-slate-400"
+                  : "border-border bg-card text-muted-foreground"
               }`}
             >
               {request.status === "PROCESSING_PAYMENT" ||
@@ -619,8 +619,8 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
                 className={`text-[10px] font-semibold ${
                   request.status === "PROCESSING_PAYMENT" ||
                   request.status === "PAID"
-                    ? "text-emerald-700"
-                    : "text-slate-500"
+                    ? "text-emerald-400"
+                    : "text-muted-foreground"
                 }`}
               >
                 {request.status === "PAID"
@@ -634,18 +634,18 @@ async function downloadRequestPdf(request: ClaimRequestProgress) {
           </ol>
 
           {request.status === "REJECTED" && request.reviewNote && (
-            <div className="mt-3 rounded-lg bg-red-50 p-3">
-              <p className="text-[10px] font-bold text-red-700">
+            <div className="mt-3 rounded-lg border border-red-900/50 bg-red-950/30 p-3">
+              <p className="text-[10px] font-bold text-red-300">
                 Alasan penolakan
               </p>
-              <p className="mt-1 whitespace-pre-wrap text-[10px] text-red-700">
+              <p className="mt-1 whitespace-pre-wrap text-[10px] text-red-300">
                 {request.reviewNote}
               </p>
             </div>
           )}
 
           {request.notes && (
-            <p className="mt-3 border-t border-slate-100 pt-3 text-[9px] text-slate-500">
+            <p className="mt-3 border-t border-border pt-3 text-[9px] text-muted-foreground">
               Catatan Anda: {request.notes}
             </p>
           )}
@@ -824,9 +824,9 @@ export default function ReimbursementPage() {
   
 
   const inputClass =
-    "h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
+    "h-10 w-full rounded-md border border-border bg-input px-2.5 text-xs text-foreground outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-950/30";
 
-  const labelClass = "mb-1.5 block text-[11px] font-semibold text-slate-700";
+  const labelClass = "mb-1.5 block text-[11px] font-semibold text-muted-foreground";
 
   async function addClaim(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -1051,18 +1051,16 @@ export default function ReimbursementPage() {
   }
 
   return (
-    <main
-      className="min-h-screen bg-white"
-      style={{ backgroundImage: "url('/background.png')" }}
-    >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white">
+    <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background">
+
         {/* Header */}
-        <header className="flex items-center justify-between bg-white px-5 pb-4 pt-5">
+        <header className="flex items-center justify-between bg-background px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-muted-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -1084,17 +1082,17 @@ export default function ReimbursementPage() {
               {t.claimOperationalServices}
             </p>
 
-            <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
+            <h1 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px] text-foreground">
               {t.claimTitle}
             </h1>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-muted-foreground">
               {t.claimDescription}
             </p>
           </section>
 
           {/* Navigation */}
-          <div className="mb-5 grid grid-cols-3 gap-1 rounded-full bg-[#DEDEDE] p-1">
+          <div className="mb-5 grid grid-cols-3 gap-1 rounded-full bg-secondary p-1">
             {[
               { id: "form", label: t.claimNew },
               { id: "claims", label: t.claimMine },
@@ -1113,8 +1111,8 @@ export default function ReimbursementPage() {
                 }}
                 className={`h-9 rounded-full text-[11px] font-bold transition ${
                   view === item.id
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-600 hover:bg-white/40"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-card/40"
                 }`}
               >
                 {item.label}
@@ -1123,7 +1121,7 @@ export default function ReimbursementPage() {
           </div>
 
           {message && (
-            <div className="mb-4 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] text-slate-600">
+            <div className="mb-4 rounded-lg border border-border bg-card px-3 py-2 text-[11px] text-muted-foreground">
               {message}
             </div>
           )}
@@ -1132,7 +1130,7 @@ export default function ReimbursementPage() {
           {view === "form" && (
             <>
               <section className="mb-5">
-                <h2 className="mb-3 text-[14px] font-bold text-slate-900">
+                <h2 className="mb-3 text-[14px] font-bold text-foreground">
                   {t.claimCategory}
                 </h2>
 
@@ -1148,16 +1146,16 @@ export default function ReimbursementPage() {
                         onClick={() => setCategory(item.name)}
                         className="flex min-w-0 flex-col items-center gap-1.5"
                       >
-                        <span
-                          className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
-                            active
-                              ? "border-blue-600 bg-red-50 text-blue-600"
-                              : "border-slate-200 bg-white text-slate-500"
-                          }`}
-                        >
+<span
+  className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
+    active
+      ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/30 dark:text-sky-300"
+      : "border-border bg-card text-muted-foreground"
+  }`}
+>
                           <Icon size={19} strokeWidth={1.6} />
                         </span>
-                        <span className="text-center text-[8px] text-slate-600">
+                        <span className="text-center text-[8px] text-muted-foreground">
                           {categoryLabels[item.name] ?? item.name}
                         </span>
                       </button>
@@ -1166,12 +1164,12 @@ export default function ReimbursementPage() {
                 </div>
               </section>
 
-              <section className="mb-5 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
+              <section className="mb-5 rounded-xl border border-border/80 bg-card p-4">
                 <div className="mb-3 flex items-center justify-between">
-                  <h2 className="text-xs font-bold text-slate-900">
+                  <h2 className="text-xs font-bold text-foreground">
                     {t.claimDetailTransaction}
                   </h2>
-                  <ReceiptText size={15} className="text-slate-600" />
+                  <ReceiptText size={15} className="text-muted-foreground" />
                 </div>
 
                 <div className="mb-4 h-px bg-slate-400/80" />
@@ -1186,7 +1184,7 @@ export default function ReimbursementPage() {
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -1200,7 +1198,7 @@ export default function ReimbursementPage() {
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
                       placeholder="Enter vehicle or trip reference"
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     />
                   </div>
 
@@ -1213,7 +1211,7 @@ export default function ReimbursementPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Enter expense description"
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -1229,7 +1227,7 @@ export default function ReimbursementPage() {
               id="fuelType"
               value={fuelType}
               onChange={(e) => setFuelType(e.target.value)}
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             >
               <option value="">Pilih jenis BBM</option>
@@ -1250,7 +1248,7 @@ export default function ReimbursementPage() {
               value={liters}
               onChange={(e) => setLiters(e.target.value)}
               placeholder="Masukkan jumlah liter"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
@@ -1267,7 +1265,7 @@ export default function ReimbursementPage() {
               value={pricePerLiter}
               onChange={(e) => setPricePerLiter(e.target.value)}
               placeholder="Masukkan harga per liter"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
@@ -1281,14 +1279,14 @@ export default function ReimbursementPage() {
               value={stationLocation}
               onChange={(e) => setStationLocation(e.target.value)}
               placeholder="Nama atau lokasi SPBU"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
 
           <div>
             <label className={labelClass}>Total Biaya BBM</label>
-            <div className={`${inputClass} flex items-center font-semibold`}>
+            <div className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] font-semibold text-muted-foreground outline-none focus:border-red-400">
               {formatRupiah(fuelTotal)}
             </div>
           </div>
@@ -1308,7 +1306,7 @@ export default function ReimbursementPage() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Enter amount"
-                className={inputClass}
+                className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                 required
               />
             </div>
@@ -1355,15 +1353,15 @@ export default function ReimbursementPage() {
                   setReceiptFile(file);
                   setMessage("");
                 }}
-                className="w-full rounded-md border border-slate-200 bg-white p-2 text-xs text-slate-700 file:mr-3 file:rounded-md file:border-0 file:bg-blue-50 file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-blue-600"
+                className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400 file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-foreground"
               />
 
-              <p className="mt-1 text-[9px] text-slate-500">
+              <p className="mt-1 text-[9px] text-muted-foreground">
                 {t.inspectionPhotoLimit}
               </p>
 
               {receiptFile && (
-                <p className="mt-2 text-[10px] font-medium text-green-700">
+                <p className="mt-2 text-[10px] font-medium text-emerald-400">
                   File dipilih: {receiptFile.name}
                 </p>
               )}
@@ -1371,7 +1369,7 @@ export default function ReimbursementPage() {
 
                   <button
                     type="submit"
-                    className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                    className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Plus size={15} />
                     {t.claimAdd}
@@ -1387,24 +1385,24 @@ export default function ReimbursementPage() {
               <section className="mb-5">
                 <div className="mb-3 flex items-center justify-between">
                   <div>
-                    <h2 className="text-[14px] font-bold text-slate-900">
+                    <h2 className="text-[14px] font-bold text-foreground">
                       {t.claimMine}
                     </h2>
-                    <p className="mt-0.5 text-[10px] text-slate-500">
+                    <p className="mt-0.5 text-[10px] text-muted-foreground">
                       {t.claimManage}
                     </p>
                   </div>
 
-                  <span className="rounded-full bg-red-50 px-3 py-1 text-[10px] font-bold text-red-600">
+                  <span className="rounded-full bg-red-950/40 px-3 py-1 text-[10px] font-bold text-red-300">
                     {claims.length} item(s)
                   </span>
                 </div>
 
-                <div className="mb-1 h-px bg-slate-300" />
+                <div className="mb-1 h-px bg-border" />
 
                 {loading ? (
                 <div className="py-10 text-center">
-                  <p className="text-xs text-slate-500">
+                  <p className="text-xs text-muted-foreground">
                     Loading claims...
                   </p>
                 </div>
@@ -1412,29 +1410,29 @@ export default function ReimbursementPage() {
                   <div className="py-10 text-center">
                     <ReceiptText
                       size={30}
-                      className="mx-auto mb-2 text-slate-300"
+                      className="mx-auto mb-2 text-muted-foreground"
                     />
-                    <p className="text-xs font-semibold text-slate-700">
+                    <p className="text-xs font-semibold text-muted-foreground">
                       {t.claimNoAdd}
                     </p>
-                    <p className="mt-1 text-[10px] text-slate-500">
+                    <p className="mt-1 text-[10px] text-muted-foreground">
                       {t.claimNo}
                     </p>
                   </div>
                 ) : (
-                  <div className="divide-y divide-slate-100">
+                  <div className="divide-y divide-border">
                     {claims.map((claim, index) => (
                       <div key={claim.id} className="py-3">
                         <div className="flex items-start justify-between gap-3">
                           <div className="min-w-0 flex-1">
-                            <p className="text-[11px] font-bold text-slate-900">
+                            <p className="text-[11px] font-bold text-foreground">
                               {index + 1}. {claim.category}
                             </p>
-                            <p className="mt-0.5 text-[10px] text-slate-500">
+                            <p className="mt-0.5 text-[10px] text-muted-foreground">
                               {claim.date} · {claim.description}
                             </p>
                             {claim.reference && (
-                              <p className="mt-0.5 text-[9px] text-slate-400">
+                              <p className="mt-0.5 text-[9px] text-muted-foreground">
                                 {claim.reference}
                               </p>
                             )}
@@ -1444,14 +1442,14 @@ export default function ReimbursementPage() {
                               href={`/api/claims/${claim.id}/receipt`}
                               target="_blank"
                               rel="noopener noreferrer"
-                              className="mt-2 inline-flex items-center gap-1 rounded-md bg-blue-50 px-2.5 py-1.5 text-[10px] font-semibold text-blue-600 transition hover:bg-blue-100"
+                              className="mt-2 inline-flex items-center gap-1 rounded-md bg-sky-950/40 px-2.5 py-1.5 text-[10px] font-semibold text-sky-300 transition hover:bg-sky-950/60"
                             >
                               <ReceiptText size={12} />
                               {t.claimView}
                             </a>
                           )}
 
-                          <p className="shrink-0 text-[11px] font-bold text-slate-900">
+                          <p className="shrink-0 text-[11px] font-bold text-foreground">
                             {formatRupiah(claim.amount)}
                           </p>
                         </div>
@@ -1459,7 +1457,7 @@ export default function ReimbursementPage() {
                         <button
                           type="button"
                           onClick={() => removeClaim(claim.id)}
-                          className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-red-600"
+                          className="mt-2 flex items-center gap-1 text-[10px] font-semibold text-red-400 transition hover:text-red-300"
                         >
                           <Trash2 size={12} />
                           {t.claimRemove}
@@ -1469,8 +1467,8 @@ export default function ReimbursementPage() {
                   </div>
                 )}
 
-                <div className="mt-3 border-t border-slate-400 pt-3">
-                  <div className="flex items-center justify-between text-xs font-bold text-slate-900">
+                <div className="mt-3 border-t border-border pt-3">
+                  <div className="flex items-center justify-between text-xs font-bold text-foreground">
                     <span>Total Reimbursement</span>
                     <span>{formatRupiah(total)}</span>
                   </div>
@@ -1481,7 +1479,7 @@ export default function ReimbursementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-3 py-0 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={15} />
                   {saving ? "Saving..." : t.claimAdd}
@@ -1491,8 +1489,7 @@ export default function ReimbursementPage() {
                   type="button"
                   onClick={confirmClaim}
                   disabled={saving || draftClaims.length === 0}
-                  className="h-10 rounded-lg bg-red-600 text-xs font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-slate-300"
-                >
+                  className="h-8 rounded-lg bg-red-600 px-3 py-0 text-[10px] font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground">
                   {t.claimSubmit}
                 </button>
               </div>
@@ -1503,11 +1500,11 @@ export default function ReimbursementPage() {
           {view === "summary" && (
             <section className="space-y-4">
               {requestsLoading ? (
-                <div className="rounded-xl border border-slate-200 bg-white p-5 text-xs text-slate-500">
+                <div className="rounded-xl border border-border bg-card p-5 text-xs text-muted-foreground">
                   {t.claimStatusReimburs}
                 </div>
               ) : requestsError ? (
-                <div className="rounded-xl border border-red-200 bg-red-50 p-4 text-xs text-red-700">
+                <div className="rounded-xl border border-red-900/50 bg-red-950/30 p-4 text-xs text-red-300">
                   {requestsError}
                 </div>
               ) : (
@@ -1516,8 +1513,8 @@ export default function ReimbursementPage() {
             </section>
           )}
 
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[9px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[9px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>

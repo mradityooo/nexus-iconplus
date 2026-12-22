@@ -293,7 +293,7 @@ export default function ProfilePage() {
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/30 text-white transition hover:bg-white/10"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-white/30 text-white transition hover:bg-card/10"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -366,7 +366,7 @@ export default function ProfilePage() {
                   onClick={() => fileInputRef.current?.click()}
                   disabled={photoUploading}
                   aria-label={p.changePhoto}
-                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-white/10 disabled:opacity-60"
+                  className="shrink-0 rounded-full border border-white/40 px-3 py-2 text-xs font-semibold text-white transition hover:bg-card/10 disabled:opacity-60"
                 >
                   {p.edit}
                 </button>
@@ -381,7 +381,7 @@ export default function ProfilePage() {
         </div>
 
         {/* Panel putih: mulai tepat di bawah teks uploadHint */}
-        <div className="relative -mt-4 flex-1 rounded-t-[24px] bg-white px-6 pb-8 pt-6">
+        <div className="relative -mt-4 flex-1 rounded-t-[24px] bg-card px-6 pb-8 pt-6">
 
           {/* Pesan status */}
           {notice && (
@@ -403,12 +403,12 @@ export default function ProfilePage() {
 
           {/* Akun */}
           <section>
-            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Akun
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {t.profile.account}
             </h2>
 
             <nav className="divide-y divide-slate-100">
-            <div className="border-b border-slate-100">
+            <div className="border-b  border-bordertext-muted-foreground">
               <button
                 type="button"
                 onClick={() => setPersonalInfoOpen((open) => !open)}
@@ -416,13 +416,13 @@ export default function ProfilePage() {
                 aria-controls="personal-info-details"
                 className="flex min-h-14 w-full items-center gap-3 px-1 text-left"
               >
-                <UserRound size={17} className="shrink-0 text-slate-500" />
-                <span className="flex-1 text-xs font-medium text-slate-800">
-                  Informasi Pribadi
+                <UserRound size={17} className="shrink-0 text-muted-foreground" />
+                <span className="flex-1 text-xs font-medium text-foreground">
+                  {t.profile.personalInfo}
                 </span>
                 <ChevronRight
                   size={17}
-                  className={`text-slate-400 transition-transform ${
+                  className={`text-muted-foreground transition-transform ${
                     personalInfoOpen ? "rotate-90" : ""
                   }`}
                 />
@@ -436,7 +436,7 @@ export default function ProfilePage() {
                       <div key={key}>
                         <label
                           htmlFor={`profile-${key}`}
-                          className="mb-1 block text-[11px] font-medium text-slate-500"
+                          className="mb-1 block text-[11px] font-medium text-muted-foreground"
                         >
                           {labels[key]}
                         </label>
@@ -454,8 +454,8 @@ export default function ProfilePage() {
                           }
                           className={`w-full rounded-lg border px-3 py-2 text-xs outline-none ${
                             key === "employeeId" || key === "email"
-                              ? "border-slate-200 bg-slate-50 text-slate-500"
-                              : "border-slate-300 bg-white focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                              ? "text-muted-foreground bg-slate-50 text-muted-foreground"
+                              : "text-muted-foreground bg-card focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
                           }`}
                         />
                       </div>
@@ -465,7 +465,7 @@ export default function ProfilePage() {
                       <button
                         type="button"
                         onClick={cancelEditing}
-                        className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                        className="flex-1 rounded-full border text-muted-foreground px-3 py-2 text-xs font-semibold text-muted-foreground"
                       >
                         Batal
                       </button>
@@ -483,10 +483,10 @@ export default function ProfilePage() {
                   <div className="space-y-3">
                     {fields.map(({ key }) => (
                       <div key={key}>
-                        <p className="text-[11px] font-medium text-slate-500">
+                        <p className="text-[11px] font-medium text-muted-foreground">
                           {labels[key]}
                         </p>
-                        <p className="mt-0.5 break-words text-xs text-slate-800">
+                        <p className="mt-0.5 break-words text-xs text-foreground">
                           {profile[key] || "—"}
                         </p>
                       </div>
@@ -495,9 +495,9 @@ export default function ProfilePage() {
                     <button
                       type="button"
                       onClick={startEditing}
-                      className="flex-1 rounded-full border border-slate-300 px-3 py-2 text-xs font-semibold text-slate-600"
+                      className="flex-1 rounded-full border text-muted-foreground px-3 py-2 text-xs font-semibold text-muted-foreground"
                     >
-                      Edit Profil
+                      {t.profile.edit}
                     </button>
                   </div>
                 )}
@@ -506,7 +506,7 @@ export default function ProfilePage() {
 
             </div>
 
-              <div className="border-b border-slate-100">
+              <div className="border-b  border-bordertext-muted-foreground">
                 <button
                   type="button"
                   onClick={() => {
@@ -517,13 +517,13 @@ export default function ProfilePage() {
                   aria-controls="security-password-form"
                   className="flex min-h-14 w-full items-center gap-3 px-1 text-left"
                 >
-                  <KeyRound size={17} className="shrink-0 text-slate-500" />
-                  <span className="flex-1 text-xs font-medium text-slate-800">
-                    Keamanan Akun
+                  <KeyRound size={17} className="shrink-0 text-muted-foreground" />
+                  <span className="flex-1 text-xs font-medium text-foreground">
+                    {p.sec}
                   </span>
                   <ChevronRight
                     size={18}
-                    className={`text-slate-400 transition-transform ${
+                    className={`text-muted-foreground transition-transform ${
                       passwordOpen ? "rotate-90" : ""
                     }`}
                   />
@@ -545,7 +545,7 @@ export default function ProfilePage() {
                       <div key={key}>
                         <label
                           htmlFor={`password-${key}`}
-                          className="mb-1 block text-xs font-medium text-slate-600"
+                          className="mb-1 block text-xs font-medium text-muted-foreground"
                         >
                           {label}
                         </label>
@@ -564,7 +564,7 @@ export default function ProfilePage() {
                           }
                           required
                           minLength={8}
-                          className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-xs outline-none transition focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
+                          className="w-full rounded-lg border text-muted-foreground bg-card px-3 py-2 text-xs outline-none transition focus:border-sky-600 focus:ring-2 focus:ring-sky-100"
                         />
                       </div>
                     ))}
@@ -585,8 +585,8 @@ export default function ProfilePage() {
 
           {/* Bantuan */}
           <section className="mt-6">
-            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-slate-500">
-              Bantuan
+            <h2 className="px-1 text-xs font-semibold uppercase tracking-wide text-muted-foreground">
+              {p.help}
             </h2>
 
             <nav className="divide-y divide-slate-100">
@@ -594,28 +594,28 @@ export default function ProfilePage() {
                 href="/help-and-guide"
                 className="flex min-h-14 items-center gap-3 px-1 transition active:opacity-70"
               >
-                <CircleHelp size={17} className="shrink-0 text-slate-500" />
-                <span className="flex-1 text-xs font-medium text-slate-800">
-                  Bantuan dan Panduan
+                <CircleHelp size={17} className="shrink-0 text-muted-foreground" />
+                <span className="flex-1 text-xs font-medium text-foreground">
+                  {p.helpdesk}
                 </span>
-                <ChevronRight size={17} className="text-slate-400" />
+                <ChevronRight size={17} className="text-muted-foreground" />
               </Link>
             </nav>
           </section>
 
           <section className="mt-6">
-            <div className="flex min-h-14 items-center justify-between border-b border-slate-100 px-1">
+            <div className="flex min-h-14 items-center justify-between border-b  border-bordertext-muted-foreground px-1">
               <span className="flex items-center gap-3">
-                <Sun size={17} className="shrink-0 text-slate-500" />
-                <span className="text-xs font-medium text-slate-800">
-                  Mode Gelap
+                <Sun size={17} className="shrink-0 text-muted-foreground" />
+                <span className="text-xs font-medium text-foreground">
+                  {p.darkmode}
                 </span>
               </span>
 
               <div
                 role="group"
                 aria-label="Mode Gelap"
-                className="grid grid-cols-2 gap-1 rounded-full bg-[#DEDEDE] p-1"
+                className="grid grid-cols-2 gap-1 rounded-full bg-secondary p-1"
               >
               <button
                 type="button"
@@ -624,8 +624,8 @@ export default function ProfilePage() {
                 onClick={() => setDarkMode(false)}
                 className={`h-4 w-4 rounded-full transition-all duration-200 ${
                   !isDarkMode
-                    ? "bg-white shadow-sm"
-                    : "hover:bg-white/40"
+                    ? "bg-card shadow-sm"
+                    : "hover:bg-card/40"
                 }`}
               />
 
@@ -636,8 +636,8 @@ export default function ProfilePage() {
                   onClick={() => setDarkMode(true)}
                   className={`h-4 w-4 rounded-full transition-all duration-200 ${
                     isDarkMode
-                      ? "bg-white shadow-sm"
-                      : "hover:bg-white/40"
+                      ? "bg-card shadow-sm"
+                      : "hover:bg-card/40"
                   }`}
                 />
             
@@ -656,13 +656,13 @@ export default function ProfilePage() {
 
               await signOut({ redirectTo: "/login" });
             }}
-            className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-white px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
+            className="mx-auto mt-5 flex w-full items-center justify-center gap-2 rounded-full border border-red-200 bg-card px-4 py-2 text-xs font-semibold text-red-600 transition hover:bg-red-50"
           >
             
-            Logout
+            {p.logout}
           </button>
 
-          <footer className="pt-5 pb-2 text-center text-xs text-slate-400">
+          <footer className="pt-5 pb-2 text-center text-xs text-muted-foreground">
             NEXUS · Employees Operations Portal · PLN Icon Plus
           </footer>
         </div>

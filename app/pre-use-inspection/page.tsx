@@ -292,17 +292,15 @@ const result: InspectionResult | "" = !allChecked
 
   return (
     <main
-      className="min-h-screen bg-white"
-      style={{ backgroundImage: "url('/background.png')" }}
-    >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white">
+      className="pre-use-inspection-page min-h-screen bg-background text-foreground">
+        <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background">
         {/* Header */}
-        <header className="flex items-center justify-between bg-white px-5 pb-4 pt-5">
+        <header className="flex items-center justify-between bg-background px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-1000 text-slate-1000 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -328,22 +326,22 @@ const result: InspectionResult | "" = !allChecked
                 ? t.preUseInspectionTitle
                 : t.returnInspectionTitle}
             </h1>
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-foreground">
               {inspectionType === "PRE_USE"
                 ? t.preUseInspectionDescription
                 : t.returnInspectionDescription}
             </p>
           </section>
 
-        <div className="mb-3 rounded-full bg-[#DEDEDE] p-1">
+        <div className="mb-3 rounded-full bg-secondary p-1">
           <div className="grid grid-cols-2 gap-1">
             <button
               type="button"
               onClick={() => changeInspectionType("PRE_USE")}
               className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                 inspectionType === "PRE_USE"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-700 hover:bg-white/40"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-card/40"
               }`}
             >
               {t.inspectionBeforeDeparture}
@@ -354,8 +352,8 @@ const result: InspectionResult | "" = !allChecked
               onClick={() => changeInspectionType("POST_RETURN")}
               className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                 inspectionType === "POST_RETURN"
-                  ? "bg-white text-slate-900 shadow-sm"
-                  : "text-slate-700 hover:bg-white/40"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-card/40"
               }`}
             >
               {t.inspectionReturn}
@@ -364,7 +362,7 @@ const result: InspectionResult | "" = !allChecked
         </div>
 
         <div className="mb-3">
-          <label className="mb-1 block text-[10px] font-bold text-slate-800">
+          <label className="mb-1 block text-[10px] font-bold text-foreground">
             {t.inspectionApprovedReservation}
           </label>
 
@@ -379,7 +377,7 @@ const result: InspectionResult | "" = !allChecked
             }}
             disabled={loading || reservations.length === 0}
             required
-            className="w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
+            className="w-full rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground"
           >
             <option value="">
               {loading
@@ -399,12 +397,12 @@ const result: InspectionResult | "" = !allChecked
 
           <form onSubmit={handleSubmit} className="space-y-3.5">
             {/* Vehicle Information */}
-            <section className="rounded-lg border border-slate-200/60 bg-[#DCDCDC] px-4 py-3.5">
+            <section className="rounded-lg border border-border/60 bg-card px-4 py-3.5">
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-xs font-bold text-slate-900">
+                <h2 className="text-xs font-bold text-foreground">
                   {t.inspectionVehicleInformation}
                 </h2>
-                <CarFront size={17} className="text-slate-600" />
+                <CarFront size={17} className="text-muted-foreground" />
               </div>
 
               <div className="mb-3 h-px bg-slate-400" />
@@ -414,14 +412,14 @@ const result: InspectionResult | "" = !allChecked
               <div>
                 <label
                   htmlFor="vehicle"
-                  className="mb-1 block text-[10px] font-bold text-slate-800"
+                  className="mb-1 block text-[10px] font-bold text-foreground"
                 >
                   {t.inspectionVehicle}
                 </label>
                 <div className="relative">
                   <CarFront
                     size={13}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                   <input
                     id="vehicle"
@@ -429,7 +427,7 @@ const result: InspectionResult | "" = !allChecked
                     value={vehicle}
                     readOnly
                     placeholder="Vehicle name"
-                    className="w-full min-w-0 rounded-md border border-slate-300 bg-white py-2 pl-7 pr-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
+                    className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                   />
                 </div>
               </div>
@@ -437,14 +435,14 @@ const result: InspectionResult | "" = !allChecked
               <div>
                 <label
                   htmlFor="plate"
-                  className="mb-1 block text-[10px] font-bold text-slate-800"
+                  className="mb-1 block text-[10px] font-bold text-foreground"
                 >
                   {t.inspectionLicensePlate}
                 </label>
                 <div className="relative">
                   <RectangleEllipsis
                     size={13}
-                    className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                   <input
                     id="plate"
@@ -452,7 +450,7 @@ const result: InspectionResult | "" = !allChecked
                     value={plate}
                     readOnly
                     placeholder="License plate"
-                    className="w-full min-w-0 rounded-md border border-slate-300 bg-white py-2 pl-7 pr-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
+                    className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                   />
                 </div>
               </div>
@@ -460,7 +458,7 @@ const result: InspectionResult | "" = !allChecked
                 <div>
                   <label
                     htmlFor="inspectionDate"
-                    className="mb-1 block text-[10px] font-bold text-slate-800"
+                    className="mb-1 block text-[10px] font-bold text-foreground"
                   >
                     {inspectionType === "PRE_USE"
                     ? t.inspectionDate
@@ -472,14 +470,14 @@ const result: InspectionResult | "" = !allChecked
                     value={inspectionDate}
                     onChange={(e) => setInspectionDate(e.target.value)}
                     required
-                    className="w-full min-w-0 rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
+                    className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                   />
                 </div>
 
                 <div>
                   <label
                     htmlFor="odometer"
-                    className="mb-1 block text-[10px] font-bold text-slate-800"
+                    className="mb-1 block text-[10px] font-bold text-foreground"
                   >
                     {inspectionType === "PRE_USE"
                     ?  t.inspectionOdometerStart
@@ -488,7 +486,7 @@ const result: InspectionResult | "" = !allChecked
                   <div className="relative">
                     <Gauge
                       size={13}
-                      className="absolute left-2 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="absolute left-2 top-1/2 -translate-y-1/2 text-muted-foreground"
                     />
                     <input
                       id="odometer"
@@ -498,7 +496,7 @@ const result: InspectionResult | "" = !allChecked
                       onChange={(e) => setOdometer(e.target.value)}
                       placeholder={t.inspectionInputKm}
                       required
-                      className="w-full min-w-0 rounded-md border border-slate-300 bg-white py-2 pl-7 pr-2 text-[10px] text-slate-700 outline-none focus:border-red-400"
+                      className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     />
                   </div>
                 </div>
@@ -506,36 +504,36 @@ const result: InspectionResult | "" = !allChecked
             </section>
 
             {/* Vehicle Checklist */}
-            <section className="rounded-lg border border-slate-200/60 bg-[#DCDCDC] px-4 py-3.5">
+            <section className="rounded-lg border border-border/60 bg-card px-4 py-3.5">
               <div className="mb-2 flex items-center justify-between gap-2">
-                <h2 className="text-xs font-bold text-slate-900">
+                <h2 className="text-xs font-bold text-foreground">
                   {t.inspectionChecklist}
                 </h2>
 
-                <span className="text-[10px] font-medium text-slate-600">
+                <span className="text-[10px] font-medium text-muted-foreground">
                   {completedCount}/{templates.length} {t.inspectionChecked}
                 </span>
               </div>
 
-              <div className="mb-4 h-px bg-slate-400" />
+              <div className="mb-3 h-px bg-slate-400" />
 
               {loading ? (
-                <p className="py-4 text-center text-[10px] text-slate-500">
+                <p className="py-4 text-center text-[10px] text-muted-foreground">
                   {t.inspectionLoadingChecklist}
                 </p>
               ) : templates.length === 0 ? (
-                <p className="py-4 text-center text-[10px] text-slate-500">
+                <p className="py-4 text-center text-[10px] text-muted-foreground">
                   {t.inspectionChecklistUnavailable}
                 </p>
               ) : (
                 <div className="space-y-3">
                   {templates.map((item) => (
-                  <div key={item.id} className="rounded-md bg-white/70 px-3 py-3">
-                    <p className="text-[10px] font-bold text-slate-900">
+                  <div key={item.id} className="rounded-md bg-secondary px-3 py-3">
+                    <p className="text-[10px] font-bold text-foreground">
                       {item.name}
                     </p>
 
-                    <p className="mt-0 text-[9px] leading-4 text-slate-600">
+                    <p className="mt-0 text-[9px] leading-4 text-muted-foreground">
                       {item.description}
                     </p>
 
@@ -551,7 +549,7 @@ const result: InspectionResult | "" = !allChecked
 
                           setError("");
                         }}
-                        className="mt-2 w-full rounded-md border border-slate-300 bg-white px-2 py-2 text-[10px] text-slate-700"
+                        className="mt-2 w-full rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground"
                       >
                         <option value="">{t.inspectionSelectCondition}</option>
                         <option value="GOOD">{t.inspectionGood}</option>
@@ -563,7 +561,7 @@ const result: InspectionResult | "" = !allChecked
                 </div>
               )}
 
-              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-white/70">
+              <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-secondary">
                 <div
                   className="h-full rounded-full bg-emerald-500 transition-all duration-300"
                   style={{
@@ -580,7 +578,7 @@ const result: InspectionResult | "" = !allChecked
             {/* Inspection Result */}
             <section>
               <div className="mb-2 flex items-center justify-between">
-                <h2 className="text-[13px] font-bold text-slate-900">
+                <h2 className="text-[13px] font-bold text-foreground">
                   {t.inspectionResult}
                 </h2>
                 {result && (
@@ -595,12 +593,12 @@ const result: InspectionResult | "" = !allChecked
               </div>
 
               <div
-                className={`rounded-md border px-3 py-3 text-center text-[11px] font-bold ${
+                className={`rounded-md border px-1.5 py-1.5 text-center text-[11px] font-bold ${
                   result === "fit"
                     ? "border-emerald-200 bg-emerald-50 text-emerald-700"
                     : result === "not-fit"
                       ? "border-red-200 bg-red-50 text-red-700"
-                      : "border-slate-200 bg-slate-50 text-slate-500"
+                      : "border-border bg-slate-50 text-muted-foreground"
                 }`}
               >
                 {result === "fit"
@@ -624,7 +622,7 @@ const result: InspectionResult | "" = !allChecked
                     placeholder={t.inspectionDescribeProblem}
                     rows={3}
                     required
-                    className="mt-2 w-full rounded-md border border-red-200 bg-white p-2.5 text-xs text-slate-800 outline-none focus:border-red-400"
+                    className="mt-2 w-full rounded-md border border-red-200 bg-card p-2.5 text-xs text-foreground outline-none focus:border-red-400"
                   />
                 </div>
               )}
@@ -633,7 +631,7 @@ const result: InspectionResult | "" = !allChecked
                 <div className="mt-3">
                   <label
                     htmlFor="notes"
-                    className="mb-1.5 block text-[10px] font-semibold text-slate-700"
+                    className="mb-1.5 block text-[10px] font-semibold text-muted-foreground"
                   >
                     {t.inspectionNotesOptional}
                   </label>
@@ -643,7 +641,7 @@ const result: InspectionResult | "" = !allChecked
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder={t.inspectionAddNotes}  
                     rows={2}
-                    className="w-full resize-none rounded-lg border border-slate-200 bg-white p-3 text-xs outline-none focus:border-red-400"
+                    className="w-full resize-none rounded-lg border border-border bg-card p-3 text-xs outline-none focus:border-red-400"
                   />
                 </div>
               )}
@@ -653,7 +651,7 @@ const result: InspectionResult | "" = !allChecked
             <section>
               <label
                 htmlFor="inspectionPhoto"
-                className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Upload size={15} />
                 {photo ? t.inspectionChangePhoto : t.inspectionAttachPhoto}
@@ -669,7 +667,7 @@ const result: InspectionResult | "" = !allChecked
               />
 
               {photo && (
-                <div className="mt-2 flex items-center gap-3 rounded-lg border border-slate-200 bg-white p-2.5">
+                <div className="mt-2 flex items-center gap-3 rounded-lg border border-border bg-card p-2.5">
                   {photoPreview && (
                     <img
                       src={photoPreview}
@@ -678,10 +676,10 @@ const result: InspectionResult | "" = !allChecked
                     />
                   )}
                   <div className="min-w-0 flex-1">
-                    <p className="truncate text-[10px] font-semibold text-slate-800">
+                    <p className="truncate text-[10px] font-semibold text-foreground">
                       {photo.name}
                     </p>
-                    <p className="mt-1 text-[9px] text-slate-500">
+                    <p className="mt-1 text-[9px] text-muted-foreground">
                       {(photo.size / 1024).toFixed(0)} KB
                     </p>
                   </div>
@@ -699,7 +697,7 @@ const result: InspectionResult | "" = !allChecked
                   </button>
                 </div>
               )}
-              <p className="mt-1.5 text-[9px] text-slate-500">
+              <p className="mt-1.5 text-[9px] text-muted-foreground">
                 {t.inspectionPhotoInfo}
               </p>
             </section>
@@ -718,7 +716,7 @@ const result: InspectionResult | "" = !allChecked
           <button
             type="submit"
             disabled={submitting || loading}
-            className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
           >
           {submitting
           ? t.inspectionSubmitting
@@ -729,8 +727,8 @@ const result: InspectionResult | "" = !allChecked
           </button>
           </form>
 
-          <footer className="mt-7 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[9px] text-slate-400">
+          <footer className="mt-7 border-t border-border pt-4 text-center">
+            <p className="text-[9px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>
@@ -744,7 +742,7 @@ const result: InspectionResult | "" = !allChecked
             role="dialog"
             aria-modal="true"
             aria-labelledby="inspection-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl bg-white p-5 shadow-2xl"
+            className="w-full max-w-[360px] rounded-2xl bg-card p-5 shadow-2xl"
           >
             <div
               className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${
@@ -762,7 +760,7 @@ const result: InspectionResult | "" = !allChecked
 
             <h2
               id="inspection-confirmation-title"
-              className="mt-4 text-center text-lg font-bold text-slate-900"
+              className="mt-4 text-center text-lg font-bold text-foreground"
             >
             {inspectionType === "PRE_USE"
               ? t.inspectionConfirmationPreUse
@@ -773,37 +771,37 @@ const result: InspectionResult | "" = !allChecked
               ? t.inspectionSuccessPreUse
               : t.inspectionSuccessReturn}
 
-            <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-3.5 text-xs">
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Vehicle</span>
-                <span className="text-right font-semibold text-slate-800">
+                <span className="text-muted-foreground">Vehicle</span>
+                <span className="text-right font-semibold text-foreground">
                   {vehicle}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">License Plate</span>
-                <span className="font-semibold text-slate-800">{plate}</span>
+                <span className="text-muted-foreground">License Plate</span>
+                <span className="font-semibold text-foreground">{plate}</span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Inspection Date</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Inspection Date</span>
+                <span className="font-semibold text-foreground">
                   {inspectionDate}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Odometer</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Odometer</span>
+                <span className="font-semibold text-foreground">
                   {Number(odometer).toLocaleString("id-ID")} KM
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Checklist</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Checklist</span>
+                <span className="font-semibold text-foreground">
                   {completedCount}/{templates.length}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Result</span>
+                <span className="text-muted-foreground">Result</span>
                 <span
                   className={`font-bold ${
                     result === "fit" ? "text-emerald-600" : "text-red-600"
@@ -819,8 +817,8 @@ const result: InspectionResult | "" = !allChecked
               </div>
               {photo && (
                 <div className="flex justify-between gap-3">
-                  <span className="text-slate-500">Attachment</span>
-                  <span className="max-w-[60%] truncate text-right font-semibold text-slate-800">
+                  <span className="text-muted-foreground">Attachment</span>
+                  <span className="max-w-[60%] truncate text-right font-semibold text-foreground">
                     {photo.name}
                   </span>
                 </div>

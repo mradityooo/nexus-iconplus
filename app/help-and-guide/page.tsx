@@ -199,8 +199,8 @@ export default function HelpAndGuidePage() {
   };
 
   return (
-    <main className="min-h-screen bg-slate-100">
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white shadow-sm">
+  <main className="min-h-screen bg-background text-foreground">
+    <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background shadow-sm">
 
         {/* Header */}
         <header className="flex items-center justify-between px-5 pb-4 pt-5">
@@ -208,7 +208,7 @@ export default function HelpAndGuidePage() {
             <Link
               href="/"
               aria-label="Kembali ke Home"
-              className="flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-900 transition hover:bg-slate-50"
+              className="flex h-9 w-9 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -229,19 +229,19 @@ export default function HelpAndGuidePage() {
               NEXUS Support Center
             </p>
 
-            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-slate-950">
+            <h1 className="mt-2 text-[27px] font-bold leading-tight tracking-tight text-foreground">
               Help & Guide
             </h1>
 
-            <p className="mt-1 text-xs leading-5 text-black">
+            <p className="mt-1 text-xs leading-5 text-muted-foreground">
               Temukan panduan dan bantuan penggunaan layanan NEXUS.
             </p>
           </section>
 
           {/* Search */}
           <section className="mb-6">
-            <div className="flex h-12 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 transition focus-within:border-sky-500">
-              <Search size={18} className="shrink-0 text-slate-400" />
+            <div className="flex h-8 items-center gap-2 rounded-lg border border-border bg-card px-3 transition focus-within:border-sky-500">
+              <Search size={16} className="shrink-0 text-muted-foreground" />
 
               <input
                 type="text"
@@ -251,7 +251,7 @@ export default function HelpAndGuidePage() {
                   setExpandedId(null);
                 }}
                 placeholder="Cari panduan atau pertanyaan..."
-                className="h-full w-full bg-transparent text-xs text-slate-800 outline-none placeholder:text-slate-400"
+                className="h-full w-full bg-transparent text-xs text-foreground outline-none placeholder:text-muted-foreground"
               />
 
               {search && (
@@ -269,11 +269,11 @@ export default function HelpAndGuidePage() {
           {/* Categories */}
           <section className="mb-7">
             <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-base font-bold text-slate-950">
+              <h2 className="text-base font-bold text-foreground">
                 Kategori Panduan
               </h2>
 
-              <span className="text-[10px] text-slate-400">
+              <span className="text-[10px] text-muted-foreground">
                 {categories.length} kategori
               </span>
             </div>
@@ -292,27 +292,27 @@ export default function HelpAndGuidePage() {
                         active ? "Semua" : category.name
                       )
                     }
-                    className={`flex min-h-[104px] flex-col items-start rounded-xl border p-3 text-left transition active:scale-[0.98] ${
-                      active
-                        ? "border-sky-600 bg-sky-50"
-                        : "border-slate-100 bg-slate-50 hover:border-sky-200"
-                    }`}
+                      className={`flex min-h-[104px] flex-col items-start rounded-lg border p-3 text-left transition active:scale-[0.98] ${
+                        active
+                          ? "border-sky-600 bg-sky-950/30"
+                          : "border-border bg-card hover:border-sky-500 hover:bg-secondary"
+                      }`}
                   >
                     <div
                       className={`flex h-9 w-9 items-center justify-center rounded-lg ${
                         active
-                          ? "bg-sky-100 text-sky-700"
-                          : "bg-white text-sky-700"
+                          ? "bg-sky-950/50 text-sky-300"
+                          : "bg-secondary text-sky-400"
                       }`}
                     >
                       <Icon size={19} strokeWidth={1.8} />
                     </div>
 
-                    <p className="mt-2 text-[11px] font-bold text-slate-900">
+                    <p className="mt-2 text-[11px] font-bold text-foreground">
                       {category.name}
                     </p>
 
-                    <p className="mt-1 text-[9px] leading-4 text-slate-500">
+                    <p className="mt-1 text-[9px] leading-4 text-muted-foreground">
                       {category.description}
                     </p>
                   </button>
@@ -325,31 +325,31 @@ export default function HelpAndGuidePage() {
           <section>
             <div className="mb-3 flex items-center justify-between">
               <div>
-                <h2 className="text-base font-bold text-slate-950">
+                <h2 className="text-base font-bold text-foreground">
                   Pertanyaan Umum
                 </h2>
 
-                <p className="mt-1 text-[10px] text-slate-500">
+                <p className="mt-1 text-[10px] text-muted-foreground">
                   Temukan jawaban dari pertanyaan berikut.
                 </p>
               </div>
 
-              <span className="rounded-full bg-sky-50 px-3 py-1.5 text-[10px] font-bold text-sky-700">
+              <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-[10px] font-bold text-sky-300">
                 {filteredGuides.length} Panduan
               </span>
             </div>
 
             {/* Active Filter */}
             {selectedCategory !== "Semua" && (
-              <div className="mb-3 flex items-center justify-between rounded-lg bg-sky-50 px-3 py-2">
-                <p className="text-[10px] font-semibold text-sky-800">
+              <div className="mb-3 flex items-center justify-between rounded-lg border border-sky-900/50 bg-sky-950/30 px-3 py-2">
+                <p className="text-[10px] font-semibold text-sky-300">
                   {selectedCategory}
                 </p>
 
                 <button
                   type="button"
                   onClick={() => selectCategory("Semua")}
-                  className="text-[10px] font-bold text-sky-700"
+                  className="text-[10px] font-bold text-sky-400"
                 >
                   Lihat Semua
                 </button>
@@ -357,17 +357,17 @@ export default function HelpAndGuidePage() {
             )}
 
             {filteredGuides.length === 0 ? (
-              <div className="rounded-2xl border border-dashed border-slate-200 py-12 text-center">
+              <div className="rounded-2xl border border-dashed border-border py-12 text-center">
                 <Search
                   size={32}
-                  className="mx-auto mb-3 text-slate-300"
+                  className="mx-auto mb-3 text-muted-foreground"
                 />
 
-                <p className="text-sm font-semibold text-slate-700">
+                <p className="text-sm font-semibold text-muted-foreground">
                   Panduan tidak ditemukan
                 </p>
 
-                <p className="mt-1 px-5 text-xs leading-5 text-slate-500">
+                <p className="mt-1 px-5 text-xs leading-5 text-muted-foreground">
                   Coba gunakan kata kunci lain atau pilih kategori berbeda.
                 </p>
 
@@ -390,11 +390,11 @@ export default function HelpAndGuidePage() {
                   return (
                     <article
                       key={guide.id}
-                      className={`overflow-hidden rounded-xl border transition ${
-                        expanded
-                          ? "border-sky-200 bg-sky-50/40"
-                          : "border-slate-100 bg-white"
-                      }`}
+                        className={`overflow-hidden rounded-lg border transition ${
+                          expanded
+                            ? "border-sky-800 bg-sky-950/20"
+                            : "border-border bg-card"
+                        }`}
                     >
                       <button
                         type="button"
@@ -406,31 +406,31 @@ export default function HelpAndGuidePage() {
                         }
                         className="flex w-full items-center gap-3 p-3.5 text-left"
                       >
-                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-slate-100 text-sky-700">
+                        <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-secondary text-sky-400">
                           <CircleHelp size={17} />
                         </div>
 
                         <div className="min-w-0 flex-1">
-                          <p className="text-[11px] font-semibold leading-5 text-slate-900">
+                          <p className="text-[11px] font-semibold leading-5 text-foreground">
                             {guide.question}
                           </p>
 
-                          <p className="mt-1 text-[9px] text-slate-400">
+                          <p className="mt-1 text-[9px] text-muted-foreground">
                             {guide.category}
                           </p>
                         </div>
 
                         <ChevronDown
                           size={16}
-                          className={`shrink-0 text-slate-400 transition-transform ${
+                          className={`shrink-0 text-muted-foreground transition-transform ${
                             expanded ? "rotate-180" : ""
                           }`}
                         />
                       </button>
 
                       {expanded && (
-                        <div className="border-t border-slate-100 px-4 pb-4 pt-3">
-                          <p className="text-[11px] leading-6 text-slate-600">
+                        <div className="border-t border-border px-4 pb-4 pt-3">
+                          <p className="text-[11px] leading-6 text-muted-foreground">
                             {guide.answer}
                           </p>
                         </div>
@@ -443,18 +443,18 @@ export default function HelpAndGuidePage() {
           </section>
 
           {/* Request Process */}
-          <section className="mt-7 rounded-2xl border border-slate-100 bg-slate-50 p-4">
+          <section className="mt-7 rounded-lg border border-border bg-card p-4">
             <div className="flex items-center gap-2">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-100 text-sky-700">
+             <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
                 <ShieldCheck size={19} />
               </div>
 
               <div>
-                <h3 className="text-xs font-bold text-slate-900">
+                <h3 className="text-xs font-bold text-foreground">
                   Alur Pengajuan NEXUS
                 </h3>
 
-                <p className="text-[9px] text-slate-500">
+                <p className="text-[9px] text-muted-foreground">
                   Tahapan pengajuan layanan karyawan.
                 </p>
               </div>
@@ -490,16 +490,16 @@ export default function HelpAndGuidePage() {
                     key={step.title}
                     className="flex items-start gap-3"
                   >
-                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-white text-sky-700 shadow-sm">
+                    <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-secondary text-sky-400 shadow-sm">
                       <Icon size={15} />
                     </div>
 
                     <div className="flex-1 pt-0.5">
-                      <p className="text-[11px] font-bold text-slate-800">
+                      <p className="text-[11px] font-bold text-foreground">
                         {index + 1}. {step.title}
                       </p>
 
-                      <p className="mt-1 text-[10px] leading-4 text-slate-500">
+                      <p className="mt-1 text-[10px] leading-4 text-muted-foreground">
                         {step.description}
                       </p>
                     </div>
@@ -510,26 +510,26 @@ export default function HelpAndGuidePage() {
 
             <Link
               href="/my-request"
-              className="mt-4 flex min-h-10 items-center justify-center rounded-xl bg-sky-700 text-xs font-bold text-white transition hover:bg-sky-800"
+              className="mt-4 flex min-h-8 items-center justify-center rounded-lg bg-sky-700 text-xs font-semibold text-white transition hover:bg-sky-800"
             >
               Lihat My Request
             </Link>
           </section>
 
           {/* Support Information */}
-          <section className="mt-5 rounded-2xl border border-slate-100 p-4">
+          <section className="mt-5 rounded-lg border border-border p-4">
             <div className="flex items-center gap-2">
               <MessageCircle
                 size={19}
-                className="text-sky-700"
+                className="text-sky-400"
               />
 
-              <h3 className="text-xs font-bold text-slate-900">
+              <h3 className="text-xs font-bold text-foreground">
                 Masih Membutuhkan Bantuan?
               </h3>
             </div>
 
-            <p className="mt-2 text-[10px] leading-5 text-slate-500">
+            <p className="mt-2 text-[10px] leading-5 text-muted-foreground">
               Jika mengalami kendala atau membutuhkan bantuan lebih lanjut,
               silakan hubungi administrator atau petugas General Affairs (GA)
               melalui kanal komunikasi internal perusahaan.
@@ -537,8 +537,8 @@ export default function HelpAndGuidePage() {
           </section>
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[10px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[10px] text-muted-foreground">
               NEXUS · Employees Operations Portal · PLN Icon Plus
             </p>
           </footer>

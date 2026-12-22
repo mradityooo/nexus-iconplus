@@ -116,7 +116,6 @@ enum ClaimReviewDecision {
   APPROVED
   REJECTED
 }
-
 // ==========================================
 // USER
 // ==========================================
@@ -151,6 +150,12 @@ model User {
   claimRequestReviews   ClaimRequestReview[] @relation("ClaimRequestReviewer")
 
   employee Employee?
+
+  // User yang menyetujui Claims
+  approvedClaims Claim[] @relation("ClaimApprover")
+
+  // Relasi persetujuan pengajuan Claims
+approvedClaimRequests ClaimRequest[] @relation("ClaimRequestApprover")
 
   // User yang menyetujui reservasi kendaraan
   approvedReservations VehicleReservation[] @relation("ReservationApprover")
@@ -187,7 +192,30 @@ model Employee {
   inspections            Inspection[]
   reservations           VehicleReservation[]
   businessTravelRequests BusinessTravelRequest[]
+
   wfaRequests            WfaRequest[]
+
+
+  // Relasi Claims
+  claims Claim[]
+
+  // Relasi pengajuan Claims
+  claimRequests ClaimRequest[]
+
+  // Relasi Work From Anywhere
+  wfaRequests WfaRequest[]
+
+  // Relasi fitur Request
+  employeeRequests EmployeeRequest[]
+
+  // Relasi lamaran Career Planning
+  careerApplications CareerApplication[]
+
+  // Relasi absensi karyawan
+attendances Attendance[]
+
+// Relasi pengajuan cuti
+leaveRequests LeaveRequest[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -405,15 +433,123 @@ model WfaRequest {
   @@map("wfa_requests")
 }
 
+// ==========================================
+// EMPLOYEE REQUEST
+// ==========================================
+
+enum EmployeeRequestStatus {
+  PENDING
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+enum RequestPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+model EmployeeRequest {
+  id         String @id @default(uuid()) @db.Uuid
+  employeeId String @db.Uuid
+
+  // Informasi permintaan
+  title       String
+  category    String
+  priority    RequestPriority @default(NORMAL)
+  neededDate  DateTime @db.Date
+  description String
+
+  // Status permintaan
+  status      EmployeeRequestStatus @default(PENDING)
+  submittedAt DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relasi dengan karyawan
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("employee_requests")
+}
+
+// ==========================================
+// CAREER PLANNING
+// ==========================================
+
+enum CareerApplicationStatus {
+  SUBMITTED
+  IN_REVIEW
+  APPROVED
+  REJECTED
+}
+
+model CareerJob {
+  id          Int      @id @default(autoincrement())
+  title       String
+  department  String
+  location    String
+  level       String
+  deadline    DateTime @db.Date
+  description String
+  skills      String[]
+
+  isActive Boolean @default(true)
+
+  // Relasi ke lamaran
+  applications CareerApplication[]
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([isActive, deadline])
+  @@map("career_jobs")
+}
+
+model CareerApplication {
+  id         String @id @default(uuid()) @db.Uuid
+  employeeId String @db.Uuid
+  jobId      Int
+
+  status    CareerApplicationStatus @default(SUBMITTED)
+  appliedAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relasi ke karyawan
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  // Relasi ke lowongan
+  job CareerJob @relation(fields: [jobId], references: [id], onDelete: Restrict)
+
+  // Satu karyawan hanya boleh melamar satu kali pada lowongan yang sama
+  @@unique([employeeId, jobId])
+  @@index([jobId])
+  @@index([status])
+  @@map("career_applications")
+}
+
+// ==========================================
+// CLAIMS
+// ==========================================
+
+>>>>>>> origin/fitur/administrasi-karyawan
 model Claim {
   id         String @id @default(uuid()) @db.Uuid
   employeeId String @db.Uuid
 
   category        ClaimCategory
+
   transactionDate DateTime      @db.Date
   reference       String?
   description     String
   amount          Decimal       @db.Decimal(15, 2)
+=======
+  transactionDate DateTime @db.Date
+  reference       String?
+  description     String
+  amount          Decimal @db.Decimal(15, 2)
 
   // Detail khusus Fuel
   fuelType        String?
@@ -425,14 +561,18 @@ model Claim {
   receiptUrl String?
   notes      String?
 
-  // Persetujuan
   status       ClaimStatus @default(DRAFT)
   reviewNote   String?
   approvedById String?     @db.Uuid
+
+  status       ClaimStatus @default(PENDING)
+  reviewNote   String?
+  approvedById String? @db.Uuid
   reviewedAt   DateTime?
 
   employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
   approvedBy User?    @relation("ClaimApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -440,6 +580,12 @@ model Claim {
   requestId String? @db.Uuid
 
   request ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: Restrict)
+    // Relasi ke pengajuan Claims
+  requestId String? @db.Uuid
+  request   ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
 
   @@index([requestId])
   @@index([employeeId])
@@ -469,6 +615,22 @@ model ClaimRequest {
   claims  Claim[]
   reviews ClaimRequestReview[]
 
+  // Status dan persetujuan
+  status       ClaimStatus @default(PENDING)
+  notes        String?
+  reviewNote   String?
+  approvedById String? @db.Uuid
+  reviewedAt   DateTime?
+
+  // Relasi ke karyawan
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  // Relasi ke user yang menyetujui
+  approvedBy User? @relation("ClaimRequestApprover", fields: [approvedById], references: [id], onDelete: SetNull)
+
+  // Satu pengajuan bisa memiliki beberapa klaim
+  claims Claim[]
+
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -495,4 +657,74 @@ model ClaimRequestReview {
   @@index([reviewerId])
   @@index([createdAt])
   @@map("claim_request_reviews")
+}
+
+enum AttendanceStatus {
+  PRESENT
+  LATE
+  ABSENT
+}
+
+model Attendance {
+  id             String @id @default(uuid()) @db.Uuid
+  employeeId     String @db.Uuid
+
+  // Tanggal absensi
+  attendanceDate DateTime @db.Date
+
+  // Jam masuk dan pulang
+  checkInAt  DateTime @db.Timestamptz(3)
+  checkOutAt DateTime? @db.Timestamptz(3)
+
+  // Status kehadiran
+  status AttendanceStatus @default(PRESENT)
+
+  // Relasi ke karyawan
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Satu karyawan hanya boleh absen sekali per tanggal
+  @@unique([employeeId, attendanceDate])
+  @@index([attendanceDate])
+  @@map("attendances")
+}
+
+enum LeaveType {
+  ANNUAL
+  SICK
+  PERSONAL
+  EMERGENCY
+}
+
+enum LeaveStatus {
+  PENDING
+  APPROVED
+  REJECTED
+}
+
+model LeaveRequest {
+  id         String @id @default(uuid()) @db.Uuid
+  employeeId String @db.Uuid
+
+  // Informasi pengajuan cuti
+  type      LeaveType
+  startDate DateTime @db.Date
+  endDate   DateTime @db.Date
+  days      Int
+  reason    String
+
+  // Status persetujuan
+  status LeaveStatus @default(PENDING)
+
+  // Relasi ke karyawan
+  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
+
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([employeeId])
+  @@index([status])
+  @@map("leave_requests")
 }

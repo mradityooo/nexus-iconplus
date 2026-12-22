@@ -453,6 +453,8 @@ const translations = {
       title: "Profil Saya",
       subtitle: "Informasi pribadi dan pengaturan akun",
       active: "Karyawan Aktif",
+
+      // Informasi Pribadi
       personalInfo: "Informasi Pribadi",
       employeeId: "ID Karyawan",
       fullName: "Nama Lengkap",
@@ -462,24 +464,40 @@ const translations = {
       position: "Jabatan",
       location: "Lokasi Kerja",
       joinDate: "Tanggal Bergabung",
+
+      // Edit Profil
       edit: "Edit Profil",
       save: "Simpan Perubahan",
       cancel: "Batal",
       changePhoto: "Ganti Foto",
+
+      // Keamanan Akun
+      account: "Akun",
+      accountset: "Pengaturan Akun",
+      sec: "Keamanan Akun",
       changePassword: "Ubah Kata Sandi",
       passwordSubtitle: "Perbarui kata sandi akun Anda",
       currentPassword: "Kata Sandi Saat Ini",
       newPassword: "Kata Sandi Baru",
       confirmPassword: "Konfirmasi Kata Sandi",
       savePassword: "Perbarui Kata Sandi",
+
+      // Notifikasi
       success: "Profil berhasil diperbarui",
       passwordSuccess: "Kata sandi berhasil diperbarui",
       passwordMismatch: "Konfirmasi kata sandi tidak cocok",
       passwordRequired: "Semua kolom kata sandi wajib diisi",
       passwordDemo: "Fitur kata sandi masih berupa prototype",
       uploadHint: "PNG atau JPG, maksimal 5 MB",
-      account: "Pengaturan Akun",
       photoError: "Ukuran foto maksimal 5 MB",
+
+      // Bantuan
+      help: "Bantuan",
+      helpdesk: "Bantuan dan Panduan",
+
+      darkmode: "Mode Gelap",
+      logout: "Keluar"
+
       }
   },
 
@@ -756,7 +774,7 @@ const translations = {
       returnInspectionTitle: "Vehicle Return Inspection",
       preUseInspectionDescription: "Check the vehicle condition before starting your trip.",
       returnInspectionDescription: "Check the vehicle condition and record the odometer when returning it.",
-      inspectionBeforeDeparture: "Before Departure",
+      inspectionBeforeDeparture: "Departure",
       inspectionReturn: "Return",
       inspectionApprovedReservation: "Approved Reservation",
       inspectionLoadingReservations: "Loading reservations...",
@@ -923,37 +941,54 @@ const translations = {
       claimDone: "Paid",
 
       profile: {
-      title: "My Profile",
-      subtitle: "Personal information and account settings",
-      active: "Active Employee",
-      personalInfo: "Personal Information",
-      employeeId: "Employee ID",
-      fullName: "Full Name",
-      email: "Work Email",
-      phone: "Phone Number",
-      department: "Department",
-      position: "Position",
-      location: "Work Location",
-      joinDate: "Join Date",
-      edit: "Edit Profile",
-      save: "Save Changes",
-      cancel: "Cancel",
-      changePhoto: "Change Photo",
-      changePassword: "Change Password",
-      passwordSubtitle: "Update your account password",
-      currentPassword: "Current Password",
-      newPassword: "New Password",
-      confirmPassword: "Confirm Password",
-      savePassword: "Update Password",
-      success: "Profile updated successfully",
-      passwordSuccess: "Password updated successfully",
-      passwordMismatch: "Password confirmation does not match",
-      passwordRequired: "All password fields are required",
-      passwordDemo: "Password feature is still a prototype",
-      uploadHint: "PNG or JPG, up to 5 MB",
-      account: "Account Settings",
-      photoError: "Photo must be 5 MB or less",
-      }
+        title: "My Profile",
+        subtitle: "Personal information and account settings",
+        active: "Active Employee",
+
+        // Personal Information
+        personalInfo: "Personal Information",
+        employeeId: "Employee ID",
+        fullName: "Full Name",
+        email: "Work Email",
+        phone: "Phone Number",
+        department: "Department",
+        position: "Position",
+        location: "Work Location",
+        joinDate: "Join Date",
+
+        // Edit Profile
+        edit: "Edit Profile",
+        save: "Save Changes",
+        cancel: "Cancel",
+        changePhoto: "Change Photo",
+
+        // Account Security
+        account: "Account",
+        accountset: "Account Settings",
+        sec: "Account Security",
+        changePassword: "Change Password",
+        passwordSubtitle: "Update your account password",
+        currentPassword: "Current Password",
+        newPassword: "New Password",
+        confirmPassword: "Confirm Password",
+        savePassword: "Update Password",
+
+        // Notifications
+        success: "Profile updated successfully",
+        passwordSuccess: "Password updated successfully",
+        passwordMismatch: "Password confirmation does not match",
+        passwordRequired: "All password fields are required",
+        passwordDemo: "Password feature is still a prototype",
+        uploadHint: "PNG or JPG, up to 5 MB",
+        photoError: "Photo must be 5 MB or less",
+
+        // Help
+        help: "Help",
+        helpdesk: "Help and Desk",
+
+        darkmode: "Dark Mode",
+        logout: "Logout"
+      },
     },
 
 } as const;

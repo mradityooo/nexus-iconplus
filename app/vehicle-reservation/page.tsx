@@ -235,10 +235,10 @@ export default function VehicleReservationPage() {
   }
 
   const inputClass =
-    "h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
+    "h-10 w-full rounded-md border border-border bg-input px-2.5 text-xs text-foreground outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
 
   const labelClass =
-    "mb-1.5 block text-[11px] font-semibold text-slate-700";
+    "mb-1.5 block text-[11px] font-semibold text-muted-foreground";
 
   useEffect(() => {
     async function fetchReservationData() {
@@ -283,19 +283,16 @@ export default function VehicleReservationPage() {
   }, []);
 
   return (
-    <main
-      className="min-h-screen bg-white"
-      style={{ backgroundImage: "url('/background.png')" }}
-    >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white">
+  <main className="vehicle-reservation-page min-h-screen bg-background text-foreground">
+    <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background">
 
         {/* Header */}
-         <header className="flex items-center justify-between bg-white px-5 pb-4 pt-5">
+         <header className="flex items-center justify-between bg-background px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-1000 text-slate-1000 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -320,13 +317,13 @@ export default function VehicleReservationPage() {
                 {t.vehicleReservationTitle}
             </h1>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-black">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1] text-muted-foreground">
                {t.vehicleReservationDescription}
             </p>
          </section>
 
           {/* Driver toggle */}
-          <section className="mb-3 rounded-full bg-[#DEDEDE] p-1">
+          <section className="mb-3 rounded-full bg-secondary p-1">
             <div className="grid grid-cols-2 gap-1">
               <button
                 type="button"
@@ -334,11 +331,11 @@ export default function VehicleReservationPage() {
                   setDriverType("with");
                   setSelectedDriver("");
                 }}
-                className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                  driverType === "with"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-700 hover:bg-white/40"
-                }`}
+                   className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                    driverType === "with"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-card/40"
+                  }`}
               >
                 <Users size={14} />
                 {t.withDriver}
@@ -352,8 +349,8 @@ export default function VehicleReservationPage() {
                 }}
                 className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   driverType === "without"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-700 hover:bg-white/40"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-card/40"
                 }`}
               >
                 <UserRound size={14} />
@@ -363,15 +360,15 @@ export default function VehicleReservationPage() {
           </section>
 
           {/* Search form */}
-          <section className="mb-7 rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
-            <div className="mb-3 flex items-center justify-between">
-              <h2 className="text-xs font-bold text-slate-900">
+            <section className="rounded-lg border border-border/60 bg-card px-4 py-3.5">
+              <div className="mb-2 flex items-center justify-between">
+                <h2 className="text-xs font-bold text-foreground">
                 {t.findavailablevehicle}
               </h2>
-              <Search size={15} className="text-slate-600" />
+              <Search size={15} className="text-muted-foreground" />
             </div>
 
-            <div className="mb-3 h-px bg-slate-400/80" />
+            <div className="mb-3 h-px bg-slate-400" />
 
             <form onSubmit={handleSearch} className="space-y-3">
 
@@ -386,7 +383,7 @@ export default function VehicleReservationPage() {
                   type="date"
                   value={usageDate}
                   onChange={(e) => setUsageDate(e.target.value)}
-                  className={inputClass}
+                  className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                   required
                 />
               </div>
@@ -400,7 +397,7 @@ export default function VehicleReservationPage() {
                   type="date"
                   value={returnDate}
                   onChange={(e) => setReturnDate(e.target.value)}
-                  className={inputClass}
+                  className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                   required
                 />
               </div>
@@ -416,7 +413,7 @@ export default function VehicleReservationPage() {
                 <div className="relative">
                   <MapPin
                     size={13}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                   />
                   <input
                     id="destination"
@@ -424,7 +421,7 @@ export default function VehicleReservationPage() {
                     value={destination}
                     onChange={(e) => setDestination(e.target.value)}
                     placeholder={t.enterlocation}
-                    className={`${inputClass} pl-7`}
+                    className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     required
                   />
                 </div>
@@ -442,7 +439,7 @@ export default function VehicleReservationPage() {
                       value={selectedDriver}
                       onChange={(e) => setSelectedDriver(e.target.value)}
                       required
-                      className={`${inputClass} appearance-none pr-7`}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400 appearance-none pr-7"
                     >
                       <option value="">Choose driver</option>
 
@@ -457,7 +454,7 @@ export default function VehicleReservationPage() {
 
                     <ChevronDown
                       size={14}
-                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                     />
                   </div>
                 </div>
@@ -473,8 +470,8 @@ export default function VehicleReservationPage() {
                 id="purpose"
                 value={purpose}
                 onChange={(e) => setPurpose(e.target.value)}
-                placeholder={t.enterpurpose}
-                className="min-h-20 w-full resize-none rounded-md border border-slate-200 bg-white px-2.5 py-2 text-xs text-slate-800 outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100"
+                // placeholder={t.enterpurpose}
+                className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                 maxLength={1000}
                 required
               />
@@ -483,7 +480,7 @@ export default function VehicleReservationPage() {
             <button
               type="submit"
               disabled={searching}
-              className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
               {searching ? "Searching..." : t.findavailablevehicle}
@@ -494,10 +491,10 @@ export default function VehicleReservationPage() {
 
           {/* Vehicle List */}
           <section className="mt-6">
-            <div className="mb-3 flex items-end justify-between border-b border-slate-200 pb-3">
+            <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
               <div>
-                <h2 className="text-sm font-bold text-slate-900">{t.vehiclelist}</h2>
-                <p className="mt-1 text-[11px] text-slate-500">
+                <h2 className="text-xs font-bold text-foreground">{t.vehiclelist}</h2>
+                <p className="mt-1 text-[11px] text-muted-foreground">
                   {searched
                   ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`
                   : "Cari tanggal untuk melihat status kendaraan"}
@@ -541,27 +538,27 @@ export default function VehicleReservationPage() {
                   onClick={() => {
                     if (isAvailable) setSelectedVehicle(vehicle.id);
                   }}
-                  className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
-                    isSelected
-                      ? "border-red-200 bg-red-50 shadow-sm shadow-red-100"
-                      : "border-slate-200 bg-white hover:border-sky-200 hover:bg-slate-50"
-                  } disabled:cursor-not-allowed disabled:opacity-50`}
+                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                      isSelected
+                        ? "border-red-400 bg-red-950/20 shadow-sm"
+                        : "border-border bg-card hover:border-sky-400 hover:bg-secondary"
+                    } disabled:cursor-not-allowed disabled:opacity-50`}
                 >
                   <span
                     className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
                       isSelected
-                        ? "bg-white text-red-600"
-                        : "bg-slate-100 text-slate-500"
+                        ? "bg-red-950/30 text-red-400"
+                        : "bg-secondary text-muted-foreground"
                     }`}
                   >
                     <CarFront size={22} />
                   </span>
 
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-bold text-slate-900">
+                    <span className="block truncate text-xs font-bold text-muted-foreground">
                       {vehicle.name}
                     </span>
-                    <span className="mt-1 block truncate text-[10px] text-slate-500">
+                    <span className="mt-1 block truncate text-[10px] text-muted-foreground">
                       {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
                     </span>
                   </span>
@@ -579,9 +576,9 @@ export default function VehicleReservationPage() {
 
           {/* Selected Vehicle */}
           {selectedVehicleData && (
-            <section className="mt-5 rounded-2xl border border-red-100 bg-gradient-to-br from-red-50 to-white p-4 shadow-sm shadow-red-100/50">
+            <section className="mt-5 rounded-2xl border border-red-400/30 bg-card p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-red-100 bg-white text-red-600">
+                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-red-500">
                   <CarFront size={23} />
                 </span>
 
@@ -589,10 +586,10 @@ export default function VehicleReservationPage() {
                   <p className="text-[10px] font-bold uppercase tracking-wide text-red-600">
                     Selected Vehicle
                   </p>
-                  <h3 className="mt-1 truncate text-sm font-bold text-slate-900">
+                  <h3 className="mt-1 truncate text-sm font-bold text-foreground">
                     {selectedVehicleData.name}
                   </h3>
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="mt-1 text-[10px] text-muted-foreground">
                     {selectedVehicleData.plateNumber} ·{" "}
                     {selectedVehicleData.vehicleType || "Kendaraan"}
                   </p>
@@ -607,7 +604,7 @@ export default function VehicleReservationPage() {
               </span>
               </div>
 
-              <div className="mt-4 space-y-2 border-t border-red-100 pt-3 text-[10px] text-slate-600">
+              <div className="mt-4 space-y-2 border-t border-border pt-3 text-[10px] text-muted-foreground">
                 <p className="flex items-center gap-2">
                   <MapPin size={13} className="shrink-0 text-red-500" />
                   <span className="truncate">{destination || "Tujuan belum diisi"}</span>
@@ -629,8 +626,8 @@ export default function VehicleReservationPage() {
             </section>
           )}
 
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[9px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[9px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>
@@ -644,7 +641,7 @@ export default function VehicleReservationPage() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="reservation-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl bg-white p-5 shadow-2xl"
+            className="w-full max-w-[360px] rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-2xl"
           >
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
               <ClipboardList size={24} />
@@ -657,45 +654,45 @@ export default function VehicleReservationPage() {
               Reservation Submitted
             </h2>
 
-            <p className="mt-2 text-center text-xs leading-5 text-slate-500">
+            <p className="mt-2 text-center text-xs leading-5 text-muted-foreground">
              Reservasi kendaraan berhasil diajukan dan tersimpan.
              Pengajuan kamu sedang menunggu persetujuan.
             </p>
 
-            <div className="mt-4 space-y-3 rounded-xl bg-slate-50 p-3.5 text-xs">
+            <div className="mt-4 space-y-3 rounded-xl bg-secondary p-3.5 text-xs">
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Vehicle</span>
+                <span className="text-muted-foreground">Vehicle</span>
                 <span className="text-right font-semibold text-slate-800">
                   {selectedVehicleData.name}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">License Plate</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">License Plate</span>
+                <span className="font-semibold text-foreground">
                   {selectedVehicleData.plateNumber}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Destination</span>
+                <span className="text-muted-foreground">Destination</span>
                 <span className="max-w-[60%] text-right font-semibold text-slate-800">
                   {destination}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Usage Date</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Usage Date</span>
+                <span className="font-semibold text-foreground">
                   {usageDate}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Return Date</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Return Date</span>
+                <span className="font-semibold text-foreground">
                   {returnDate}
                 </span>
               </div>
               <div className="flex justify-between gap-3">
-                <span className="text-slate-500">Driver</span>
-                <span className="font-semibold text-slate-800">
+                <span className="text-muted-foreground">Driver</span>
+                <span className="font-semibold text-foreground">
                   {driverType === "with"
                     ? selectedDriver.replace("driver-", "Driver ")
                     : "Without Driver"}

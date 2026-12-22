@@ -264,7 +264,7 @@ export default function LoginPage() {
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+              className="login-glass-input h-10 w-full rounded-lg border border-white/35 bg-white/15 backdrop-blur-md
                          pl-12 pr-4 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
             />
           </div>
@@ -280,7 +280,7 @@ export default function LoginPage() {
               onChange={(e) => setPassword(e.target.value)}
               minLength={8}
               required
-              className="login-glass-input h-10 w-full rounded-sm border border-white/35 bg-white/15 backdrop-blur-md
+              className="login-glass-input h-10 w-full rounded-lg border border-white/35 bg-white/15 backdrop-blur-md
                          pl-12 pr-14 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/70"
             />
             <button
@@ -337,7 +337,7 @@ export default function LoginPage() {
           <button
             type="submit"
             disabled={isLoading}
-            className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-sm bg-[#ffb91f] px-5 text-sm font-semibold text-white transition hover:bg-[#f4aa08] disabled:cursor-not-allowed disabled:opacity-60"
+            className="mt-5 flex h-10 w-full items-center justify-center gap-2 rounded-full bg-[#ffb91f] px-5 text-sm font-semibold text-white transition hover:bg-[#f4aa08] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {isLoading
               ? "Please wait..."
