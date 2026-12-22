@@ -221,15 +221,15 @@ async function removeTravel(id: string) {
 
   return (
     <main
-      className="min-h-screen bg-slate-100"
+        className="min-h-screen bg-background text-foreground"
       style={{
         backgroundImage:
           "radial-gradient(circle at top right, rgba(0,149,218,0.12), transparent 35%)",
       }}
     >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-card shadow-sm">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background shadow-sm">
         {/* Header */}
-         <header className="flex items-center justify-between bg-card px-5 pb-4 pt-5">
+         <header className="flex items-center justify-between bg-background px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
@@ -344,7 +344,7 @@ async function removeTravel(id: string) {
           {view === "form" && (
             <section className="rounded-2xl border border-border bg-card">
               <div className="flex items-center gap-3 border-b border-border p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
                   <BriefcaseBusiness size={20} />
                 </div>
                 <div>
@@ -438,8 +438,8 @@ async function removeTravel(id: string) {
                           onClick={() => setTransport(item.name)}
                           className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
                             active
-                              ? "border-sky-500 bg-sky-50 text-sky-700"
-                              : "border-border bg-card text-muted-foreground hover:bg-slate-50"
+                              ? "border-sky-600 bg-sky-950/40 text-sky-300"
+                              : "border-border bg-card text-muted-foreground hover:bg-secondary"
                           }`}
                         >
                           <Icon size={20} />
@@ -536,7 +536,7 @@ async function removeTravel(id: string) {
                     {t.travelTrackRequests}
                   </p>
                 </div>
-                <span className="rounded-full bg-sky-50 px-3 py-1.5 text-xs font-bold text-sky-700">
+                <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-xs font-bold text-sky-300">
                   {requests.length} request(s)
                 </span>
               </div>
@@ -570,7 +570,7 @@ async function removeTravel(id: string) {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-50 text-sky-600">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
                             <Plane size={21} />
                           </div>
                           <div className="min-w-0">
@@ -587,7 +587,7 @@ async function removeTravel(id: string) {
                         </span>
                       </div>
 
-                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-slate-50 p-3">
+                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-secondary p-3">
                         <div>
                           <p className="text-[10px] text-muted-foreground">
                             {t.travelDeparture}

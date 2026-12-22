@@ -212,39 +212,9 @@ export default function VehicleHistoryPage() {
             </p>
           </section>
 
-          {/* Statistics */}
-          {/* <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-foreground">
-                Total Request
-              </p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {history.length}
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-foreground">
-                Finish
-              </p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {completedCount}
-              </p>
-            </div>
-
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-foreground">
-                Canceled
-              </p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {cancelledCount}
-              </p>
-            </div>
-          </section> */}
-
           {/* Search */}
           <section className="mb-4">
-            <div className="flex h-11 items-center gap-2 rounded-xl border border-border bg-card px-3 focus-within:border-sky-500">
+            <div className="flex h-8 items-center gap-2 rounded-xl border border-border bg-card px-3 focus-within:border-sky-500">
               <Search size={17} className="text-muted-foreground" />
 
               <input
