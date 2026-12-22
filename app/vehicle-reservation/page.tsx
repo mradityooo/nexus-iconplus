@@ -439,7 +439,7 @@ export default function VehicleReservationPage() {
                       value={selectedDriver}
                       onChange={(e) => setSelectedDriver(e.target.value)}
                       required
-                      className={`${inputClass} appearance-none pr-7`}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400 appearance-none pr-7"
                     >
                       <option value="">Choose driver</option>
 
@@ -480,7 +480,7 @@ export default function VehicleReservationPage() {
             <button
               type="submit"
               disabled={searching}
-              className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
               {searching ? "Searching..." : t.findavailablevehicle}
@@ -493,7 +493,7 @@ export default function VehicleReservationPage() {
           <section className="mt-6">
             <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
               <div>
-                <h2 className="text-sm font-bold text-muted-foreground">{t.vehiclelist}</h2>
+                <h2 className="text-xs font-bold text-foreground">{t.vehiclelist}</h2>
                 <p className="mt-1 text-[11px] text-muted-foreground">
                   {searched
                   ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`

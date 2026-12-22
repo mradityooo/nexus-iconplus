@@ -651,7 +651,7 @@ const result: InspectionResult | "" = !allChecked
             <section>
               <label
                 htmlFor="inspectionPhoto"
-                className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Upload size={15} />
                 {photo ? t.inspectionChangePhoto : t.inspectionAttachPhoto}
@@ -716,7 +716,7 @@ const result: InspectionResult | "" = !allChecked
           <button
             type="submit"
             disabled={submitting || loading}
-            className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-50"
+            className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
           >
           {submitting
           ? t.inspectionSubmitting

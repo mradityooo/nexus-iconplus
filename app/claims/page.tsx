@@ -1146,13 +1146,13 @@ export default function ReimbursementPage() {
                         onClick={() => setCategory(item.name)}
                         className="flex min-w-0 flex-col items-center gap-1.5"
                       >
-                        <span
-                          className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
-                            active
-                              ? "border-sky-600 bg-sky-950/30 text-sky-300"
-                              : "border-border bg-card text-muted-foreground"
-                          }`}
-                        >
+<span
+  className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
+    active
+      ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/30 dark:text-sky-300"
+      : "border-border bg-card text-muted-foreground"
+  }`}
+>
                           <Icon size={19} strokeWidth={1.6} />
                         </span>
                         <span className="text-center text-[8px] text-muted-foreground">
@@ -1369,7 +1369,7 @@ export default function ReimbursementPage() {
 
                   <button
                     type="submit"
-                    className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                    className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                   >
                     <Plus size={15} />
                     {t.claimAdd}
@@ -1479,7 +1479,7 @@ export default function ReimbursementPage() {
                 <button
                   type="submit"
                   disabled={saving}
-                  className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-3 py-0 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={15} />
                   {saving ? "Saving..." : t.claimAdd}
@@ -1489,8 +1489,7 @@ export default function ReimbursementPage() {
                   type="button"
                   onClick={confirmClaim}
                   disabled={saving || draftClaims.length === 0}
-                  className="h-10 rounded-lg bg-red-600 text-xs font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground"
-                >
+                  className="h-8 rounded-lg bg-red-600 px-3 py-0 text-[10px] font-bold text-white transition hover:bg-red-700 disabled:cursor-not-allowed disabled:bg-secondary disabled:text-muted-foreground">
                   {t.claimSubmit}
                 </button>
               </div>
