@@ -344,9 +344,7 @@ async function removeTravel(id: string) {
           {view === "form" && (
             <section className="rounded-2xl border border-border bg-card">
               <div className="flex items-center gap-3 border-b border-border p-4">
-                <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
-                  <BriefcaseBusiness size={20} />
-                </div>
+               
                 <div>
                   <h2 className="text-sm font-bold text-foreground">
                     {t.travelRequest}
@@ -438,7 +436,7 @@ async function removeTravel(id: string) {
                           onClick={() => setTransport(item.name)}
                           className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
                             active
-                              ? "border-sky-600 bg-sky-950/40 text-sky-300"
+                              ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/40 dark:text-sky-300"
                               : "border-border bg-card text-muted-foreground hover:bg-secondary"
                           }`}
                         >
@@ -570,7 +568,7 @@ async function removeTravel(id: string) {
                     >
                       <div className="flex items-start justify-between gap-3">
                         <div className="flex min-w-0 gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-sky-950/40 text-sky-300">
+                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-950/40 text-sky-300">
                             <Plane size={21} />
                           </div>
                           <div className="min-w-0">

@@ -515,7 +515,7 @@ const result: InspectionResult | "" = !allChecked
                 </span>
               </div>
 
-              <div className="mb-4 h-px bg-slate-400" />
+              <div className="mb-3 h-px bg-slate-400" />
 
               {loading ? (
                 <p className="py-4 text-center text-[10px] text-muted-foreground">

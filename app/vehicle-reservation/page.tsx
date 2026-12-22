@@ -368,7 +368,7 @@ export default function VehicleReservationPage() {
               <Search size={15} className="text-muted-foreground" />
             </div>
 
-            <div className="mb-3 h-px bg-border" />
+            <div className="mb-3 h-px bg-slate-400" />
 
             <form onSubmit={handleSearch} className="space-y-3">
 
