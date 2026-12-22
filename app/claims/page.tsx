@@ -1184,7 +1184,7 @@ export default function ReimbursementPage() {
                       type="date"
                       value={date}
                       onChange={(e) => setDate(e.target.value)}
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -1198,7 +1198,7 @@ export default function ReimbursementPage() {
                       value={reference}
                       onChange={(e) => setReference(e.target.value)}
                       placeholder="Enter vehicle or trip reference"
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     />
                   </div>
 
@@ -1211,7 +1211,7 @@ export default function ReimbursementPage() {
                       value={description}
                       onChange={(e) => setDescription(e.target.value)}
                       placeholder="Enter expense description"
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -1227,7 +1227,7 @@ export default function ReimbursementPage() {
               id="fuelType"
               value={fuelType}
               onChange={(e) => setFuelType(e.target.value)}
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             >
               <option value="">Pilih jenis BBM</option>
@@ -1248,7 +1248,7 @@ export default function ReimbursementPage() {
               value={liters}
               onChange={(e) => setLiters(e.target.value)}
               placeholder="Masukkan jumlah liter"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
@@ -1265,7 +1265,7 @@ export default function ReimbursementPage() {
               value={pricePerLiter}
               onChange={(e) => setPricePerLiter(e.target.value)}
               placeholder="Masukkan harga per liter"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
@@ -1279,14 +1279,14 @@ export default function ReimbursementPage() {
               value={stationLocation}
               onChange={(e) => setStationLocation(e.target.value)}
               placeholder="Nama atau lokasi SPBU"
-              className={inputClass}
+              className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
               required
             />
           </div>
 
           <div>
             <label className={labelClass}>Total Biaya BBM</label>
-            <div className={`${inputClass} flex items-center font-semibold`}>
+            <div className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] font-semibold text-muted-foreground outline-none focus:border-red-400">
               {formatRupiah(fuelTotal)}
             </div>
           </div>
@@ -1306,7 +1306,7 @@ export default function ReimbursementPage() {
                 value={amount}
                 onChange={(e) => setAmount(e.target.value)}
                 placeholder="Enter amount"
-                className={inputClass}
+                className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                 required
               />
             </div>
@@ -1353,7 +1353,7 @@ export default function ReimbursementPage() {
                   setReceiptFile(file);
                   setMessage("");
                 }}
-                className="w-full rounded-md border border-border bg-input p-2 text-xs text-muted-foreground file:mr-3 file:rounded-md file:border-0 file:bg-sky-950/40 file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-sky-300"
+                className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400 file:mr-3 file:rounded-md file:border-0 file:bg-secondary file:px-3 file:py-2 file:text-[10px] file:font-semibold file:text-foreground"
               />
 
               <p className="mt-1 text-[9px] text-muted-foreground">
