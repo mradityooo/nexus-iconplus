@@ -3,6 +3,7 @@ import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import TravelTicket from "@/components/travel-ticket";
 import {
   ArrowLeft,
   Bell,
@@ -550,66 +551,20 @@ async function removeTravel(id: string) {
               ) : (
                 <div className="space-y-3">
                   {requests.map((item) => (
-                    <article
+                    <TravelTicket
                       key={item.id}
-                      className="rounded-2xl border border-border bg-card p-4 shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-950/40 text-sky-300">
-                            <Plane size={21} />
-                          </div>
-                          <div className="min-w-0">
-                            <h3 className="truncate text-sm font-bold text-foreground">
-                              {item.destination}
-                            </h3>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              {item.transport} · {item.purpose}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">
-                          {statusLabel[item.status] ?? item.status}
-                        </span>
-                      </div>
-
-                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-secondary p-3">
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            {t.travelDeparture}
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-foreground">
-                            {item.departureDate}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            {t.travelReturn}
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-foreground">
-                            {item.returnDate}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="mt-3 flex items-center justify-between">
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            Estimated Cost
-                          </p>
-                          <p className="mt-1 text-sm font-bold text-foreground">
-                            {formatRupiah(item.estimatedCost)}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeTravel(item.id)}
-                          className="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
-                        >
-                          {t.travelRemove}
-                        </button>
-                      </div>
-                    </article>
+                      destination={item.destination}
+                      departureDate={item.departureDate}
+                      returnDate={item.returnDate}
+                      purpose={item.purpose}
+                      transport={item.transport}
+                      status={item.status}
+                      statusText={statusLabel[item.status] ?? item.status}
+                      departureLabel={t.travelDeparture}
+                      returnLabel={t.travelReturn}
+                      removeLabel={t.travelRemove}
+                      onRemove={() => removeTravel(item.id)}
+                    />
                   ))}
                 </div>
               )}
