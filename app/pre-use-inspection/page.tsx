@@ -83,6 +83,16 @@ const allChecked = templates.length > 0 && completedCount === templates.length;
 const [inspectionType, setInspectionType] = useState<InspectionType>("PRE_USE");
 
 useEffect(() => {
+  if (!showConfirmation) return;
+
+  const timer = window.setTimeout(() => {
+    setShowConfirmation(false);
+  }, 1400);
+
+  return () => window.clearTimeout(timer);
+}, [showConfirmation]);
+
+useEffect(() => {
   async function loadInspectionData() {
     try {
       setLoading(true);
@@ -228,6 +238,8 @@ const result: InspectionResult | "" = !allChecked
       setSubmitting(true);
       setError("");
 
+      const loadingStartedAt = Date.now();
+
       const inspectionNotes = [
         `Odometer: ${Number(odometer).toLocaleString("id-ID")} KM`,
         `Inspection Date: ${inspectionDate}`,
@@ -280,7 +292,15 @@ const result: InspectionResult | "" = !allChecked
         }
       }
 
+      const elapsed = Date.now() - loadingStartedAt;
+      const remaining = Math.max(0, 700 - elapsed);
+
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+
       setShowConfirmation(true);
+
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan."
@@ -735,105 +755,131 @@ const result: InspectionResult | "" = !allChecked
         </div>
       </div>
 
-      {/* Confirmation */}
-      {showConfirmation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-5 py-6 backdrop-blur-sm">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="inspection-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl bg-card p-5 shadow-2xl"
-          >
-            <div
-              className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${
-                result === "fit"
-                  ? "bg-emerald-50 text-emerald-600"
-                  : "bg-red-50 text-red-600"
-              }`}
-            >
-              {result === "fit" ? (
-                <ClipboardCheck size={27} />
-              ) : (
-                <X size={27} />
-              )}
-            </div>
+    {/* Inspection Loading and Success Animation */}
+    {(submitting || showConfirmation) && (
+      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
 
-            <h2
-              id="inspection-confirmation-title"
-              className="mt-4 text-center text-lg font-bold text-foreground"
-            >
-            {inspectionType === "PRE_USE"
-              ? t.inspectionConfirmationPreUse
-              : t.inspectionConfirmationReturn}
-            </h2>
-
-           {inspectionType === "PRE_USE"
-              ? t.inspectionSuccessPreUse
-              : t.inspectionSuccessReturn}
-
-            <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-3.5 text-xs">
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Vehicle</span>
-                <span className="text-right font-semibold text-foreground">
-                  {vehicle}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">License Plate</span>
-                <span className="font-semibold text-foreground">{plate}</span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Inspection Date</span>
-                <span className="font-semibold text-foreground">
-                  {inspectionDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Odometer</span>
-                <span className="font-semibold text-foreground">
-                  {Number(odometer).toLocaleString("id-ID")} KM
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Checklist</span>
-                <span className="font-semibold text-foreground">
-                  {completedCount}/{templates.length}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Result</span>
-                <span
-                  className={`font-bold ${
-                    result === "fit" ? "text-emerald-600" : "text-red-600"
-                  }`}
-                >
-                  {result === "fit"
-                    ? `✓ ${t.inspectionResultFit}`
-                    : result === "not-fit"
-                      ? `✕ ${t.inspectionResultNotFit}`
-                      : t.inspectionCompleteChecklist}
-
-                </span>
-              </div>
-              {photo && (
-                <div className="flex justify-between gap-3">
-                  <span className="text-muted-foreground">Attachment</span>
-                  <span className="max-w-[60%] truncate text-right font-semibold text-foreground">
-                    {photo.name}
-                  </span>
-                </div>
-              )}
-            </div>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-4 w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white transition hover:bg-red-700"
-          >
-            Done
-          </button>
+        {/* Loading */}
+        {submitting && !showConfirmation && (
+          <div className="inspection-loader">
+            <div className="inspection-spinner" />
           </div>
-        </div>
-      )}
+        )}
+
+        {/* Success */}
+        {showConfirmation && (
+          <div className="inspection-success-icon relative flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-500 shadow-lg shadow-emerald-500/10">
+
+            <div className="inspection-success-ring absolute inset-0 rounded-full border-2 border-emerald-500/50" />
+
+            <Check
+              className="inspection-success-check"
+              size={40}
+              strokeWidth={3}
+            />
+          </div>
+        )}
+
+      </div>
+    )}
+
+    <style jsx>{`
+      /* Loading */
+      .inspection-loader {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        animation: inspectionFade 200ms ease-out both;
+      }
+
+      .inspection-spinner {
+        width: 42px;
+        height: 42px;
+        border: 3px solid rgba(255, 255, 255, 0.2);
+        border-top-color: #6485ff;
+        border-radius: 50%;
+        animation: inspectionSpin 700ms linear infinite;
+      }
+
+      @keyframes inspectionSpin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Success icon */
+      .inspection-success-icon {
+        animation: inspectionSuccessPop 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+      }
+
+      .inspection-success-ring {
+        animation: inspectionRingPulse 1s ease-out infinite;
+      }
+
+      .inspection-success-check {
+        stroke-dasharray: 55;
+        stroke-dashoffset: 55;
+        animation: inspectionDrawCheck 450ms ease-out 200ms forwards;
+      }
+
+      @keyframes inspectionSuccessPop {
+        0% {
+          opacity: 0;
+          transform: scale(0.2);
+        }
+
+        65% {
+          opacity: 1;
+          transform: scale(1.18);
+        }
+
+        100% {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @keyframes inspectionDrawCheck {
+        to {
+          stroke-dashoffset: 0;
+        }
+      }
+
+      @keyframes inspectionRingPulse {
+        0% {
+          transform: scale(1);
+          opacity: 0.8;
+        }
+
+        100% {
+          transform: scale(1.5);
+          opacity: 0;
+        }
+      }
+
+      @keyframes inspectionFade {
+        from {
+          opacity: 0;
+          transform: scale(0.85);
+        }
+
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .inspection-loader,
+        .inspection-spinner,
+        .inspection-success-icon,
+        .inspection-success-ring,
+        .inspection-success-check {
+          animation: none !important;
+        }
+      }
+    `}</style>
+
     </main>
   );
 }

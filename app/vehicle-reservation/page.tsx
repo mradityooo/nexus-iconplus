@@ -57,6 +57,17 @@ export default function VehicleReservationPage() {
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
 
+  const [closingConfirmation, setClosingConfirmation] = useState(false);
+
+  function closeConfirmation() {
+    setClosingConfirmation(true);
+
+    window.setTimeout(() => {
+      setShowConfirmation(false);
+      setClosingConfirmation(false);
+    }, 220);
+  }
+
   // Data kendaraan dan driver dari database
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [drivers, setDrivers] = useState<Driver[]>([]);
@@ -198,6 +209,8 @@ export default function VehicleReservationPage() {
     setSubmitting(true);
     setSubmitError("");
 
+    const loadingStartedAt = Date.now();
+
     try {
       const response = await fetch("/api/reservations", {
         method: "POST",
@@ -222,7 +235,16 @@ export default function VehicleReservationPage() {
         );
       }
 
+      // Pastikan animasi loading terlihat minimal 700 ms
+      const elapsed = Date.now() - loadingStartedAt;
+      const remaining = Math.max(0, 700 - elapsed);
+
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+
       setShowConfirmation(true);
+
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -239,6 +261,16 @@ export default function VehicleReservationPage() {
 
   const labelClass =
     "mb-1.5 block text-[11px] font-semibold text-muted-foreground";
+
+  useEffect(() => {
+  if (!showConfirmation) return;
+
+  const timer = window.setTimeout(() => {
+    setShowConfirmation(false);
+  }, 1400);
+
+  return () => window.clearTimeout(timer);
+  }, [showConfirmation]);
 
   useEffect(() => {
     async function fetchReservationData() {
@@ -538,14 +570,14 @@ export default function VehicleReservationPage() {
                   onClick={() => {
                     if (isAvailable) setSelectedVehicle(vehicle.id);
                   }}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
+                    className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition ${
                       isSelected
                         ? "border-red-400 bg-red-950/20 shadow-sm"
                         : "border-border bg-card hover:border-sky-400 hover:bg-secondary"
                     } disabled:cursor-not-allowed disabled:opacity-50`}
                 >
                   <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
+                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
                       isSelected
                         ? "bg-red-950/30 text-red-400"
                         : "bg-secondary text-muted-foreground"
@@ -576,9 +608,9 @@ export default function VehicleReservationPage() {
 
           {/* Selected Vehicle */}
           {selectedVehicleData && (
-            <section className="mt-5 rounded-2xl border border-red-400/30 bg-card p-4 shadow-sm">
+            <section className="mt-5 rounded-lg border border-red-400/30 bg-card p-4 shadow-sm">
               <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-red-500">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-red-500">
                   <CarFront size={23} />
                 </span>
 
@@ -615,14 +647,15 @@ export default function VehicleReservationPage() {
                 </p>
               </div>
 
-              <button
-                type="button"
-                onClick={handleReservation}
-                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 active:scale-[0.99]"
-              >
-                Confirm Reservation
-                <Check size={15} strokeWidth={2.5} />
-              </button>
+            <button
+              type="button"
+              onClick={handleReservation}
+              disabled={submitting}
+              className="mt-4 flex h-7 w-full items-center justify-center gap-2 rounded-full bg-red-600 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {submitting ? "Submitting..." : "Confirm Reservation"}
+              
+            </button>
             </section>
           )}
 
@@ -634,82 +667,228 @@ export default function VehicleReservationPage() {
         </div>
       </div>
 
-      {/* Confirmation dialog */}
-      {showConfirmation && selectedVehicleData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-5 backdrop-blur-sm">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="reservation-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-2xl"
-          >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <ClipboardList size={24} />
+      {/* Reservation loading and success animation */}
+      {(submitting || showConfirmation) && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
+
+          {submitting && !showConfirmation && (
+            <div className="reservation-loader">
+              <div className="loader-spinner" />
             </div>
+          )}
 
-            <h2
-              id="reservation-confirmation-title"
-              className="mt-4 text-center text-lg font-bold text-slate-900"
-            >
-              Reservation Submitted
-            </h2>
+          {showConfirmation && (
+            <div className="success-icon relative flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-500 shadow-lg shadow-emerald-500/10">
+              <div className="success-icon-ring absolute inset-0 rounded-full border-2 border-emerald-500/50" />
 
-            <p className="mt-2 text-center text-xs leading-5 text-muted-foreground">
-             Reservasi kendaraan berhasil diajukan dan tersimpan.
-             Pengajuan kamu sedang menunggu persetujuan.
-            </p>
-
-            <div className="mt-4 space-y-3 rounded-xl bg-secondary p-3.5 text-xs">
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Vehicle</span>
-                <span className="text-right font-semibold text-slate-800">
-                  {selectedVehicleData.name}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">License Plate</span>
-                <span className="font-semibold text-foreground">
-                  {selectedVehicleData.plateNumber}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Destination</span>
-                <span className="max-w-[60%] text-right font-semibold text-slate-800">
-                  {destination}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Usage Date</span>
-                <span className="font-semibold text-foreground">
-                  {usageDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Return Date</span>
-                <span className="font-semibold text-foreground">
-                  {returnDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Driver</span>
-                <span className="font-semibold text-foreground">
-                  {driverType === "with"
-                    ? selectedDriver.replace("driver-", "Driver ")
-                    : "Without Driver"}
-                </span>
-              </div>
+              <Check
+                className="success-check"
+                size={40}
+                strokeWidth={3}
+              />
             </div>
+          )}
 
-            <button
-              type="button"
-              onClick={() => setShowConfirmation(false)}
-              className="mt-4 w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white transition hover:bg-red-700"
-            >
-              Done
-            </button>
-          </div>
         </div>
       )}
+
+      {/* Confirmation animation */}
+      <style jsx>{`
+        .reservation-overlay {
+          animation: overlayEnter 220ms ease-out both;
+        }
+
+        .reservation-loader {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          animation: loaderFade 200ms ease-out both;
+        }
+
+        .loader-spinner {
+          width: 42px;
+          height: 42px;
+          border: 3px solid rgba(255, 255, 255, 0.2);
+          border-top-color: #6485ff;
+          border-radius: 50%;
+          animation: spinnerRotate 700ms linear infinite;
+        }
+
+        @keyframes spinnerRotate {
+          to {
+            transform: rotate(360deg);
+          }
+        }
+
+        @keyframes loaderFade {
+          from {
+            opacity: 0;
+            transform: scale(0.85);
+          }
+          to {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        /* Success animation */
+        .success-icon {
+          animation: successPop 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .success-icon-ring {
+          animation: ringPulse 1s ease-out infinite;
+        }
+
+        .success-check {
+          stroke-dasharray: 55;
+          stroke-dashoffset: 55;
+          animation: drawCheck 450ms ease-out 200ms forwards;
+        }
+
+        @keyframes successPop {
+          0% {
+            opacity: 0;
+            transform: scale(0.2);
+          }
+          65% {
+            opacity: 1;
+            transform: scale(1.18);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes drawCheck {
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        @keyframes ringPulse {
+          0% {
+            transform: scale(1);
+            opacity: 0.8;
+          }
+          100% {
+            transform: scale(1.5);
+            opacity: 0;
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .reservation-loader,
+          .loader-spinner,
+          .success-icon,
+          .success-icon-ring,
+          .success-check {
+            animation: none !important;
+          }
+        }
+
+        .reservation-modal {
+          animation: modalEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .success-icon {
+          animation: successPop 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .success-icon-ring {
+          animation: ringPulse 1.8s ease-out 500ms infinite;
+        }
+
+        .success-check {
+          stroke-dasharray: 45;
+          stroke-dashoffset: 45;
+          animation: drawCheck 450ms ease-out 250ms forwards;
+        }
+
+        .reservation-overlay-exit {
+          animation: overlayExit 220ms ease-in both;
+        }
+
+        .reservation-modal-exit {
+          animation: modalExit 220ms ease-in both;
+        }
+
+        @keyframes overlayEnter {
+          from {
+            opacity: 0;
+          }
+          to {
+            opacity: 1;
+          }
+        }
+
+        @keyframes modalEnter {
+          from {
+            opacity: 0;
+            transform: translateY(28px) scale(0.94);
+          }
+          to {
+            opacity: 1;
+            transform: translateY(0) scale(1);
+          }
+        }
+
+        @keyframes successPop {
+          0% {
+            opacity: 0;
+            transform: scale(0.5);
+          }
+          70% {
+            opacity: 1;
+            transform: scale(1.12);
+          }
+          100% {
+            opacity: 1;
+            transform: scale(1);
+          }
+        }
+
+        @keyframes drawCheck {
+          to {
+            stroke-dashoffset: 0;
+          }
+        }
+
+        @keyframes ringPulse {
+          0% {
+            transform: scale(1);
+            opacity: 0.8;
+          }
+          100% {
+            transform: scale(1.45);
+            opacity: 0;
+          }
+        }
+
+        @keyframes overlayExit {
+          to {
+            opacity: 0;
+          }
+        }
+
+        @keyframes modalExit {
+          to {
+            opacity: 0;
+            transform: translateY(12px) scale(0.96);
+          }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          .reservation-overlay,
+          .reservation-modal,
+          .success-icon,
+          .success-icon-ring,
+          .success-check {
+            animation: none !important;
+          }
+        }
+      `}</style>
     </main>
   );
 }
