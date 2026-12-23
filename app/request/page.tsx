@@ -34,10 +34,10 @@ type RequestItem = {
 };
 
 const inputClass =
-  "h-10 w-full rounded-md border border-slate-200 bg-white px-2.5 text-xs text-slate-800 outline-none transition focus:border-blue-400 focus:ring-2 focus:ring-blue-100";
+  "h-10 w-full rounded-md border border-border bg-input px-2.5 text-xs text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20";
 
 const labelClass =
-  "mb-1.5 block text-[11px] font-semibold text-slate-700";
+  "mb-1.5 block text-[11px] font-semibold text-foreground";
 
 const initialRequests: RequestItem[] = [];
 
@@ -76,13 +76,13 @@ const formatDate = (
 function statusStyle(status: RequestItem["status"]) {
   switch (status) {
     case "Approved":
-      return "bg-emerald-50 text-emerald-700";
+      return "bg-emerald-950/40 text-emerald-300";
     case "Rejected":
-      return "bg-red-50 text-red-600";
+      return "bg-red-950/40 text-red-300";
     case "In Review":
-      return "bg-blue-50 text-blue-700";
+      return "bg-blue-950/40 text-blue-300";
     default:
-      return "bg-amber-50 text-amber-700";
+      return "bg-amber-950/40 text-amber-300";
   }
 }
 
@@ -259,18 +259,15 @@ async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
 }
 
 return (
-  <main
-      className="min-h-screen bg-white"
-      style={{ backgroundImage: "url('/background.png')" }}
-    >
-      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-white">
+  <main className="min-h-screen bg-background text-foreground">
+      <div className="mx-auto min-h-screen w-full max-w-[480px] overflow-hidden bg-background">
         {/* Header */}
-        <header className="flex items-center justify-between bg-white px-5 pb-4 pt-5">
+        <header className="flex items-center justify-between bg-background px-5 pb-4 pt-5">
           <div className="flex min-w-0 items-center gap-3">
             <Link
               href="/"
               aria-label="Back to Home"
-              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-slate-200 text-slate-700 transition hover:bg-slate-50"
+              className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-border text-foreground transition hover:bg-secondary"
             >
               <ArrowLeft size={18} />
             </Link>
@@ -294,45 +291,21 @@ return (
               {t.request.title}
             </h2>
 
-            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-black">
+            <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-muted-foreground">
               {t.request.description}
             </p>
           </section>
-        
-          {/* Statistics */}
-          <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-                <p className="text-[10px] text-slate-500">{t.request.totalRequests}</p>
-                <p className="mt-1 text-xl font-bold text-black">
-                {requests.length}
-                </p>
-            </div>
-
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-                <p className="text-[10px] text-slate-500">{t.request.pending}</p>
-                <p className="mt-1 text-xl font-bold text-black">
-                {requests.filter((item) => item.status === "Pending").length}
-                </p>
-            </div>
-
-            <div className="rounded-sm border border-slate-100 bg-slate-50 p-3">
-                <p className="text-[10px] text-slate-500">{t.request.approved}</p>
-                <p className="mt-1 text-xl font-bold text-black">
-                {requests.filter((item) => item.status === "Approved").length}
-                </p>
-            </div>
-            </section>
 
           {/* Tabs */}
-          <section className="mb-4 rounded-full bg-[#DEDEDE] p-1">
+          <section className="mb-4 rounded-full border border-border bg-secondary p-1">
             <div className="grid grid-cols-2 gap-1">
               <button
                 type="button"
                 onClick={() => setActiveTab("new")}
                 className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   activeTab === "new"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-700 hover:bg-white/40"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-card/50"
                 }`}
               >
                
@@ -344,8 +317,8 @@ return (
                 onClick={() => setActiveTab("list")}
                 className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
                   activeTab === "list"
-                    ? "bg-white text-slate-900 shadow-sm"
-                    : "text-slate-700 hover:bg-white/40"
+                    ? "bg-card text-foreground shadow-sm"
+                    : "text-muted-foreground hover:bg-card/50"
                 }`}
               >
              
@@ -356,12 +329,13 @@ return (
 
           {/* Notice */}
           {notice && (
-            <div className="mb-4 flex items-start justify-between gap-2 rounded-lg border border-blue-100 bg-blue-50 p-3 text-[11px] text-blue-800">
+            <div className="mb-3 flex items-start justify-between gap-2 rounded-lg border border-blue-900/60 bg-blue-950/40 p-3 text-[11px] text-blue-300">
               <p>{notice.startsWith("submitSuccess:")
-  ? `Request ${notice.split(":")[1]} ${t.request.submitSuccess}`
-  : notice === "invalidNeededDate"
-    ? t.request.invalidNeededDate
-    : notice}</p>
+              ? `Request ${notice.split(":")[1]} ${t.request.submitSuccess}`
+              : notice === "invalidNeededDate"
+                ? t.request.invalidNeededDate
+                : notice}
+              </p>
               <button
                 type="button"
                 aria-label="Close notification"
@@ -374,15 +348,15 @@ return (
 
           {activeTab === "new" ? (
             /* New Request Form */
-            <section className="rounded-xl border border-slate-200/80 bg-[#DCDCDC] p-4">
+            <section className="mb-3 rounded-lg border border-border bg-card p-4">
               <div className="mb-3 flex items-center justify-between">
-                <h2 className="text-xs font-bold text-slate-900">
+                <h2 className="text-xs font-bold text-foreground">
                   {t.request.formTitle}
                 </h2>
-                <Settings2 size={15} className="text-slate-600" />
+                <Settings2 size={15} className="text-muted-foreground" />
               </div>
 
-              <div className="mb-3 h-px bg-slate-400/80" />
+              <div className="mb-3 h-px bg-border" />
 
               <form onSubmit={handleSubmit} className="space-y-3">
                 <div>
@@ -422,7 +396,7 @@ return (
                       </select>
                       <ChevronDown
                         size={13}
-                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-slate-400"
+                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
                       />
                     </div>
                   </div>
@@ -446,7 +420,7 @@ return (
                       </select>
                       <ChevronDown
                         size={13}
-                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-slate-400"
+                        className="pointer-events-none absolute right-2 top-1/2 -translate-y-1/2 text-muted-foreground"
                       />
                     </div>
                   </div>
@@ -459,7 +433,7 @@ return (
                   <div className="relative">
                     <CalendarDays
                       size={13}
-                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                     />
                     <input
                       id="needed-date"
@@ -483,17 +457,17 @@ return (
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                     placeholder={t.request.requestDescriptionPlaceholder}
-                    className="min-h-[100px] w-full resize-y rounded-md border border-slate-200 bg-white px-2.5 py-2.5 text-xs text-slate-800 outline-none transition placeholder:text-slate-400 focus:border-blue-400 focus:ring-2 focus:ring-blue-100"
+                    className="min-h-[100px] w-full resize-y rounded-md border border-border bg-input px-2.5 py-2.5 text-xs text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
                     maxLength={1000}
                     required
                   />
-                  <p className="mt-1 text-right text-[9px] text-slate-500">
+                  <p className="mt-1 text-right text-[9px] text-muted-foreground">
                     {description.length}/1000 {t.request.characterCount}
                   </p>
                 </div>
 
-                <div className="rounded-md border border-blue-100 bg-blue-50 p-3">
-                  <p className="text-[10px] leading-4 text-blue-800">
+                <div className="rounded-md border border-blue-900/60 bg-blue-950/40 p-3">
+                  <p className="text-[10px] leading-4 text-blue-300">
                     {t.request.requestNotice}
                   </p>
                 </div>
@@ -512,10 +486,10 @@ return (
             <section>
               <div className="mb-3 flex items-center justify-between">
                 <div>
-                  <h2 className="text-[14px] font-bold text-slate-900">
+                  <h2 className="text-[14px] font-bold text-foreground">
                     {t.request.myRequestsTab}
                   </h2>
-                  <p className="mt-0.5 text-[10px] text-slate-500">
+                  <p className="mt-0.5 text-[10px] text-muted-foreground">
                     {t.request.myRequestsDescription}
                   </p>
                 </div>
@@ -530,12 +504,12 @@ return (
                 </button>
               </div>
 
-              <div className="mb-1 h-px bg-slate-300" />
+              <div className="mb-1 h-px bg-border" />
 
               <div className="relative mb-3 mt-3">
                 <Search
                   size={14}
-                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400"
+                  className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
                 />
                 <input
                   value={search}
@@ -545,23 +519,23 @@ return (
                 />
               </div>
 
-              <div className="divide-y divide-slate-100">
+              <div className="divide-y divide-border">
                 {filteredRequests.map((request) => (
                   <button
                     key={request.id}
                     type="button"
                     onClick={() => setSelectedRequest(request)}
-                    className="flex w-full items-start gap-3 rounded-lg px-1.5 py-3 text-left transition hover:bg-slate-50"
+                    className="flex w-full items-start gap-3 rounded-lg px-1.5 py-3 text-left transition hover:bg-secondary"
                   >
-                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-100 bg-blue-50 text-blue-700">
+                    <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-blue-900/60 bg-blue-950/40 text-blue-300">
                       <FileText size={19} />
                     </div>
 
                     <div className="min-w-0 flex-1">
-                      <p className="text-[11px] font-bold text-slate-900">
+                      <p className="text-[11px] font-bold text-foreground">
                         {request.title}
                       </p>
-                      <p className="mt-1 text-[10px] text-slate-500">
+                      <p className="mt-1 text-[10px] text-muted-foreground">
                         {`REQ-${request.id.slice(0, 8).toUpperCase()}`} · {categoryLabels[request.category] ?? request.category}
                       </p>
 
@@ -571,7 +545,7 @@ return (
                         >
                           {statusLabels[request.status]}
                         </span>
-                        <span className="flex items-center gap-1 text-[9px] text-slate-500">
+                        <span className="flex items-center gap-1 text-[9px] text-muted-foreground">
                           <CalendarDays size={10} />
                           {formatDate(request.neededDate, language)}
                         </span>
@@ -580,7 +554,7 @@ return (
 
                     <ArrowRight
                       size={14}
-                      className="mt-1 shrink-0 text-slate-400"
+                      className="mt-1 shrink-0 text-muted-foreground"
                     />
                   </button>
                 ))}
@@ -590,12 +564,12 @@ return (
                 <div className="py-10 text-center">
                   <ClipboardList
                     size={28}
-                    className="mx-auto mb-2 text-slate-300"
+                    className="mx-auto mb-2 text-muted-foreground"
                   />
-                  <p className="text-xs font-semibold text-slate-700">
+                  <p className="text-xs font-semibold text-foreground">
                     {t.request.noRequestsFound}
                   </p>
-                  <p className="mt-1 text-[10px] text-slate-500">
+                  <p className="mt-1 text-[10px] text-muted-foreground">
                     {t.request.noRequestsDescription}
                   </p>
                 </div>
@@ -604,8 +578,8 @@ return (
           )}
 
           {/* Footer */}
-          <footer className="mt-8 border-t border-slate-100 pt-4 text-center">
-            <p className="text-[9px] text-slate-400">
+          <footer className="mt-8 border-t border-border pt-4 text-center">
+            <p className="text-[9px] text-muted-foreground">
               NEXUS · Employees Operations Portal
             </p>
           </footer>
@@ -622,17 +596,17 @@ return (
             role="dialog"
             aria-modal="true"
             aria-labelledby="request-detail-title"
-            className="max-h-[85vh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl bg-white p-5 sm:rounded-2xl"
+            className="max-h-[85vh] w-full max-w-[480px] overflow-y-auto rounded-t-2xl border border-border bg-card p-5 text-foreground sm:rounded-2xl"
             onClick={(event) => event.stopPropagation()}
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="text-[10px] font-semibold uppercase text-blue-700">
+                <p className="text-[10px] font-semibold uppercase text-blue-400">
                   {t.request.detailsTitle} · {selectedRequest.id}
                 </p>
                 <h2
                   id="request-detail-title"
-                  className="mt-2 text-lg font-bold text-slate-900"
+                  className="mt-2 text-lg font-bold text-foreground"
                 >
                   {selectedRequest.title}
                 </h2>
@@ -642,7 +616,7 @@ return (
                 type="button"
                 aria-label={t.request.closeDetailsButton}
                 onClick={() => setSelectedRequest(null)}
-                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full hover:bg-slate-100"
+                className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-foreground transition hover:bg-secondary"
               >
                 <X size={17} />
               </button>
@@ -654,7 +628,7 @@ return (
               >
                 {statusLabels[selectedRequest.status]}
               </span>
-              <span className="rounded-full bg-slate-100 px-2.5 py-1 text-[10px] text-slate-600">
+              <span className="rounded-full bg-secondary px-2.5 py-1 text-[10px] text-muted-foreground">
                 {t.request.priorityLabel}{" "}
 {priorityLabels[selectedRequest.priority] ?? selectedRequest.priority}
               </span>
@@ -677,20 +651,20 @@ return (
 ].map(([label, value]) => (
                 <div
                   key={label}
-                  className="flex justify-between gap-3 border-b border-slate-100 pb-3"
+                  className="flex justify-between gap-3 border-b border-border pb-3"
                 >
-                  <span className="text-[11px] text-slate-500">{label}</span>
-                  <span className="text-right text-[11px] font-semibold text-slate-800">
+                  <span className="text-[11px] text-muted-foreground">{label}</span>
+                  <span className="text-right text-[11px] font-semibold text-foreground">
                     {value}
                   </span>
                 </div>
               ))}
 
               <div>
-                <p className="text-[11px] font-semibold text-slate-700">
+                <p className="text-[11px] font-semibold text-foreground">
                   {t.request.descriptionLabel}
                 </p>
-                <p className="mt-2 whitespace-pre-wrap text-[11px] leading-5 text-slate-600">
+                <p className="mt-2 whitespace-pre-wrap text-[11px] leading-5 text-muted-foreground">
                   {selectedRequest.description}
                 </p>
               </div>

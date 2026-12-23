@@ -286,28 +286,6 @@ async function removeTravel(id: string) {
             />
           </section>
 
-          {/* Stats */}
-          {/* <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelTotalRequests}</p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {requests.length}
-              </p>
-            </div>
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelDraft}</p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {requests.filter((item) => item.status === "DRAFT").length}
-              </p>
-            </div>
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelEstimatedCost}</p>
-              <p className="mt-1 truncate text-sm font-bold text-foreground">
-                {formatRupiah(totalCost)}
-              </p>
-            </div>
-          </section> */}
-
           {/* Navigation */}
           <section className="mb-3 rounded-full bg-secondary p-1">
             <div className="grid grid-cols-2 gap-1">
@@ -513,7 +491,7 @@ async function removeTravel(id: string) {
 
                 <button
                   type="submit"
-                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={17} />
                   {t.travelAddRequest}
