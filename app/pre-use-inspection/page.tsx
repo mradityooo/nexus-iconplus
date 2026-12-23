@@ -1,5 +1,5 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -754,132 +754,11 @@ const result: InspectionResult | "" = !allChecked
           </footer>
         </div>
       </div>
-
-    {/* Inspection Loading and Success Animation */}
-    {(submitting || showConfirmation) && (
-      <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
-
-        {/* Loading */}
-        {submitting && !showConfirmation && (
-          <div className="inspection-loader">
-            <div className="inspection-spinner" />
-          </div>
-        )}
-
-        {/* Success */}
-        {showConfirmation && (
-          <div className="inspection-success-icon relative flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-500 shadow-lg shadow-emerald-500/10">
-
-            <div className="inspection-success-ring absolute inset-0 rounded-full border-2 border-emerald-500/50" />
-
-            <Check
-              className="inspection-success-check"
-              size={40}
-              strokeWidth={3}
-            />
-          </div>
-        )}
-
-      </div>
-    )}
-
-    <style jsx>{`
-      /* Loading */
-      .inspection-loader {
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        animation: inspectionFade 200ms ease-out both;
-      }
-
-      .inspection-spinner {
-        width: 42px;
-        height: 42px;
-        border: 3px solid rgba(255, 255, 255, 0.2);
-        border-top-color: #6485ff;
-        border-radius: 50%;
-        animation: inspectionSpin 700ms linear infinite;
-      }
-
-      @keyframes inspectionSpin {
-        to {
-          transform: rotate(360deg);
-        }
-      }
-
-      /* Success icon */
-      .inspection-success-icon {
-        animation: inspectionSuccessPop 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
-      }
-
-      .inspection-success-ring {
-        animation: inspectionRingPulse 1s ease-out infinite;
-      }
-
-      .inspection-success-check {
-        stroke-dasharray: 55;
-        stroke-dashoffset: 55;
-        animation: inspectionDrawCheck 450ms ease-out 200ms forwards;
-      }
-
-      @keyframes inspectionSuccessPop {
-        0% {
-          opacity: 0;
-          transform: scale(0.2);
-        }
-
-        65% {
-          opacity: 1;
-          transform: scale(1.18);
-        }
-
-        100% {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      @keyframes inspectionDrawCheck {
-        to {
-          stroke-dashoffset: 0;
-        }
-      }
-
-      @keyframes inspectionRingPulse {
-        0% {
-          transform: scale(1);
-          opacity: 0.8;
-        }
-
-        100% {
-          transform: scale(1.5);
-          opacity: 0;
-        }
-      }
-
-      @keyframes inspectionFade {
-        from {
-          opacity: 0;
-          transform: scale(0.85);
-        }
-
-        to {
-          opacity: 1;
-          transform: scale(1);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .inspection-loader,
-        .inspection-spinner,
-        .inspection-success-icon,
-        .inspection-success-ring,
-        .inspection-success-check {
-          animation: none !important;
-        }
-      }
-    `}</style>
-
+      <SubmitSpinner
+        show={submitting || showConfirmation}
+        success={showConfirmation}
+        label={showConfirmation ? "Reservasi terkirim" : "Mengajukan reservasi..."}
+      />
     </main>
   );
 }

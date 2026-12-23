@@ -1,8 +1,9 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import VehiclePicker from "@/components/vehicle-picker";
 import {
   ArrowLeft,
   Bell,
@@ -521,143 +522,20 @@ export default function VehicleReservationPage() {
 
           </section>
 
-          {/* Vehicle List */}
-          <section className="mt-6">
-            <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
-              <div>
-                <h2 className="text-xs font-bold text-foreground">{t.vehiclelist}</h2>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {searched
-                  ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`
-                  : "Cari tanggal untuk melihat status kendaraan"}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedVehicle(null)}
-                className="rounded-lg px-2 py-1 text-[11px] font-semibold text-red-600 transition hover:bg-red-50"
-              >
-                Reset
-              </button>
-            </div>
-
-            <div className="space-y-2">
-            {displayedVehicles.map((vehicle) => {
-              const isSelected = selectedVehicle === vehicle.id;
-              const isAvailable = vehicle.availabilityStatus === "AVAILABLE";
-
-              const statusLabel =
-                vehicle.availabilityStatus === "BOOKED"
-                  ? `Booked · ${vehicle.bookedBy ?? "Pemesan"}`
-                  : vehicle.availabilityStatus === "PENDING"
-                    ? `Pending · ${vehicle.bookedBy ?? "Pemesan"}`
-                    : "Available";
-
-              const statusClass =
-                vehicle.availabilityStatus === "BOOKED"
-                  ? "bg-red-50 text-red-700"
-                  : vehicle.availabilityStatus === "PENDING"
-                    ? "bg-amber-50 text-amber-700"
-                    : "bg-emerald-50 text-emerald-700";
-
-              return (
-                <button
-                  key={vehicle.id}
-                  type="button"
-                  disabled={!isAvailable}
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    if (isAvailable) setSelectedVehicle(vehicle.id);
-                  }}
-                    className={`flex w-full items-center gap-3 rounded-lg border p-3 text-left transition ${
-                      isSelected
-                        ? "border-red-400 bg-red-950/20 shadow-sm"
-                        : "border-border bg-card hover:border-sky-400 hover:bg-secondary"
-                    } disabled:cursor-not-allowed disabled:opacity-50`}
-                >
-                  <span
-                    className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md ${
-                      isSelected
-                        ? "bg-red-950/30 text-red-400"
-                        : "bg-secondary text-muted-foreground"
-                    }`}
-                  >
-                    <CarFront size={22} />
-                  </span>
-
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-bold text-muted-foreground">
-                      {vehicle.name}
-                    </span>
-                    <span className="mt-1 block truncate text-[10px] text-muted-foreground">
-                      {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${statusClass}`}
-                  >
-                    {statusLabel}
-                  </span>
-                </button>
-              );
-            })}
-            </div>
-          </section>
-
-          {/* Selected Vehicle */}
-          {selectedVehicleData && (
-            <section className="mt-5 rounded-lg border border-red-400/30 bg-card p-4 shadow-sm">
-              <div className="flex items-start gap-3">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md border border-border bg-secondary text-red-500">
-                  <CarFront size={23} />
-                </span>
-
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-red-600">
-                    Selected Vehicle
-                  </p>
-                  <h3 className="mt-1 truncate text-sm font-bold text-foreground">
-                    {selectedVehicleData.name}
-                  </h3>
-                  <p className="mt-1 text-[10px] text-muted-foreground">
-                    {selectedVehicleData.plateNumber} ·{" "}
-                    {selectedVehicleData.vehicleType || "Kendaraan"}
-                  </p>
-                </div>
-
-              <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
-                {selectedVehicleData.availabilityStatus === "AVAILABLE"
-                  ? "Available"
-                  : selectedVehicleData.availabilityStatus === "PENDING"
-                    ? "Pending"
-                    : `Booked · ${selectedVehicleData.bookedBy ?? "Pemesan"}`}
-              </span>
-              </div>
-
-              <div className="mt-4 space-y-2 border-t border-border pt-3 text-[10px] text-muted-foreground">
-                <p className="flex items-center gap-2">
-                  <MapPin size={13} className="shrink-0 text-red-500" />
-                  <span className="truncate">{destination || "Tujuan belum diisi"}</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <CalendarDays size={13} className="shrink-0 text-red-500" />
-                  <span>Tanggal pemakaian: {usageDate || "Belum dipilih"}</span>
-                </p>
-              </div>
-
-            <button
-              type="button"
-              onClick={handleReservation}
-              disabled={submitting}
-              className="mt-4 flex h-7 w-full items-center justify-center gap-2 rounded-full bg-red-600 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 active:scale-[0.99] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              {submitting ? "Submitting..." : "Confirm Reservation"}
-              
-            </button>
-            </section>
-          )}
+          <VehiclePicker
+            vehicles={displayedVehicles}
+            selectedId={selectedVehicle}
+            searched={searched}
+            destination={destination}
+            usageDate={usageDate}
+            usageTime={usageTime}
+            returnDate={returnDate}
+            returnTime={returnTime}
+            submitting={submitting}
+            error={submitError}
+            onSelect={setSelectedVehicle}
+            onConfirm={handleReservation}
+          />
 
           <footer className="mt-8 border-t border-border pt-4 text-center">
             <p className="text-[9px] text-muted-foreground">
@@ -666,229 +544,11 @@ export default function VehicleReservationPage() {
           </footer>
         </div>
       </div>
-
-      {/* Reservation loading and success animation */}
-      {(submitting || showConfirmation) && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 backdrop-blur-sm">
-
-          {submitting && !showConfirmation && (
-            <div className="reservation-loader">
-              <div className="loader-spinner" />
-            </div>
-          )}
-
-          {showConfirmation && (
-            <div className="success-icon relative flex h-20 w-20 items-center justify-center rounded-full border border-emerald-500/30 bg-emerald-500/15 text-emerald-500 shadow-lg shadow-emerald-500/10">
-              <div className="success-icon-ring absolute inset-0 rounded-full border-2 border-emerald-500/50" />
-
-              <Check
-                className="success-check"
-                size={40}
-                strokeWidth={3}
-              />
-            </div>
-          )}
-
-        </div>
-      )}
-
-      {/* Confirmation animation */}
-      <style jsx>{`
-        .reservation-overlay {
-          animation: overlayEnter 220ms ease-out both;
-        }
-
-        .reservation-loader {
-          display: flex;
-          align-items: center;
-          justify-content: center;
-          animation: loaderFade 200ms ease-out both;
-        }
-
-        .loader-spinner {
-          width: 42px;
-          height: 42px;
-          border: 3px solid rgba(255, 255, 255, 0.2);
-          border-top-color: #6485ff;
-          border-radius: 50%;
-          animation: spinnerRotate 700ms linear infinite;
-        }
-
-        @keyframes spinnerRotate {
-          to {
-            transform: rotate(360deg);
-          }
-        }
-
-        @keyframes loaderFade {
-          from {
-            opacity: 0;
-            transform: scale(0.85);
-          }
-          to {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-
-        /* Success animation */
-        .success-icon {
-          animation: successPop 550ms cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        .success-icon-ring {
-          animation: ringPulse 1s ease-out infinite;
-        }
-
-        .success-check {
-          stroke-dasharray: 55;
-          stroke-dashoffset: 55;
-          animation: drawCheck 450ms ease-out 200ms forwards;
-        }
-
-        @keyframes successPop {
-          0% {
-            opacity: 0;
-            transform: scale(0.2);
-          }
-          65% {
-            opacity: 1;
-            transform: scale(1.18);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-
-        @keyframes drawCheck {
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
-
-        @keyframes ringPulse {
-          0% {
-            transform: scale(1);
-            opacity: 0.8;
-          }
-          100% {
-            transform: scale(1.5);
-            opacity: 0;
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .reservation-loader,
-          .loader-spinner,
-          .success-icon,
-          .success-icon-ring,
-          .success-check {
-            animation: none !important;
-          }
-        }
-
-        .reservation-modal {
-          animation: modalEnter 380ms cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        .success-icon {
-          animation: successPop 500ms cubic-bezier(0.16, 1, 0.3, 1) both;
-        }
-
-        .success-icon-ring {
-          animation: ringPulse 1.8s ease-out 500ms infinite;
-        }
-
-        .success-check {
-          stroke-dasharray: 45;
-          stroke-dashoffset: 45;
-          animation: drawCheck 450ms ease-out 250ms forwards;
-        }
-
-        .reservation-overlay-exit {
-          animation: overlayExit 220ms ease-in both;
-        }
-
-        .reservation-modal-exit {
-          animation: modalExit 220ms ease-in both;
-        }
-
-        @keyframes overlayEnter {
-          from {
-            opacity: 0;
-          }
-          to {
-            opacity: 1;
-          }
-        }
-
-        @keyframes modalEnter {
-          from {
-            opacity: 0;
-            transform: translateY(28px) scale(0.94);
-          }
-          to {
-            opacity: 1;
-            transform: translateY(0) scale(1);
-          }
-        }
-
-        @keyframes successPop {
-          0% {
-            opacity: 0;
-            transform: scale(0.5);
-          }
-          70% {
-            opacity: 1;
-            transform: scale(1.12);
-          }
-          100% {
-            opacity: 1;
-            transform: scale(1);
-          }
-        }
-
-        @keyframes drawCheck {
-          to {
-            stroke-dashoffset: 0;
-          }
-        }
-
-        @keyframes ringPulse {
-          0% {
-            transform: scale(1);
-            opacity: 0.8;
-          }
-          100% {
-            transform: scale(1.45);
-            opacity: 0;
-          }
-        }
-
-        @keyframes overlayExit {
-          to {
-            opacity: 0;
-          }
-        }
-
-        @keyframes modalExit {
-          to {
-            opacity: 0;
-            transform: translateY(12px) scale(0.96);
-          }
-        }
-
-        @media (prefers-reduced-motion: reduce) {
-          .reservation-overlay,
-          .reservation-modal,
-          .success-icon,
-          .success-icon-ring,
-          .success-check {
-            animation: none !important;
-          }
-        }
-      `}</style>
+      <SubmitSpinner
+        show={submitting || showConfirmation}
+        success={showConfirmation}
+        label={showConfirmation ? "Reservasi terkirim" : "Mengajukan reservasi..."}
+      />
     </main>
   );
 }
