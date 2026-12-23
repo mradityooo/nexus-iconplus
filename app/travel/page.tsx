@@ -1,5 +1,5 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
@@ -57,6 +57,8 @@ export default function TravelPage() {
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
   const [requests, setRequests] = useState<TravelRequest[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const statusLabel: Record<string, string> = {
   DRAFT: t.travelStatusDraft,
@@ -122,8 +124,7 @@ async function fetchBusinessTravels() {
   setRequests(mappedRequests);
 }
 
-
-  async function addTravel(e: React.FormEvent<HTMLFormElement>) {
+async function addTravel(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (returnDate < departureDate) {
@@ -132,7 +133,11 @@ async function fetchBusinessTravels() {
     }
 
     try {
-      setMessage(t.travelSaving);
+      setIsSubmitting(true);
+      setMessage("");
+
+      // spinner tampil minimal 0,9 detik supaya tidak cuma berkedip
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 900));
 
       const response = await fetch("/api/business-travels", {
         method: "POST",
@@ -151,6 +156,7 @@ async function fetchBusinessTravels() {
       });
 
       const result = await response.json();
+      await minDelay;
 
       if (!response.ok || !result.success) {
         throw new Error(
@@ -158,8 +164,11 @@ async function fetchBusinessTravels() {
         );
       }
 
-      setMessage(t.travelSaved);
+      setIsSuccess(true);
+      // tahan sebentar supaya centangnya terlihat
+      await new Promise((resolve) => setTimeout(resolve, 1400));
 
+      setMessage(t.travelSaved);
       setView("list");
 
       // Ambil ulang data dari database
@@ -172,9 +181,10 @@ async function fetchBusinessTravels() {
           ? error.message
           : "Terjadi kesalahan saat menyimpan pengajuan."
       );
+    } finally {
+      setIsSubmitting(false);
     }
-  }
-
+}
 
 async function removeTravel(id: string) {
   try {
@@ -204,7 +214,6 @@ async function removeTravel(id: string) {
     );
   }
 }
-
 
   function resetForm() {
     setDestination("");
@@ -491,6 +500,7 @@ async function removeTravel(id: string) {
 
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={17} />
@@ -613,6 +623,11 @@ async function removeTravel(id: string) {
           </footer>
         </div>
       </div>
+      <SubmitSpinner
+        show={isSubmitting}
+        success={isSuccess}
+        label={isSuccess ? t.travelSaved : t.travelSaving}
+      />
     </main>
   );
 }
