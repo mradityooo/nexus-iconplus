@@ -303,10 +303,10 @@ return (
                 type="button"
                 onClick={() => setActiveTab("new")}
                 className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                  activeTab === "new"
-                    ? "bg-card text-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-card/50"
-                }`}
+                    activeTab === "new"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-card/40"
+                  }`}
               >
                
                 {t.request.newRequestTab}
@@ -316,10 +316,10 @@ return (
                 type="button"
                 onClick={() => setActiveTab("list")}
                 className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                  activeTab === "list"
-                    ? "bg-card text-foreground shadow-sm"
-                    : "text-muted-foreground hover:bg-card/50"
-                }`}
+                    activeTab === "list"
+                      ? "bg-card text-foreground shadow-sm"
+                      : "text-muted-foreground hover:bg-card/40"
+                  }`}
               >
              
                 {t.request.myRequestsTab}
@@ -368,7 +368,7 @@ return (
                     value={title}
                     onChange={(event) => setTitle(event.target.value)}
                     placeholder={t.request.requestTitlePlaceholder}
-                    className={inputClass}
+                    className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     maxLength={100}
                     required
                   />
@@ -384,7 +384,7 @@ return (
                         id="category"
                         value={category}
                         onChange={(event) => setCategory(event.target.value)}
-                        className={`${inputClass} appearance-none pr-6`}
+                        className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                         required
                       >
                         <option value="">{t.request.selectCategory}</option>
@@ -410,7 +410,7 @@ return (
                         id="priority"
                         value={priority}
                         onChange={(event) => setPriority(event.target.value)}
-                        className={`${inputClass} appearance-none pr-6`}
+                        className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                         required
                       >
                         <option value="Low">{t.request.priorityLow}</option>
@@ -441,7 +441,7 @@ return (
                       value={neededDate}
                       min={getTodayLocal()}
                       onChange={(event) => setNeededDate(event.target.value)}
-                      className={`${inputClass} pl-7`}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -457,8 +457,7 @@ return (
                     value={description}
                     onChange={(event) => setDescription(event.target.value)}
                     placeholder={t.request.requestDescriptionPlaceholder}
-                    className="min-h-[100px] w-full resize-y rounded-md border border-border bg-input px-2.5 py-2.5 text-xs text-foreground outline-none transition placeholder:text-muted-foreground focus:border-ring focus:ring-2 focus:ring-ring/20"
-                    maxLength={1000}
+                    className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                     required
                   />
                   <p className="mt-1 text-right text-[9px] text-muted-foreground">
@@ -474,7 +473,7 @@ return (
 
                 <button
                   type="submit"
-                  className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Send size={14} />
                   {t.request.submitRequestButton}
@@ -497,9 +496,9 @@ return (
                 <button
                   type="button"
                   onClick={() => setActiveTab("new")}
-                  className="flex h-8 items-center justify-center gap-1 rounded-md bg-[#0095DA] px-3 text-[10px] font-bold text-white hover:bg-[#007AB8]"
+                  className="flex h-8 items-center justify-center gap-1 rounded-full bg-[#0095DA] px-3 text-[10px] font-bold text-white hover:bg-[#007AB8]"
                 >
-                  <Plus size={12} />
+                 
                   {t.request.newButton}
                 </button>
               </div>
