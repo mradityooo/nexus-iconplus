@@ -1,8 +1,9 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useState, useEffect } from "react";
 import Link from "next/link";
+import TravelTicket from "@/components/travel-ticket";
 import {
   ArrowLeft,
   Bell,
@@ -57,6 +58,8 @@ export default function TravelPage() {
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
   const [requests, setRequests] = useState<TravelRequest[]>([]);
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
 
   const statusLabel: Record<string, string> = {
   DRAFT: t.travelStatusDraft,
@@ -122,8 +125,7 @@ async function fetchBusinessTravels() {
   setRequests(mappedRequests);
 }
 
-
-  async function addTravel(e: React.FormEvent<HTMLFormElement>) {
+async function addTravel(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
 
     if (returnDate < departureDate) {
@@ -132,7 +134,11 @@ async function fetchBusinessTravels() {
     }
 
     try {
-      setMessage(t.travelSaving);
+      setIsSubmitting(true);
+      setMessage("");
+
+      // spinner tampil minimal 0,9 detik supaya tidak cuma berkedip
+      const minDelay = new Promise((resolve) => setTimeout(resolve, 900));
 
       const response = await fetch("/api/business-travels", {
         method: "POST",
@@ -151,6 +157,7 @@ async function fetchBusinessTravels() {
       });
 
       const result = await response.json();
+      await minDelay;
 
       if (!response.ok || !result.success) {
         throw new Error(
@@ -158,8 +165,11 @@ async function fetchBusinessTravels() {
         );
       }
 
-      setMessage(t.travelSaved);
+      setIsSuccess(true);
+      // tahan sebentar supaya centangnya terlihat
+      await new Promise((resolve) => setTimeout(resolve, 1400));
 
+      setMessage(t.travelSaved);
       setView("list");
 
       // Ambil ulang data dari database
@@ -172,9 +182,10 @@ async function fetchBusinessTravels() {
           ? error.message
           : "Terjadi kesalahan saat menyimpan pengajuan."
       );
+    } finally {
+      setIsSubmitting(false);
     }
-  }
-
+}
 
 async function removeTravel(id: string) {
   try {
@@ -204,7 +215,6 @@ async function removeTravel(id: string) {
     );
   }
 }
-
 
   function resetForm() {
     setDestination("");
@@ -285,28 +295,6 @@ async function removeTravel(id: string) {
               className="absolute -bottom-5 -right-4 rotate-[-20deg] text-white/15"
             />
           </section>
-
-          {/* Stats */}
-          {/* <section className="mb-6 grid grid-cols-3 gap-2">
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelTotalRequests}</p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {requests.length}
-              </p>
-            </div>
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelDraft}</p>
-              <p className="mt-1 text-xl font-bold text-foreground">
-                {requests.filter((item) => item.status === "DRAFT").length}
-              </p>
-            </div>
-            <div className="rounded-sm border border-border bg-slate-50 p-3">
-              <p className="text-[10px] text-muted-foreground">{t.travelEstimatedCost}</p>
-              <p className="mt-1 truncate text-sm font-bold text-foreground">
-                {formatRupiah(totalCost)}
-              </p>
-            </div>
-          </section> */}
 
           {/* Navigation */}
           <section className="mb-3 rounded-full bg-secondary p-1">
@@ -513,7 +501,8 @@ async function removeTravel(id: string) {
 
                 <button
                   type="submit"
-                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+                  disabled={isSubmitting}
+                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
                 >
                   <Plus size={17} />
                   {t.travelAddRequest}
@@ -562,66 +551,20 @@ async function removeTravel(id: string) {
               ) : (
                 <div className="space-y-3">
                   {requests.map((item) => (
-                    <article
+                    <TravelTicket
                       key={item.id}
-                      className="rounded-2xl border border-border bg-card p-4 shadow-sm"
-                    >
-                      <div className="flex items-start justify-between gap-3">
-                        <div className="flex min-w-0 gap-3">
-                          <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-sky-950/40 text-sky-300">
-                            <Plane size={21} />
-                          </div>
-                          <div className="min-w-0">
-                            <h3 className="truncate text-sm font-bold text-foreground">
-                              {item.destination}
-                            </h3>
-                            <p className="mt-1 text-xs text-muted-foreground">
-                              {item.transport} · {item.purpose}
-                            </p>
-                          </div>
-                        </div>
-                        <span className="shrink-0 rounded-full bg-amber-50 px-2 py-1 text-[10px] font-bold text-amber-700">
-                          {statusLabel[item.status] ?? item.status}
-                        </span>
-                      </div>
-
-                      <div className="mt-4 grid grid-cols-2 gap-3 rounded-xl bg-secondary p-3">
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            {t.travelDeparture}
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-foreground">
-                            {item.departureDate}
-                          </p>
-                        </div>
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            {t.travelReturn}
-                          </p>
-                          <p className="mt-1 text-xs font-semibold text-foreground">
-                            {item.returnDate}
-                          </p>
-                        </div>
-                      </div>
-
-                      <div className="mt-3 flex items-center justify-between">
-                        <div>
-                          <p className="text-[10px] text-muted-foreground">
-                            Estimated Cost
-                          </p>
-                          <p className="mt-1 text-sm font-bold text-foreground">
-                            {formatRupiah(item.estimatedCost)}
-                          </p>
-                        </div>
-                        <button
-                          type="button"
-                          onClick={() => removeTravel(item.id)}
-                          className="rounded-lg border border-red-100 px-3 py-2 text-xs font-semibold text-red-600 hover:bg-red-50"
-                        >
-                          {t.travelRemove}
-                        </button>
-                      </div>
-                    </article>
+                      destination={item.destination}
+                      departureDate={item.departureDate}
+                      returnDate={item.returnDate}
+                      purpose={item.purpose}
+                      transport={item.transport}
+                      status={item.status}
+                      statusText={statusLabel[item.status] ?? item.status}
+                      departureLabel={t.travelDeparture}
+                      returnLabel={t.travelReturn}
+                      removeLabel={t.travelRemove}
+                      onRemove={() => removeTravel(item.id)}
+                    />
                   ))}
                 </div>
               )}
@@ -635,6 +578,11 @@ async function removeTravel(id: string) {
           </footer>
         </div>
       </div>
+      <SubmitSpinner
+        show={isSubmitting}
+        success={isSuccess}
+        label={isSuccess ? t.travelSaved : t.travelSaving}
+      />
     </main>
   );
 }

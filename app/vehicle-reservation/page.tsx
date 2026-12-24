@@ -1,8 +1,9 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import VehiclePicker from "@/components/vehicle-picker";
 import {
   ArrowLeft,
   Bell,
@@ -56,6 +57,17 @@ export default function VehicleReservationPage() {
   const [searched, setSearched] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
+
+  const [closingConfirmation, setClosingConfirmation] = useState(false);
+
+  function closeConfirmation() {
+    setClosingConfirmation(true);
+
+    window.setTimeout(() => {
+      setShowConfirmation(false);
+      setClosingConfirmation(false);
+    }, 220);
+  }
 
   // Data kendaraan dan driver dari database
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -198,6 +210,8 @@ export default function VehicleReservationPage() {
     setSubmitting(true);
     setSubmitError("");
 
+    const loadingStartedAt = Date.now();
+
     try {
       const response = await fetch("/api/reservations", {
         method: "POST",
@@ -222,7 +236,16 @@ export default function VehicleReservationPage() {
         );
       }
 
+      // Pastikan animasi loading terlihat minimal 700 ms
+      const elapsed = Date.now() - loadingStartedAt;
+      const remaining = Math.max(0, 700 - elapsed);
+
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+
       setShowConfirmation(true);
+
     } catch (error) {
       setSubmitError(
         error instanceof Error
@@ -239,6 +262,16 @@ export default function VehicleReservationPage() {
 
   const labelClass =
     "mb-1.5 block text-[11px] font-semibold text-muted-foreground";
+
+  useEffect(() => {
+  if (!showConfirmation) return;
+
+  const timer = window.setTimeout(() => {
+    setShowConfirmation(false);
+  }, 1400);
+
+  return () => window.clearTimeout(timer);
+  }, [showConfirmation]);
 
   useEffect(() => {
     async function fetchReservationData() {
@@ -480,7 +513,7 @@ export default function VehicleReservationPage() {
             <button
               type="submit"
               disabled={searching}
-              className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+              className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
             >
               <Search size={14} />
               {searching ? "Searching..." : t.findavailablevehicle}
@@ -489,142 +522,20 @@ export default function VehicleReservationPage() {
 
           </section>
 
-          {/* Vehicle List */}
-          <section className="mt-6">
-            <div className="mb-3 flex items-end justify-between border-b border-border pb-3">
-              <div>
-                <h2 className="text-xs font-bold text-foreground">{t.vehiclelist}</h2>
-                <p className="mt-1 text-[11px] text-muted-foreground">
-                  {searched
-                  ? `${displayedVehicles.filter((vehicle) => vehicle.availabilityStatus === "AVAILABLE").length} tersedia dari ${displayedVehicles.length} kendaraan`
-                  : "Cari tanggal untuk melihat status kendaraan"}
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={() => setSelectedVehicle(null)}
-                className="rounded-lg px-2 py-1 text-[11px] font-semibold text-red-600 transition hover:bg-red-50"
-              >
-                Reset
-              </button>
-            </div>
-
-            <div className="space-y-2">
-            {displayedVehicles.map((vehicle) => {
-              const isSelected = selectedVehicle === vehicle.id;
-              const isAvailable = vehicle.availabilityStatus === "AVAILABLE";
-
-              const statusLabel =
-                vehicle.availabilityStatus === "BOOKED"
-                  ? `Booked · ${vehicle.bookedBy ?? "Pemesan"}`
-                  : vehicle.availabilityStatus === "PENDING"
-                    ? `Pending · ${vehicle.bookedBy ?? "Pemesan"}`
-                    : "Available";
-
-              const statusClass =
-                vehicle.availabilityStatus === "BOOKED"
-                  ? "bg-red-50 text-red-700"
-                  : vehicle.availabilityStatus === "PENDING"
-                    ? "bg-amber-50 text-amber-700"
-                    : "bg-emerald-50 text-emerald-700";
-
-              return (
-                <button
-                  key={vehicle.id}
-                  type="button"
-                  disabled={!isAvailable}
-                  aria-pressed={isSelected}
-                  onClick={() => {
-                    if (isAvailable) setSelectedVehicle(vehicle.id);
-                  }}
-                    className={`flex w-full items-center gap-3 rounded-xl border p-3 text-left transition ${
-                      isSelected
-                        ? "border-red-400 bg-red-950/20 shadow-sm"
-                        : "border-border bg-card hover:border-sky-400 hover:bg-secondary"
-                    } disabled:cursor-not-allowed disabled:opacity-50`}
-                >
-                  <span
-                    className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl ${
-                      isSelected
-                        ? "bg-red-950/30 text-red-400"
-                        : "bg-secondary text-muted-foreground"
-                    }`}
-                  >
-                    <CarFront size={22} />
-                  </span>
-
-                  <span className="min-w-0 flex-1">
-                    <span className="block truncate text-xs font-bold text-muted-foreground">
-                      {vehicle.name}
-                    </span>
-                    <span className="mt-1 block truncate text-[10px] text-muted-foreground">
-                      {vehicle.plateNumber} · {vehicle.vehicleType || "Kendaraan"}
-                    </span>
-                  </span>
-
-                  <span
-                    className={`shrink-0 rounded-full px-2 py-1 text-[9px] font-semibold ${statusClass}`}
-                  >
-                    {statusLabel}
-                  </span>
-                </button>
-              );
-            })}
-            </div>
-          </section>
-
-          {/* Selected Vehicle */}
-          {selectedVehicleData && (
-            <section className="mt-5 rounded-2xl border border-red-400/30 bg-card p-4 shadow-sm">
-              <div className="flex items-start gap-3">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-border bg-secondary text-red-500">
-                  <CarFront size={23} />
-                </span>
-
-                <div className="min-w-0 flex-1">
-                  <p className="text-[10px] font-bold uppercase tracking-wide text-red-600">
-                    Selected Vehicle
-                  </p>
-                  <h3 className="mt-1 truncate text-sm font-bold text-foreground">
-                    {selectedVehicleData.name}
-                  </h3>
-                  <p className="mt-1 text-[10px] text-muted-foreground">
-                    {selectedVehicleData.plateNumber} ·{" "}
-                    {selectedVehicleData.vehicleType || "Kendaraan"}
-                  </p>
-                </div>
-
-              <span className="rounded-full bg-emerald-50 px-2 py-1 text-[9px] font-semibold text-emerald-700">
-                {selectedVehicleData.availabilityStatus === "AVAILABLE"
-                  ? "Available"
-                  : selectedVehicleData.availabilityStatus === "PENDING"
-                    ? "Pending"
-                    : `Booked · ${selectedVehicleData.bookedBy ?? "Pemesan"}`}
-              </span>
-              </div>
-
-              <div className="mt-4 space-y-2 border-t border-border pt-3 text-[10px] text-muted-foreground">
-                <p className="flex items-center gap-2">
-                  <MapPin size={13} className="shrink-0 text-red-500" />
-                  <span className="truncate">{destination || "Tujuan belum diisi"}</span>
-                </p>
-                <p className="flex items-center gap-2">
-                  <CalendarDays size={13} className="shrink-0 text-red-500" />
-                  <span>Tanggal pemakaian: {usageDate || "Belum dipilih"}</span>
-                </p>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleReservation}
-                className="mt-4 flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-red-600 text-xs font-bold text-white shadow-sm transition hover:bg-red-700 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-red-200 active:scale-[0.99]"
-              >
-                Confirm Reservation
-                <Check size={15} strokeWidth={2.5} />
-              </button>
-            </section>
-          )}
+          <VehiclePicker
+            vehicles={displayedVehicles}
+            selectedId={selectedVehicle}
+            searched={searched}
+            destination={destination}
+            usageDate={usageDate}
+            usageTime={usageTime}
+            returnDate={returnDate}
+            returnTime={returnTime}
+            submitting={submitting}
+            error={submitError}
+            onSelect={setSelectedVehicle}
+            onConfirm={handleReservation}
+          />
 
           <footer className="mt-8 border-t border-border pt-4 text-center">
             <p className="text-[9px] text-muted-foreground">
@@ -633,83 +544,11 @@ export default function VehicleReservationPage() {
           </footer>
         </div>
       </div>
-
-      {/* Confirmation dialog */}
-      {showConfirmation && selectedVehicleData && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-5 backdrop-blur-sm">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="reservation-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl border border-border bg-card p-5 text-card-foreground shadow-2xl"
-          >
-            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-emerald-50 text-emerald-600">
-              <ClipboardList size={24} />
-            </div>
-
-            <h2
-              id="reservation-confirmation-title"
-              className="mt-4 text-center text-lg font-bold text-slate-900"
-            >
-              Reservation Submitted
-            </h2>
-
-            <p className="mt-2 text-center text-xs leading-5 text-muted-foreground">
-             Reservasi kendaraan berhasil diajukan dan tersimpan.
-             Pengajuan kamu sedang menunggu persetujuan.
-            </p>
-
-            <div className="mt-4 space-y-3 rounded-xl bg-secondary p-3.5 text-xs">
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Vehicle</span>
-                <span className="text-right font-semibold text-slate-800">
-                  {selectedVehicleData.name}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">License Plate</span>
-                <span className="font-semibold text-foreground">
-                  {selectedVehicleData.plateNumber}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Destination</span>
-                <span className="max-w-[60%] text-right font-semibold text-slate-800">
-                  {destination}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Usage Date</span>
-                <span className="font-semibold text-foreground">
-                  {usageDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Return Date</span>
-                <span className="font-semibold text-foreground">
-                  {returnDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Driver</span>
-                <span className="font-semibold text-foreground">
-                  {driverType === "with"
-                    ? selectedDriver.replace("driver-", "Driver ")
-                    : "Without Driver"}
-                </span>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={() => setShowConfirmation(false)}
-              className="mt-4 w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white transition hover:bg-red-700"
-            >
-              Done
-            </button>
-          </div>
-        </div>
-      )}
+      <SubmitSpinner
+        show={submitting || showConfirmation}
+        success={showConfirmation}
+        label={showConfirmation ? "Reservasi terkirim" : "Mengajukan reservasi..."}
+      />
     </main>
   );
 }

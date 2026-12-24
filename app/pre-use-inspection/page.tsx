@@ -1,5 +1,5 @@
 "use client";
-
+import SubmitSpinner from "@/components/SubmitSpinner";
 import { useLanguage } from "../context/LanguageContext";
 import { useEffect, useState } from "react";
 import Link from "next/link";
@@ -81,6 +81,16 @@ const plate = selectedReservation?.vehicle.plateNumber ?? "";
 const completedCount = Object.keys(conditions).length;
 const allChecked = templates.length > 0 && completedCount === templates.length;
 const [inspectionType, setInspectionType] = useState<InspectionType>("PRE_USE");
+
+useEffect(() => {
+  if (!showConfirmation) return;
+
+  const timer = window.setTimeout(() => {
+    setShowConfirmation(false);
+  }, 1400);
+
+  return () => window.clearTimeout(timer);
+}, [showConfirmation]);
 
 useEffect(() => {
   async function loadInspectionData() {
@@ -228,6 +238,8 @@ const result: InspectionResult | "" = !allChecked
       setSubmitting(true);
       setError("");
 
+      const loadingStartedAt = Date.now();
+
       const inspectionNotes = [
         `Odometer: ${Number(odometer).toLocaleString("id-ID")} KM`,
         `Inspection Date: ${inspectionDate}`,
@@ -280,7 +292,15 @@ const result: InspectionResult | "" = !allChecked
         }
       }
 
+      const elapsed = Date.now() - loadingStartedAt;
+      const remaining = Math.max(0, 700 - elapsed);
+
+      if (remaining > 0) {
+        await new Promise((resolve) => setTimeout(resolve, remaining));
+      }
+
       setShowConfirmation(true);
+
     } catch (err) {
       setError(
         err instanceof Error ? err.message : "Terjadi kesalahan."
@@ -651,7 +671,7 @@ const result: InspectionResult | "" = !allChecked
             <section>
               <label
                 htmlFor="inspectionPhoto"
-                className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
               >
                 <Upload size={15} />
                 {photo ? t.inspectionChangePhoto : t.inspectionAttachPhoto}
@@ -691,7 +711,7 @@ const result: InspectionResult | "" = !allChecked
                       setPhoto(null);
                       setPhotoPreview("");
                     }}
-                   className="flex min-h-8 w-full items-center justify-center gap-2 rounded-md bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
+                   className="flex min-h-8 w-full items-center justify-center gap-2 rounded-full bg-[#0095DA] px-4 py-3 text-xs font-bold text-white shadow-sm transition hover:bg-[#007AB8] active:scale-[0.99]"
                   >
                     <X size={15} />
                   </button>
@@ -716,7 +736,7 @@ const result: InspectionResult | "" = !allChecked
           <button
             type="submit"
             disabled={submitting || loading}
-            className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-md bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+            className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
           >
           {submitting
           ? t.inspectionSubmitting
@@ -734,106 +754,11 @@ const result: InspectionResult | "" = !allChecked
           </footer>
         </div>
       </div>
-
-      {/* Confirmation */}
-      {showConfirmation && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-5 py-6 backdrop-blur-sm">
-          <div
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="inspection-confirmation-title"
-            className="w-full max-w-[360px] rounded-2xl bg-card p-5 shadow-2xl"
-          >
-            <div
-              className={`mx-auto flex h-14 w-14 items-center justify-center rounded-full ${
-                result === "fit"
-                  ? "bg-emerald-50 text-emerald-600"
-                  : "bg-red-50 text-red-600"
-              }`}
-            >
-              {result === "fit" ? (
-                <ClipboardCheck size={27} />
-              ) : (
-                <X size={27} />
-              )}
-            </div>
-
-            <h2
-              id="inspection-confirmation-title"
-              className="mt-4 text-center text-lg font-bold text-foreground"
-            >
-            {inspectionType === "PRE_USE"
-              ? t.inspectionConfirmationPreUse
-              : t.inspectionConfirmationReturn}
-            </h2>
-
-           {inspectionType === "PRE_USE"
-              ? t.inspectionSuccessPreUse
-              : t.inspectionSuccessReturn}
-
-            <div className="mt-4 space-y-3 rounded-lg bg-slate-50 p-3.5 text-xs">
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Vehicle</span>
-                <span className="text-right font-semibold text-foreground">
-                  {vehicle}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">License Plate</span>
-                <span className="font-semibold text-foreground">{plate}</span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Inspection Date</span>
-                <span className="font-semibold text-foreground">
-                  {inspectionDate}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Odometer</span>
-                <span className="font-semibold text-foreground">
-                  {Number(odometer).toLocaleString("id-ID")} KM
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Checklist</span>
-                <span className="font-semibold text-foreground">
-                  {completedCount}/{templates.length}
-                </span>
-              </div>
-              <div className="flex justify-between gap-3">
-                <span className="text-muted-foreground">Result</span>
-                <span
-                  className={`font-bold ${
-                    result === "fit" ? "text-emerald-600" : "text-red-600"
-                  }`}
-                >
-                  {result === "fit"
-                    ? `✓ ${t.inspectionResultFit}`
-                    : result === "not-fit"
-                      ? `✕ ${t.inspectionResultNotFit}`
-                      : t.inspectionCompleteChecklist}
-
-                </span>
-              </div>
-              {photo && (
-                <div className="flex justify-between gap-3">
-                  <span className="text-muted-foreground">Attachment</span>
-                  <span className="max-w-[60%] truncate text-right font-semibold text-foreground">
-                    {photo.name}
-                  </span>
-                </div>
-              )}
-            </div>
-          <button
-            type="button"
-            onClick={() => window.location.reload()}
-            className="mt-4 w-full rounded-xl bg-red-600 py-3 text-xs font-bold text-white transition hover:bg-red-700"
-          >
-            Done
-          </button>
-          </div>
-        </div>
-      )}
+      <SubmitSpinner
+        show={submitting || showConfirmation}
+        success={showConfirmation}
+        label={showConfirmation ? "Reservasi terkirim" : "Mengajukan reservasi..."}
+      />
     </main>
   );
 }
