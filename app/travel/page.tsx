@@ -30,7 +30,6 @@ type TravelRequest = {
   returnDate: string;
   purpose: string;
   transport: string;
-  estimatedCost: number;
   status: string;
 };
 
@@ -53,7 +52,6 @@ export default function TravelPage() {
   const [returnDate, setReturnDate] = useState("");
   const [purpose, setPurpose] = useState("");
   const [transport, setTransport] = useState("Pesawat");
-  const [estimatedCost, setEstimatedCost] = useState("");
   const [travelerCount, setTravelerCount] = useState("1");
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
@@ -70,11 +68,6 @@ export default function TravelPage() {
   COMPLETED: t.travelStatusCompleted,
   CANCELLED: t.travelStatusCancelled,
   };
-
-  const totalCost = requests.reduce(
-    (sum, item) => sum + item.estimatedCost,
-    0
-  );
 
   const inputClass =
   "h-10 w-full rounded-md border border-border bg-card px-2.5 text-xs text-foreground outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
@@ -117,7 +110,6 @@ async function fetchBusinessTravels() {
       returnDate: item.returnDate,
       purpose: item.purpose,
       transport: item.transportation ?? "-",
-      estimatedCost: 0,
       status: item.status,
     })
   );
@@ -222,7 +214,6 @@ async function removeTravel(id: string) {
     setReturnDate("");
     setPurpose("");
     setTransport("Pesawat");
-    setEstimatedCost("");
     setTravelerCount("1");
     setNotes("");
     setMessage("");
@@ -344,6 +335,41 @@ async function removeTravel(id: string) {
               </div>
 
               <form onSubmit={addTravel} className="space-y-4 p-4">
+
+              <div>
+                <label className={labelClass}>{t.travelTransportation}</label>
+                  <div className="grid grid-cols-4 gap-2">
+                    {transportOptions.map((item) => {
+                      const Icon = item.icon;
+                      const active = transport === item.name;
+
+                      return (
+                        <button
+                          key={item.name}
+                          type="button"
+                          onClick={() => setTransport(item.name)}
+                          className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
+                            active
+                              ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/40 dark:text-sky-300"
+                              : "border-border bg-card text-muted-foreground hover:bg-secondary"
+                          }`}
+                        >
+                          <Icon size={20} />
+                        <span className="text-[10px] font-semibold">
+                          {item.name === "Pesawat"
+                            ? t.travelPlane
+                            : item.name === "Kereta"
+                              ? t.travelTrain
+                              : item.name === "Mobil"
+                                ? t.travelCar
+                                : t.travelBus}
+                        </span>
+                        </button>
+                      );
+                    })}
+                  </div>
+                </div>
+
                 <div>
                   <label className={labelClass} htmlFor="destination">
                     {t.travelDestination} <span className="text-red-500">*</span>
@@ -407,95 +433,6 @@ async function removeTravel(id: string) {
                     rows={3}
                     className="w-full resize-none rounded-xl border border-border bg-card p-3 text-xs outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                     required
-                  />
-                </div>
-
-                <div>
-                  <label className={labelClass}>{t.travelTransportation}</label>
-                  <div className="grid grid-cols-4 gap-2">
-                    {transportOptions.map((item) => {
-                      const Icon = item.icon;
-                      const active = transport === item.name;
-
-                      return (
-                        <button
-                          key={item.name}
-                          type="button"
-                          onClick={() => setTransport(item.name)}
-                          className={`flex flex-col items-center gap-2 rounded-xl border p-3 transition ${
-                            active
-                              ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/40 dark:text-sky-300"
-                              : "border-border bg-card text-muted-foreground hover:bg-secondary"
-                          }`}
-                        >
-                          <Icon size={20} />
-                        <span className="text-[10px] font-semibold">
-                          {item.name === "Pesawat"
-                            ? t.travelPlane
-                            : item.name === "Kereta"
-                              ? t.travelTrain
-                              : item.name === "Mobil"
-                                ? t.travelCar
-                                : t.travelBus}
-                        </span>
-                        </button>
-                      );
-                    })}
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="travelerCount">
-                    {t.travelTravelerCount}
-                  </label>
-                  <div className="relative">
-                    <Users
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <input
-                      id="travelerCount"
-                      type="number"
-                      min="1"
-                      value={travelerCount}
-                      onChange={(e) => setTravelerCount(e.target.value)}
-                      className={`${inputClass} pl-9`}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="estimatedCost">
-                    {t.travelEstimatedCostIdr}
-                  </label>
-                  <input
-                    id="estimatedCost"
-                    type="number"
-                    min="0"
-                    value={estimatedCost}
-                    onChange={(e) => setEstimatedCost(e.target.value)}
-                    // placeholder="Enter estimated travel cost"
-                    className={inputClass}
-                    required
-                  />
-                  {/* {estimatedCost !== "" && (
-                    <p className="mt-1.5 text-xs font-semibold text-sky-700">
-                      {formatRupiah(Number(estimatedCost) || 0)}
-                    </p>
-                  )} */}
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="notes">
-                    {t.travelAdditionalNotes}
-                  </label>
-                  <textarea
-                    id="notes"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    rows={2}
-                    className="w-full resize-none rounded-xl border border-border bg-card p-3 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
                   />
                 </div>
 
