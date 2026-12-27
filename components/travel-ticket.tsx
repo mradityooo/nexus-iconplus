@@ -4,6 +4,7 @@ import { useState } from "react";
 import { Bus, CarFront, Plane, TrainFront, X } from "lucide-react";
 
 type Props = {
+  id: string;
   destination: string;
   departureDate: string;
   returnDate: string;
@@ -88,6 +89,16 @@ export default function TravelTicket(props: Props) {
       </div>
 
       <div className="flex items-center justify-between px-4 pb-3 pt-1">
+      {props.ticketUrl ? (
+      <a
+        href={`/api/business-travels/${props.id}/ticket`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="py-1 text-xs font-semibold text-sky-500"
+      >
+        Detail
+      </a>
+      ) : (
         <button
           type="button"
           onClick={() => setOpen(true)}
@@ -95,6 +106,7 @@ export default function TravelTicket(props: Props) {
         >
           Detail
         </button>
+      )}
         <button
           type="button"
           onClick={props.onRemove}

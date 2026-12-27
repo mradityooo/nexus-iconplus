@@ -378,16 +378,12 @@ async function removeTravel(id: string) {
                     {t.travelDestination} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <MapPin
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    />
                     <input
                       id="destination"
                       value={destination}
                       onChange={(e) => setDestination(e.target.value)}
                       placeholder={t.travelDestinationPlaceholder}
-                      className={`${inputClass} pl-9`}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -404,7 +400,7 @@ async function removeTravel(id: string) {
                       value={departureDate}
                       min={new Date().toLocaleDateString("en-CA")}
                       onChange={(e) => setDepartureDate(e.target.value)}
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -418,7 +414,7 @@ async function removeTravel(id: string) {
                       value={returnDate}
                       min={departureDate || new Date().toLocaleDateString("en-CA")}
                       onChange={(e) => setReturnDate(e.target.value)}
-                      className={inputClass}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
@@ -456,16 +452,13 @@ async function removeTravel(id: string) {
             <section>
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-foreground">
+                  <h2 className="text-sm font-bold text-foreground">
                     {t.travelMine}
                   </h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-0 text-xs text-muted-foreground">
                     {t.travelTrackRequests}
                   </p>
                 </div>
-                <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-xs font-bold text-sky-300">
-                  {requests.length} request(s)
-                </span>
               </div>
 
               {requests.length === 0 ? (
@@ -493,6 +486,7 @@ async function removeTravel(id: string) {
                   {requests.map((item) => (
                     <TravelTicket
                       key={item.id}
+                      id={item.id}
                       destination={item.destination}
                       departureDate={item.departureDate}
                       returnDate={item.returnDate}
