@@ -145,17 +145,12 @@ model User {
   role     UserRole      @default(EMPLOYEE)
   status   AccountStatus @default(ACTIVE)
 
+  employee Employee?
+
+  // Relasi persetujuan Claims
   approvedClaims        Claim[]              @relation("ClaimApprover")
   approvedClaimRequests ClaimRequest[]       @relation("ClaimRequestApprover")
   claimRequestReviews   ClaimRequestReview[] @relation("ClaimRequestReviewer")
-
-  employee Employee?
-
-  // User yang menyetujui Claims
-  approvedClaims Claim[] @relation("ClaimApprover")
-
-  // Relasi persetujuan pengajuan Claims
-approvedClaimRequests ClaimRequest[] @relation("ClaimRequestApprover")
 
   // User yang menyetujui reservasi kendaraan
   approvedReservations VehicleReservation[] @relation("ReservationApprover")
@@ -169,10 +164,6 @@ approvedClaimRequests ClaimRequest[] @relation("ClaimRequestApprover")
   @@map("users")
 }
 
-// ==========================================
-// EMPLOYEE
-// ==========================================
-
 model Employee {
   id           String    @id @default(uuid()) @db.Uuid
   userId       String?   @unique @db.Uuid
@@ -184,38 +175,21 @@ model Employee {
   workLocation String?
   joinDate     DateTime?
 
+  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  // Relasi Claims
   claims        Claim[]
   claimRequests ClaimRequest[]
 
-  user User? @relation(fields: [userId], references: [id], onDelete: Cascade)
-
+  // Relasi fitur lainnya
   inspections            Inspection[]
   reservations           VehicleReservation[]
   businessTravelRequests BusinessTravelRequest[]
-
   wfaRequests            WfaRequest[]
-
-
-  // Relasi Claims
-  claims Claim[]
-
-  // Relasi pengajuan Claims
-  claimRequests ClaimRequest[]
-
-  // Relasi Work From Anywhere
-  wfaRequests WfaRequest[]
-
-  // Relasi fitur Request
-  employeeRequests EmployeeRequest[]
-
-  // Relasi lamaran Career Planning
-  careerApplications CareerApplication[]
-
-  // Relasi absensi karyawan
-attendances Attendance[]
-
-// Relasi pengajuan cuti
-leaveRequests LeaveRequest[]
+  employeeRequests       EmployeeRequest[]
+  careerApplications    CareerApplication[]
+  attendances            Attendance[]
+  leaveRequests          LeaveRequest[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -369,6 +343,7 @@ model BusinessTravelRequest {
   status     BusinessTravelStatus @default(PENDING)
   reviewNote String?
   reviewedAt DateTime?
+  ticketUrl  String?
 
   employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
 
@@ -530,26 +505,16 @@ model CareerApplication {
   @@map("career_applications")
 }
 
-// ==========================================
-// CLAIMS
-// ==========================================
-
->>>>>>> origin/fitur/administrasi-karyawan
 model Claim {
   id         String @id @default(uuid()) @db.Uuid
   employeeId String @db.Uuid
 
-  category        ClaimCategory
+  category ClaimCategory
 
-  transactionDate DateTime      @db.Date
-  reference       String?
-  description     String
-  amount          Decimal       @db.Decimal(15, 2)
-=======
   transactionDate DateTime @db.Date
   reference       String?
   description     String
-  amount          Decimal @db.Decimal(15, 2)
+  amount          Decimal  @db.Decimal(15, 2)
 
   // Detail khusus Fuel
   fuelType        String?
@@ -561,27 +526,18 @@ model Claim {
   receiptUrl String?
   notes      String?
 
+  // Status dan persetujuan
   status       ClaimStatus @default(DRAFT)
   reviewNote   String?
   approvedById String?     @db.Uuid
-
-  status       ClaimStatus @default(PENDING)
-  reviewNote   String?
-  approvedById String? @db.Uuid
   reviewedAt   DateTime?
 
+  // Relasi karyawan dan approver
   employee   Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
   approvedBy User?    @relation("ClaimApprover", fields: [approvedById], references: [id], onDelete: SetNull)
 
-
-  createdAt DateTime @default(now())
-  updatedAt DateTime @updatedAt
-
-  requestId String? @db.Uuid
-
-  request ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: Restrict)
-    // Relasi ke pengajuan Claims
-  requestId String? @db.Uuid
+  // Relasi ke pengajuan Claims
+  requestId String?       @db.Uuid
   request   ClaimRequest? @relation(fields: [requestId], references: [id], onDelete: SetNull)
 
   createdAt DateTime @default(now())
@@ -602,34 +558,21 @@ model ClaimRequest {
   requestNumber String  @unique
   totalAmount   Decimal @db.Decimal(15, 2)
 
+  // Status dan persetujuan bertahap
   status       ClaimRequestStatus @default(PENDING_GA)
   notes        String?
   reviewNote   String?
   approvedById String?            @db.Uuid
   reviewedAt   DateTime?
 
+  // Relasi karyawan dan approver
   employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
 
-  approvedBy User? @relation("ClaimRequestApprover", fields: [approvedById], references: [id], onDelete: SetNull)
-
-  claims  Claim[]
-  reviews ClaimRequestReview[]
-
-  // Status dan persetujuan
-  status       ClaimStatus @default(PENDING)
-  notes        String?
-  reviewNote   String?
-  approvedById String? @db.Uuid
-  reviewedAt   DateTime?
-
-  // Relasi ke karyawan
-  employee Employee @relation(fields: [employeeId], references: [id], onDelete: Restrict)
-
-  // Relasi ke user yang menyetujui
   approvedBy User? @relation("ClaimRequestApprover", fields: [approvedById], references: [id], onDelete: SetNull)
 
   // Satu pengajuan bisa memiliki beberapa klaim
-  claims Claim[]
+  claims  Claim[]
+  reviews ClaimRequestReview[]
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

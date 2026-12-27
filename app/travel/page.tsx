@@ -31,6 +31,7 @@ type TravelRequest = {
   purpose: string;
   transport: string;
   status: string;
+  ticketUrl: string | null;
 };
 
 const formatRupiah = (amount?: number | null) =>
@@ -103,6 +104,7 @@ async function fetchBusinessTravels() {
       purpose: string;
       transportation: string | null;
       status: string;
+      ticketUrl?: string | null; // ← baru
     }) => ({
       id: item.id,
       destination: item.destination,
@@ -111,6 +113,7 @@ async function fetchBusinessTravels() {
       purpose: item.purpose,
       transport: item.transportation ?? "-",
       status: item.status,
+      ticketUrl: item.ticketUrl ?? null, // ← baru
     })
   );
 
@@ -500,6 +503,7 @@ async function removeTravel(id: string) {
                       departureLabel={t.travelDeparture}
                       returnLabel={t.travelReturn}
                       removeLabel={t.travelRemove}
+                      ticketUrl={item.ticketUrl}  
                       onRemove={() => removeTravel(item.id)}
                     />
                   ))}

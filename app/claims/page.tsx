@@ -1146,13 +1146,13 @@ export default function ReimbursementPage() {
                         onClick={() => setCategory(item.name)}
                         className="flex min-w-0 flex-col items-center gap-1.5"
                       >
-<span
-  className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
-    active
-      ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/30 dark:text-sky-300"
-      : "border-border bg-card text-muted-foreground"
-  }`}
->
+                      <span
+                        className={`flex h-11 w-11 items-center justify-center rounded-full border transition ${
+                          active
+                            ? "border-sky-600 bg-sky-100 text-sky-700 dark:border-sky-600 dark:bg-sky-950/30 dark:text-sky-300"
+                            : "border-border bg-card text-muted-foreground"
+                        }`}
+                      >
                           <Icon size={19} strokeWidth={1.6} />
                         </span>
                         <span className="text-center text-[8px] text-muted-foreground">
