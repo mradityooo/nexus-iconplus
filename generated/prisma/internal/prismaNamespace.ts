@@ -1609,6 +1609,7 @@ export const BusinessTravelRequestScalarFieldEnum = {
   returnDate: 'returnDate',
   transportation: 'transportation',
   notes: 'notes',
+  ticketUrl: 'ticketUrl',
   status: 'status',
   reviewNote: 'reviewNote',
   reviewedAt: 'reviewedAt',

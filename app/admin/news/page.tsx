@@ -115,7 +115,7 @@ export default function AdminNewsPage() {
 
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Gagal menyimpan berita.");
-      }
+      } 
 
       setMessage(editingId ? "Berita berhasil diperbarui." : "Berita berhasil ditambahkan.");
       resetForm();

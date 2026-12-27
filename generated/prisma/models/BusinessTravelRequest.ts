@@ -34,6 +34,7 @@ export type BusinessTravelRequestMinAggregateOutputType = {
   returnDate: Date | null
   transportation: string | null
   notes: string | null
+  ticketUrl: string | null
   status: $Enums.BusinessTravelStatus | null
   reviewNote: string | null
   reviewedAt: Date | null
@@ -51,6 +52,7 @@ export type BusinessTravelRequestMaxAggregateOutputType = {
   returnDate: Date | null
   transportation: string | null
   notes: string | null
+  ticketUrl: string | null
   status: $Enums.BusinessTravelStatus | null
   reviewNote: string | null
   reviewedAt: Date | null
@@ -68,6 +70,7 @@ export type BusinessTravelRequestCountAggregateOutputType = {
   returnDate: number
   transportation: number
   notes: number
+  ticketUrl: number
   status: number
   reviewNote: number
   reviewedAt: number
@@ -87,6 +90,7 @@ export type BusinessTravelRequestMinAggregateInputType = {
   returnDate?: true
   transportation?: true
   notes?: true
+  ticketUrl?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -104,6 +108,7 @@ export type BusinessTravelRequestMaxAggregateInputType = {
   returnDate?: true
   transportation?: true
   notes?: true
+  ticketUrl?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -121,6 +126,7 @@ export type BusinessTravelRequestCountAggregateInputType = {
   returnDate?: true
   transportation?: true
   notes?: true
+  ticketUrl?: true
   status?: true
   reviewNote?: true
   reviewedAt?: true
@@ -211,6 +217,7 @@ export type BusinessTravelRequestGroupByOutputType = {
   returnDate: Date
   transportation: string | null
   notes: string | null
+  ticketUrl: string | null
   status: $Enums.BusinessTravelStatus
   reviewNote: string | null
   reviewedAt: Date | null
@@ -249,6 +256,7 @@ export type BusinessTravelRequestWhereInput = {
   returnDate?: Prisma.DateTimeFilter<"BusinessTravelRequest"> | Date | string
   transportation?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   notes?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
+  ticketUrl?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   status?: Prisma.EnumBusinessTravelStatusFilter<"BusinessTravelRequest"> | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"BusinessTravelRequest"> | Date | string | null
@@ -269,6 +277,7 @@ export type BusinessTravelRequestOrderByWithRelationInput = {
   returnDate?: Prisma.SortOrder
   transportation?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  ticketUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -292,6 +301,7 @@ export type BusinessTravelRequestWhereUniqueInput = Prisma.AtLeast<{
   returnDate?: Prisma.DateTimeFilter<"BusinessTravelRequest"> | Date | string
   transportation?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   notes?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
+  ticketUrl?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   status?: Prisma.EnumBusinessTravelStatusFilter<"BusinessTravelRequest"> | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"BusinessTravelRequest"> | Date | string | null
@@ -312,6 +322,7 @@ export type BusinessTravelRequestOrderByWithAggregationInput = {
   returnDate?: Prisma.SortOrder
   transportation?: Prisma.SortOrderInput | Prisma.SortOrder
   notes?: Prisma.SortOrderInput | Prisma.SortOrder
+  ticketUrl?: Prisma.SortOrderInput | Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrderInput | Prisma.SortOrder
   reviewedAt?: Prisma.SortOrderInput | Prisma.SortOrder
@@ -335,6 +346,7 @@ export type BusinessTravelRequestScalarWhereWithAggregatesInput = {
   returnDate?: Prisma.DateTimeWithAggregatesFilter<"BusinessTravelRequest"> | Date | string
   transportation?: Prisma.StringNullableWithAggregatesFilter<"BusinessTravelRequest"> | string | null
   notes?: Prisma.StringNullableWithAggregatesFilter<"BusinessTravelRequest"> | string | null
+  ticketUrl?: Prisma.StringNullableWithAggregatesFilter<"BusinessTravelRequest"> | string | null
   status?: Prisma.EnumBusinessTravelStatusWithAggregatesFilter<"BusinessTravelRequest"> | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.StringNullableWithAggregatesFilter<"BusinessTravelRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"BusinessTravelRequest"> | Date | string | null
@@ -350,6 +362,7 @@ export type BusinessTravelRequestCreateInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -370,6 +383,7 @@ export type BusinessTravelRequestUncheckedCreateInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -386,6 +400,7 @@ export type BusinessTravelRequestUpdateInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -406,6 +421,7 @@ export type BusinessTravelRequestUncheckedUpdateInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -424,6 +440,7 @@ export type BusinessTravelRequestCreateManyInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -439,6 +456,7 @@ export type BusinessTravelRequestUpdateManyMutationInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -456,6 +474,7 @@ export type BusinessTravelRequestUncheckedUpdateManyInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -483,6 +502,7 @@ export type BusinessTravelRequestCountOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   transportation?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  ticketUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
@@ -500,6 +520,7 @@ export type BusinessTravelRequestMaxOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   transportation?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  ticketUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
@@ -517,6 +538,7 @@ export type BusinessTravelRequestMinOrderByAggregateInput = {
   returnDate?: Prisma.SortOrder
   transportation?: Prisma.SortOrder
   notes?: Prisma.SortOrder
+  ticketUrl?: Prisma.SortOrder
   status?: Prisma.SortOrder
   reviewNote?: Prisma.SortOrder
   reviewedAt?: Prisma.SortOrder
@@ -639,6 +661,7 @@ export type BusinessTravelRequestCreateWithoutApprovedByInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -657,6 +680,7 @@ export type BusinessTravelRequestUncheckedCreateWithoutApprovedByInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -704,6 +728,7 @@ export type BusinessTravelRequestScalarWhereInput = {
   returnDate?: Prisma.DateTimeFilter<"BusinessTravelRequest"> | Date | string
   transportation?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   notes?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
+  ticketUrl?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   status?: Prisma.EnumBusinessTravelStatusFilter<"BusinessTravelRequest"> | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.StringNullableFilter<"BusinessTravelRequest"> | string | null
   reviewedAt?: Prisma.DateTimeNullableFilter<"BusinessTravelRequest"> | Date | string | null
@@ -719,6 +744,7 @@ export type BusinessTravelRequestCreateWithoutEmployeeInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -737,6 +763,7 @@ export type BusinessTravelRequestUncheckedCreateWithoutEmployeeInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -779,6 +806,7 @@ export type BusinessTravelRequestCreateWithoutFacilitiesInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -798,6 +826,7 @@ export type BusinessTravelRequestUncheckedCreateWithoutFacilitiesInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -829,6 +858,7 @@ export type BusinessTravelRequestUpdateWithoutFacilitiesInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -848,6 +878,7 @@ export type BusinessTravelRequestUncheckedUpdateWithoutFacilitiesInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -864,6 +895,7 @@ export type BusinessTravelRequestCreateManyApprovedByInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -879,6 +911,7 @@ export type BusinessTravelRequestUpdateWithoutApprovedByInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -897,6 +930,7 @@ export type BusinessTravelRequestUncheckedUpdateWithoutApprovedByInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -914,6 +948,7 @@ export type BusinessTravelRequestUncheckedUpdateManyWithoutApprovedByInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -930,6 +965,7 @@ export type BusinessTravelRequestCreateManyEmployeeInput = {
   returnDate: Date | string
   transportation?: string | null
   notes?: string | null
+  ticketUrl?: string | null
   status?: $Enums.BusinessTravelStatus
   reviewNote?: string | null
   reviewedAt?: Date | string | null
@@ -945,6 +981,7 @@ export type BusinessTravelRequestUpdateWithoutEmployeeInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -963,6 +1000,7 @@ export type BusinessTravelRequestUncheckedUpdateWithoutEmployeeInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -980,6 +1018,7 @@ export type BusinessTravelRequestUncheckedUpdateManyWithoutEmployeeInput = {
   returnDate?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   transportation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   notes?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  ticketUrl?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   status?: Prisma.EnumBusinessTravelStatusFieldUpdateOperationsInput | $Enums.BusinessTravelStatus
   reviewNote?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   reviewedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -1028,6 +1067,7 @@ export type BusinessTravelRequestSelect<ExtArgs extends runtime.Types.Extensions
   returnDate?: boolean
   transportation?: boolean
   notes?: boolean
+  ticketUrl?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1049,6 +1089,7 @@ export type BusinessTravelRequestSelectCreateManyAndReturn<ExtArgs extends runti
   returnDate?: boolean
   transportation?: boolean
   notes?: boolean
+  ticketUrl?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1068,6 +1109,7 @@ export type BusinessTravelRequestSelectUpdateManyAndReturn<ExtArgs extends runti
   returnDate?: boolean
   transportation?: boolean
   notes?: boolean
+  ticketUrl?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1087,6 +1129,7 @@ export type BusinessTravelRequestSelectScalar = {
   returnDate?: boolean
   transportation?: boolean
   notes?: boolean
+  ticketUrl?: boolean
   status?: boolean
   reviewNote?: boolean
   reviewedAt?: boolean
@@ -1094,7 +1137,7 @@ export type BusinessTravelRequestSelectScalar = {
   updatedAt?: boolean
 }
 
-export type BusinessTravelRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "approvedById" | "destination" | "purpose" | "departureDate" | "returnDate" | "transportation" | "notes" | "status" | "reviewNote" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["businessTravelRequest"]>
+export type BusinessTravelRequestOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "employeeId" | "approvedById" | "destination" | "purpose" | "departureDate" | "returnDate" | "transportation" | "notes" | "ticketUrl" | "status" | "reviewNote" | "reviewedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["businessTravelRequest"]>
 export type BusinessTravelRequestInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   employee?: boolean | Prisma.EmployeeDefaultArgs<ExtArgs>
   approvedBy?: boolean | Prisma.BusinessTravelRequest$approvedByArgs<ExtArgs>
@@ -1127,6 +1170,7 @@ export type $BusinessTravelRequestPayload<ExtArgs extends runtime.Types.Extensio
     returnDate: Date
     transportation: string | null
     notes: string | null
+    ticketUrl: string | null
     status: $Enums.BusinessTravelStatus
     reviewNote: string | null
     reviewedAt: Date | null
@@ -1567,6 +1611,7 @@ export interface BusinessTravelRequestFieldRefs {
   readonly returnDate: Prisma.FieldRef<"BusinessTravelRequest", 'DateTime'>
   readonly transportation: Prisma.FieldRef<"BusinessTravelRequest", 'String'>
   readonly notes: Prisma.FieldRef<"BusinessTravelRequest", 'String'>
+  readonly ticketUrl: Prisma.FieldRef<"BusinessTravelRequest", 'String'>
   readonly status: Prisma.FieldRef<"BusinessTravelRequest", 'BusinessTravelStatus'>
   readonly reviewNote: Prisma.FieldRef<"BusinessTravelRequest", 'String'>
   readonly reviewedAt: Prisma.FieldRef<"BusinessTravelRequest", 'DateTime'>

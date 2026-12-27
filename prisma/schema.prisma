@@ -253,6 +253,7 @@ model BusinessTravelRequest {
 
   transportation String?
   notes          String?
+  ticketUrl      String?
 
   status     BusinessTravelStatus @default(PENDING)
   reviewNote String?

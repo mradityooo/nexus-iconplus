@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useParams, useRouter } from "next/navigation";
 import Link from "next/link";
 import {
@@ -14,6 +14,8 @@ import {
   BriefcaseBusiness,
   Clock,
   FileText,
+  Upload, 
+  CheckCircle2
 } from "lucide-react";
 
 type BusinessTravel = {
@@ -27,6 +29,7 @@ type BusinessTravel = {
   reviewNote: string | null;
   status: string;
   createdAt: string;
+  ticketUrl: string | null;
   employee: {
     id: string;
     employeeCode: string;
@@ -68,7 +71,11 @@ export default function BusinessTravelDetailPage() {
   const [data, setData] = useState<BusinessTravel | null>(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
+  const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const [uploading, setUploading] = useState(false);
+  const [uploadMessage, setUploadMessage] = useState("");
+  const [uploadError, setUploadError] = useState(false);
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const [reviewNote, setReviewNote] = useState("");
   const [saving, setSaving] = useState(false);
   const [actionMessage, setActionMessage] = useState("");
@@ -161,6 +168,76 @@ export default function BusinessTravelDetailPage() {
       );
     } finally {
       setSaving(false);
+    }
+  }
+
+    async function handleUploadTicket() {
+    if (!selectedFile) {
+      setUploadMessage("Pilih file PDF terlebih dahulu.");
+      setUploadError(true);
+      return;
+    }
+
+    if (selectedFile.type !== "application/pdf") {
+      setUploadMessage("File harus berformat PDF.");
+      setUploadError(true);
+      return;
+    }
+
+    if (selectedFile.size > 5 * 1024 * 1024) {
+      setUploadMessage("Ukuran file maksimal 5 MB.");
+      setUploadError(true);
+      return;
+    }
+
+    try {
+      setUploading(true);
+      setUploadMessage("");
+      setUploadError(false);
+
+      const formData = new FormData();
+      formData.append("file", selectedFile);
+
+      const response = await fetch(
+        `/api/admin/business-travels/${id}/ticket`,
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
+
+      const result = await response.json();
+
+      if (!response.ok || !result.success) {
+        throw new Error(result.message || "Gagal mengunggah tiket.");
+      }
+
+      setData((current) =>
+        current
+          ? { ...current, ticketUrl: "uploaded" }
+          : current
+      );
+
+      setSelectedFile(null);
+
+      if (fileInputRef.current) {
+        fileInputRef.current.value = "";
+      }
+
+      setUploadMessage("Tiket berhasil diunggah.");
+      setUploadError(false);
+    } catch (err) {
+      console.error("UPLOAD TICKET ERROR:", err);
+
+      setUploadMessage(
+        err instanceof Error
+          ? err.message
+          : "Terjadi kesalahan saat mengunggah tiket."
+      );
+
+      setUploadError(true);
+    } finally {
+      setUploading(false);
     }
   }
 
@@ -499,6 +576,121 @@ export default function BusinessTravelDetailPage() {
           <Clock size={15} />
           {formatDate(data.createdAt)}
         </p>
+              {/* Ticket Upload */}
+      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-5 flex items-center gap-3">
+          <div className="rounded-xl bg-sky-50 p-3 text-sky-600">
+            <FileText size={21} />
+          </div>
+
+          <div>
+            <h2 className="font-semibold text-slate-900">
+              Dokumen Tiket Perjalanan
+            </h2>
+            <p className="text-xs text-slate-500">
+              Upload tiket perjalanan yang telah dibelikan untuk karyawan.
+            </p>
+          </div>
+        </div>
+
+        <div className="space-y-4">
+          <div
+            className={`flex items-center gap-3 rounded-xl border p-4 ${
+              data.ticketUrl
+                ? "border-emerald-200 bg-emerald-50"
+                : "border-slate-200 bg-slate-50"
+            }`}
+          >
+            {data.ticketUrl ? (
+              <CheckCircle2
+                size={20}
+                className="shrink-0 text-emerald-600"
+              />
+            ) : (
+              <FileText
+                size={20}
+                className="shrink-0 text-slate-400"
+              />
+            )}
+
+            <div>
+              <p className="text-sm font-semibold text-slate-800">
+                {data.ticketUrl
+                  ? "Tiket sudah diunggah"
+                  : "Tiket belum diunggah"}
+              </p>
+
+              <p className="mt-1 text-xs text-slate-500">
+                {data.ticketUrl
+                  ? "Kamu dapat mengunggah ulang jika tiket perlu diganti."
+                  : "Belum ada dokumen tiket untuk pengajuan ini."}
+              </p>
+            </div>
+          </div>
+
+          <div>
+            <label className="mb-2 block text-xs font-semibold text-slate-700">
+              Pilih Dokumen Tiket (PDF)
+            </label>
+
+            <input
+              ref={fileInputRef}
+              type="file"
+              accept="application/pdf,.pdf"
+              disabled={uploading}
+              onChange={(e) => {
+                setSelectedFile(e.target.files?.[0] ?? null);
+                setUploadMessage("");
+                setUploadError(false);
+              }}
+              className="block w-full rounded-lg border border-slate-200 bg-white p-2 text-xs text-slate-600 file:mr-3 file:rounded-md file:border-0 file:bg-sky-50 file:px-3 file:py-2 file:text-xs file:font-semibold file:text-sky-700 hover:file:bg-sky-100"
+            />
+
+            <p className="mt-2 text-[11px] text-slate-400">
+              Format PDF, ukuran maksimal 5 MB.
+            </p>
+          </div>
+
+          {selectedFile && (
+            <div className="flex items-center gap-2 rounded-lg bg-slate-50 p-3">
+              <FileText size={16} className="text-sky-600" />
+
+              <p className="min-w-0 flex-1 truncate text-xs font-medium text-slate-700">
+                {selectedFile.name}
+              </p>
+
+              <span className="shrink-0 text-[10px] text-slate-400">
+                {(selectedFile.size / 1024 / 1024).toFixed(2)} MB
+              </span>
+            </div>
+          )}
+
+          {uploadMessage && (
+            <p
+              className={`text-xs font-medium ${
+                uploadError ? "text-red-600" : "text-emerald-600"
+              }`}
+            >
+              {uploadMessage}
+            </p>
+          )}
+
+          <button
+            type="button"
+            onClick={handleUploadTicket}
+            disabled={!selectedFile || uploading}
+            className="flex w-full items-center justify-center gap-2 rounded-lg bg-[#0095DA] px-4 py-3 text-xs font-bold text-white transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+          >
+            <Upload size={15} />
+
+            {uploading
+              ? "Mengunggah tiket..."
+              : data.ticketUrl
+                ? "Ganti Tiket"
+                : "Upload Tiket"}
+          </button>
+        </div>
+      </div>
       </div>
     </div>
   );
