@@ -30,8 +30,8 @@ type TravelRequest = {
   returnDate: string;
   purpose: string;
   transport: string;
-  estimatedCost: number;
   status: string;
+  ticketUrl: string | null;
 };
 
 const formatRupiah = (amount?: number | null) =>
@@ -53,7 +53,6 @@ export default function TravelPage() {
   const [returnDate, setReturnDate] = useState("");
   const [purpose, setPurpose] = useState("");
   const [transport, setTransport] = useState("Pesawat");
-  const [estimatedCost, setEstimatedCost] = useState("");
   const [travelerCount, setTravelerCount] = useState("1");
   const [notes, setNotes] = useState("");
   const [message, setMessage] = useState("");
@@ -70,11 +69,6 @@ export default function TravelPage() {
   COMPLETED: t.travelStatusCompleted,
   CANCELLED: t.travelStatusCancelled,
   };
-
-  const totalCost = requests.reduce(
-    (sum, item) => sum + item.estimatedCost,
-    0
-  );
 
   const inputClass =
   "h-10 w-full rounded-md border border-border bg-card px-2.5 text-xs text-foreground outline-none transition focus:border-red-400 focus:ring-2 focus:ring-red-100";
@@ -110,6 +104,7 @@ async function fetchBusinessTravels() {
       purpose: string;
       transportation: string | null;
       status: string;
+      ticketUrl?: string | null; // ← baru
     }) => ({
       id: item.id,
       destination: item.destination,
@@ -117,8 +112,8 @@ async function fetchBusinessTravels() {
       returnDate: item.returnDate,
       purpose: item.purpose,
       transport: item.transportation ?? "-",
-      estimatedCost: 0,
       status: item.status,
+      ticketUrl: item.ticketUrl ?? null, // ← baru
     })
   );
 
@@ -222,7 +217,6 @@ async function removeTravel(id: string) {
     setReturnDate("");
     setPurpose("");
     setTransport("Pesawat");
-    setEstimatedCost("");
     setTravelerCount("1");
     setNotes("");
     setMessage("");
@@ -344,74 +338,9 @@ async function removeTravel(id: string) {
               </div>
 
               <form onSubmit={addTravel} className="space-y-4 p-4">
-                <div>
-                  <label className={labelClass} htmlFor="destination">
-                    {t.travelDestination} <span className="text-red-500">*</span>
-                  </label>
-                  <div className="relative">
-                    <MapPin
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    />
-                    <input
-                      id="destination"
-                      value={destination}
-                      onChange={(e) => setDestination(e.target.value)}
-                      placeholder={t.travelDestinationPlaceholder}
-                      className={`${inputClass} pl-9`}
-                      required
-                    />
-                  </div>
-                </div>
 
-                <div className="grid grid-cols-2 gap-3">
-                  <div>
-                    <label className={labelClass} htmlFor="departureDate">
-                      {t.travelDepartureDate} *
-                    </label>
-                    <input
-                      id="departureDate"
-                      type="date"
-                      value={departureDate}
-                      min={new Date().toLocaleDateString("en-CA")}
-                      onChange={(e) => setDepartureDate(e.target.value)}
-                      className={inputClass}
-                      required
-                    />
-                  </div>
-                  <div>
-                    <label className={labelClass} htmlFor="returnDate">
-                      {t.travelReturnDate} *
-                    </label>
-                    <input
-                      id="returnDate"
-                      type="date"
-                      value={returnDate}
-                      min={departureDate || new Date().toLocaleDateString("en-CA")}
-                      onChange={(e) => setReturnDate(e.target.value)}
-                      className={inputClass}
-                      required
-                    />
-                  </div>
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="purpose">
-                    {t.travelPurpose} *
-                  </label>
-                  <textarea
-                    id="purpose"
-                    value={purpose}
-                    onChange={(e) => setPurpose(e.target.value)}
-                    placeholder={t.travelPurposePlaceholder}
-                    rows={3}
-                    className="w-full resize-none rounded-xl border border-border bg-card p-3 text-xs outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
-                    required
-                  />
-                </div>
-
-                <div>
-                  <label className={labelClass}>{t.travelTransportation}</label>
+              <div>
+                <label className={labelClass}>{t.travelTransportation}</label>
                   <div className="grid grid-cols-4 gap-2">
                     {transportOptions.map((item) => {
                       const Icon = item.icon;
@@ -445,57 +374,64 @@ async function removeTravel(id: string) {
                 </div>
 
                 <div>
-                  <label className={labelClass} htmlFor="travelerCount">
-                    {t.travelTravelerCount}
+                  <label className={labelClass} htmlFor="destination">
+                    {t.travelDestination} <span className="text-red-500">*</span>
                   </label>
                   <div className="relative">
-                    <Users
-                      size={16}
-                      className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground"
-                    />
                     <input
-                      id="travelerCount"
-                      type="number"
-                      min="1"
-                      value={travelerCount}
-                      onChange={(e) => setTravelerCount(e.target.value)}
-                      className={`${inputClass} pl-9`}
+                      id="destination"
+                      value={destination}
+                      onChange={(e) => setDestination(e.target.value)}
+                      placeholder={t.travelDestinationPlaceholder}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
+                      required
+                    />
+                  </div>
+                </div>
+
+                <div className="grid grid-cols-2 gap-3">
+                  <div>
+                    <label className={labelClass} htmlFor="departureDate">
+                      {t.travelDepartureDate} *
+                    </label>
+                    <input
+                      id="departureDate"
+                      type="date"
+                      value={departureDate}
+                      min={new Date().toLocaleDateString("en-CA")}
+                      onChange={(e) => setDepartureDate(e.target.value)}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
+                      required
+                    />
+                  </div>
+                  <div>
+                    <label className={labelClass} htmlFor="returnDate">
+                      {t.travelReturnDate} *
+                    </label>
+                    <input
+                      id="returnDate"
+                      type="date"
+                      value={returnDate}
+                      min={departureDate || new Date().toLocaleDateString("en-CA")}
+                      onChange={(e) => setReturnDate(e.target.value)}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
                     />
                   </div>
                 </div>
 
                 <div>
-                  <label className={labelClass} htmlFor="estimatedCost">
-                    {t.travelEstimatedCostIdr}
-                  </label>
-                  <input
-                    id="estimatedCost"
-                    type="number"
-                    min="0"
-                    value={estimatedCost}
-                    onChange={(e) => setEstimatedCost(e.target.value)}
-                    // placeholder="Enter estimated travel cost"
-                    className={inputClass}
-                    required
-                  />
-                  {/* {estimatedCost !== "" && (
-                    <p className="mt-1.5 text-xs font-semibold text-sky-700">
-                      {formatRupiah(Number(estimatedCost) || 0)}
-                    </p>
-                  )} */}
-                </div>
-
-                <div>
-                  <label className={labelClass} htmlFor="notes">
-                    {t.travelAdditionalNotes}
+                  <label className={labelClass} htmlFor="purpose">
+                    {t.travelPurpose} *
                   </label>
                   <textarea
-                    id="notes"
-                    value={notes}
-                    onChange={(e) => setNotes(e.target.value)}
-                    rows={2}
-                    className="w-full resize-none rounded-xl border border-border bg-card p-3 text-sm outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                    id="purpose"
+                    value={purpose}
+                    onChange={(e) => setPurpose(e.target.value)}
+                    placeholder={t.travelPurposePlaceholder}
+                    rows={3}
+                    className="w-full resize-none rounded-xl border border-border bg-card p-3 text-xs outline-none transition focus:border-sky-500 focus:ring-2 focus:ring-sky-100"
+                    required
                   />
                 </div>
 
@@ -516,16 +452,13 @@ async function removeTravel(id: string) {
             <section>
               <div className="mb-4 flex items-center justify-between">
                 <div>
-                  <h2 className="text-base font-bold text-foreground">
+                  <h2 className="text-sm font-bold text-foreground">
                     {t.travelMine}
                   </h2>
-                  <p className="mt-1 text-xs text-muted-foreground">
+                  <p className="mt-0 text-xs text-muted-foreground">
                     {t.travelTrackRequests}
                   </p>
                 </div>
-                <span className="rounded-full bg-sky-950/40 px-3 py-1.5 text-xs font-bold text-sky-300">
-                  {requests.length} request(s)
-                </span>
               </div>
 
               {requests.length === 0 ? (
@@ -553,6 +486,7 @@ async function removeTravel(id: string) {
                   {requests.map((item) => (
                     <TravelTicket
                       key={item.id}
+                      id={item.id}
                       destination={item.destination}
                       departureDate={item.departureDate}
                       returnDate={item.returnDate}
@@ -563,6 +497,7 @@ async function removeTravel(id: string) {
                       departureLabel={t.travelDeparture}
                       returnLabel={t.travelReturn}
                       removeLabel={t.travelRemove}
+                      ticketUrl={item.ticketUrl}  
                       onRemove={() => removeTravel(item.id)}
                     />
                   ))}

@@ -1,8 +1,10 @@
 "use client";
 
-import { Bus, CarFront, Plane, TrainFront } from "lucide-react";
+import { useState } from "react";
+import { Bus, CarFront, Plane, TrainFront, X } from "lucide-react";
 
 type Props = {
+  id: string;
   destination: string;
   departureDate: string;
   returnDate: string;
@@ -13,6 +15,7 @@ type Props = {
   departureLabel: string;
   returnLabel: string;
   removeLabel: string;
+  ticketUrl?: string | null;
   onRemove: () => void;
 };
 
@@ -51,6 +54,8 @@ function TicketDate({ label, value, right }: { label: string; value: string; rig
 
 export default function TravelTicket(props: Props) {
   const Icon = icons[props.transport] ?? Plane;
+  const [open, setOpen] = useState(false);
+  const isImage = /\.(png|jpe?g|webp)(\?|$)/i.test(props.ticketUrl ?? "");
 
   return (
     <article className="rounded-2xl bg-card">
@@ -84,7 +89,24 @@ export default function TravelTicket(props: Props) {
       </div>
 
       <div className="flex items-center justify-between px-4 pb-3 pt-1">
-        <p className="text-xs font-semibold text-muted-foreground">{props.transport}</p>
+      {props.ticketUrl ? (
+      <a
+        href={`/api/business-travels/${props.id}/ticket`}
+        target="_blank"
+        rel="noopener noreferrer"
+        className="py-1 text-xs font-semibold text-sky-500"
+      >
+        Detail
+      </a>
+      ) : (
+        <button
+          type="button"
+          onClick={() => setOpen(true)}
+          className="py-1 text-xs font-semibold text-sky-500"
+        >
+          Detail
+        </button>
+      )}
         <button
           type="button"
           onClick={props.onRemove}
@@ -93,6 +115,45 @@ export default function TravelTicket(props: Props) {
           {props.removeLabel}
         </button>
       </div>
+
+      {open && (
+        <div className="fixed inset-0 z-50 flex items-end bg-black/60" onClick={() => setOpen(false)}>
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-label="Detail tiket"
+            onClick={(e) => e.stopPropagation()}
+            className="mx-auto max-h-[85%] w-full max-w-[480px] overflow-y-auto rounded-t-3xl bg-card px-5 pb-10 pt-4"
+          >
+            <div className="flex items-center justify-between">
+              <p className="text-sm font-bold text-foreground">Tiket · {props.destination}</p>
+              <button type="button" aria-label="Tutup" onClick={() => setOpen(false)} className="-m-2 p-2 text-muted-foreground">
+                <X size={18} />
+              </button>
+            </div>
+
+            {!props.ticketUrl ? (
+              <p className="py-10 text-center text-xs text-muted-foreground">
+                Tiket belum diupload oleh admin.
+              </p>
+            ) : (
+              <>
+                {isImage && (
+                  <img src={props.ticketUrl} alt={`Tiket ke ${props.destination}`} className="mt-4 w-full rounded-lg" />
+                )}
+                <a
+                  href={props.ticketUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="mt-4 block rounded-full bg-[#0095DA] py-3 text-center text-xs font-bold text-white"
+                >
+                  Buka tiket
+                </a>
+              </>
+            )}
+          </div>
+        </div>
+      )}
     </article>
   );
 }

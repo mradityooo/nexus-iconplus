@@ -128,6 +128,37 @@ type AttendanceApiRecord = {
 export default function HomePage() {
   const { language, setLanguage, t } = useLanguage();
   const [accountName, setAccountName] = useState("");
+
+  const [greeting, setGreeting] = useState("");
+
+  useEffect(() => {
+    const updateGreeting = () => {
+      const hour = Number(
+        new Intl.DateTimeFormat("en-US", {
+          timeZone: "Asia/Jakarta",
+          hour: "2-digit",
+          hourCycle: "h23",
+        }).format(new Date())
+      );
+
+      if (hour >= 5 && hour < 11) {
+        setGreeting(language === "id" ? "Selamat Pagi" : "Good Morning");
+      } else if (hour >= 11 && hour < 15) {
+        setGreeting(language === "id" ? "Selamat Siang" : "Good Afternoon");
+      } else if (hour >= 15 && hour < 18) {
+        setGreeting(language === "id" ? "Selamat Sore" : "Good Afternoon");
+      } else {
+        setGreeting(language === "id" ? "Selamat Malam" : "Good Evening");
+      }
+    };
+
+    updateGreeting();
+
+    const interval = window.setInterval(updateGreeting, 60 * 1000);
+
+    return () => window.clearInterval(interval);
+  }, [language]);
+
   const router = useRouter();
   const firstName = accountName.trim().split(/\s+/)[0] || "Pengguna";
   const [newsItems, setNewsItems] = useState<NewsItem[]>([]);
@@ -332,8 +363,7 @@ export default function HomePage() {
             </p>
 
             <h2 className="mt-2 text-[27px] font-bold leading-[1.2] tracking-[-1px]">
-              {t.greeting}, {firstName}
-              <span className="ml-1.5 inline-block text-[23px]"></span>
+              {greeting || t.greeting}, {firstName}
             </h2>
 
             <p className="mt-1.5 max-w-[310px] text-[12px] leading-[1.3] text-muted-foreground">
@@ -446,7 +476,7 @@ export default function HomePage() {
             <h3 className="text-[17px] font-bold tracking-[-0.35px] text-foreground">
               {t.news}
             </h3>
-          </div>
+          </div> 
 
           {newsLoading ? (
             <div className="rounded-md bg-card p-5 text-sm text-muted-foreground">
