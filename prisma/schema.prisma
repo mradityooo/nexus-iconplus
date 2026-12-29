@@ -231,11 +231,12 @@ model Driver {
 }
 
 model VehicleReservation {
-  id           String  @id @default(uuid()) @db.Uuid
-  employeeId   String  @db.Uuid
-  vehicleId    String  @db.Uuid
-  driverId     String? @db.Uuid
-  approvedById String? @db.Uuid
+  id           String   @id @default(uuid()) @db.Uuid
+  employeeId   String   @db.Uuid
+  vehicleId    String   @db.Uuid
+  driverId     String?  @db.Uuid
+  needsDriver  Boolean  @default(false)
+  approvedById String?  @db.Uuid
 
   startAt     DateTime
   endAt       DateTime

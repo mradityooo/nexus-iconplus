@@ -6,17 +6,10 @@ import Link from "next/link";
 import VehiclePicker from "@/components/vehicle-picker";
 import {
   ArrowLeft,
-  Bell,
+  RotateCw,
   CarFront,
-  CalendarDays,
-  Check,
-  ChevronDown,
-  ClipboardList,
-  LogOut,
   MapPin,
   Search,
-  UserRound,
-  Users,
 } from "lucide-react";
 
 type Vehicle = {
@@ -29,12 +22,22 @@ type Vehicle = {
   bookedBy: string | null;
 };
 
-type Driver = {
+type Reservation = {
   id: string;
-  fullName: string;
-  phone: string | null;
-  licenseNumber: string | null;
-  status: "ACTIVE" | "INACTIVE";
+  startAt: string;
+  endAt: string;
+  destination: string;
+  purpose: string;
+  status: string;
+  needsDriver: boolean;
+  driver: {
+    fullName: string;
+  } | null;
+  vehicle: {
+    name: string;
+    plateNumber: string;
+  };
+  createdAt: string;
 };
 
 function getTodayLocal() {
@@ -46,39 +49,36 @@ function getTodayLocal() {
   return `${year}-${month}-${day}`;
 }
 
+function formatDateTime(value: string) {
+  return new Intl.DateTimeFormat("id-ID", {
+    day: "2-digit",
+    month: "short",
+    year: "numeric",
+    hour: "2-digit",
+    minute: "2-digit",
+  }).format(new Date(value));
+}
+
 export default function VehicleReservationPage() {
   const {t} = useLanguage();
-
-  const [driverType, setDriverType] = useState<"with" | "without">("with");
+  
   const [usageDate, setUsageDate] = useState("");
   const [returnDate, setReturnDate] = useState("");
   const [destination, setDestination] = useState("");
-  const [selectedDriver, setSelectedDriver] = useState("");
   const [searched, setSearched] = useState(false);
   const [selectedVehicle, setSelectedVehicle] = useState<string | null>(null);
   const [showConfirmation, setShowConfirmation] = useState(false);
-
-  const [closingConfirmation, setClosingConfirmation] = useState(false);
-
-  function closeConfirmation() {
-    setClosingConfirmation(true);
-
-    window.setTimeout(() => {
-      setShowConfirmation(false);
-      setClosingConfirmation(false);
-    }, 220);
-  }
+  const [activeTab, setActiveTab] = useState<"book" | "history">("book");
+  const [needsDriver, setNeedsDriver] = useState(false);
+  const [reservations, setReservations] = useState<Reservation[]>([]);
+  const [loadingHistory, setLoadingHistory] = useState(false);
+  const [historyError, setHistoryError] = useState("");
 
   // Data kendaraan dan driver dari database
-  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
-  const [drivers, setDrivers] = useState<Driver[]>([]);
   const [searchResults, setSearchResults] = useState<Vehicle[]>([]);
   const [searching, setSearching] = useState(false);
 
-
   // Status loading dan error
-  const [loadingVehicles, setLoadingVehicles] = useState(true);
-  const [loadingDrivers, setLoadingDrivers] = useState(true);
   const [fetchError, setFetchError] = useState("");
 
   const [usageTime, setUsageTime] = useState("08:00");
@@ -89,6 +89,15 @@ export default function VehicleReservationPage() {
   const [submitError, setSubmitError] = useState("");
 
   const displayedVehicles = searched ? searchResults : [];
+  const totalReservations = reservations.length;
+
+  const pendingReservations = reservations.filter(
+    (item) => item.status === "PENDING"
+  ).length;
+
+  const approvedReservations = reservations.filter(
+    (item) => item.status === "APPROVED"
+  ).length;
 
   const selectedVehicleData = displayedVehicles.find(
     (vehicle) => vehicle.id === selectedVehicle
@@ -99,7 +108,6 @@ export default function VehicleReservationPage() {
     setFetchError("");
     setSubmitError("");
     setSelectedVehicle(null);
-    setSelectedDriver("");
 
     if (!usageDate || !returnDate || !usageTime || !returnTime) {
       setFetchError("Tanggal dan waktu penggunaan/pengembalian wajib diisi.");
@@ -132,28 +140,20 @@ export default function VehicleReservationPage() {
     setSearching(true);
 
     try {
-      const [vehicleResponse, driverResponse] = await Promise.all([
-        fetch(`/api/vehicles/availability?${params.toString()}`, { 
-          cache: "no-store",
-         }),
-        fetch(`/api/drivers?${params.toString()}`, { cache: "no-store" }),
-      ]);
+      const vehicleResponse = await fetch(
+        `/api/vehicles/availability?${params.toString()}`,
+        { cache: "no-store" }
+      );
 
-      const [vehicleResult, driverResult] = await Promise.all([
-        vehicleResponse.json(),
-        driverResponse.json(),
-      ]);
+      const vehicleResult = await vehicleResponse.json();
 
       if (!vehicleResponse.ok) {
-        throw new Error(vehicleResult.message || "Gagal mencari kendaraan.");
-      }
-
-      if (!driverResponse.ok) {
-        throw new Error(driverResult.message || "Gagal mencari driver.");
+        throw new Error(
+          vehicleResult.message || "Gagal mencari kendaraan."
+        );
       }
 
       setSearchResults(vehicleResult.data ?? []);
-      setDrivers(driverResult.data ?? []);
       setSearched(true);
     } catch (error) {
       setSearchResults([]);
@@ -183,11 +183,6 @@ export default function VehicleReservationPage() {
       return;
     }
 
-    if (driverType === "with" && !selectedDriver) {
-      setSubmitError("Silakan pilih driver terlebih dahulu.");
-      return;
-    }
-
     // Menggunakan zona waktu Indonesia (UTC+7)
     const startAt = new Date(`${usageDate}T${usageTime}:00+07:00`);
     const endAt = new Date(`${returnDate}T${returnTime}:00+07:00`);
@@ -210,41 +205,34 @@ export default function VehicleReservationPage() {
     setSubmitting(true);
     setSubmitError("");
 
-    const loadingStartedAt = Date.now();
-
     try {
       const response = await fetch("/api/reservations", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
         },
-      body: JSON.stringify({
-        vehicleId: selectedVehicleData.id,
-        driverId: driverType === "with" ? selectedDriver : null,
-        startAt: startAt.toISOString(),
-        endAt: endAt.toISOString(),
-        destination: destination.trim(),
-        purpose: purpose.trim(),
-      }),
+        body: JSON.stringify({
+          vehicleId: selectedVehicleData.id,
+          needsDriver,
+          startAt: startAt.toISOString(),
+          endAt: endAt.toISOString(),
+          destination: destination.trim(),
+          purpose: purpose.trim(),
+        }),
       });
 
       const result = await response.json();
 
       if (!response.ok) {
-        throw new Error(
-          result.message || "Gagal mengajukan reservasi kendaraan."
-        );
+        throw new Error(result.message || "Gagal mengajukan reservasi.");
       }
 
-      // Pastikan animasi loading terlihat minimal 700 ms
-      const elapsed = Date.now() - loadingStartedAt;
-      const remaining = Math.max(0, 700 - elapsed);
-
-      if (remaining > 0) {
-        await new Promise((resolve) => setTimeout(resolve, remaining));
-      }
+      await new Promise((resolve) => setTimeout(resolve, 700));
 
       setShowConfirmation(true);
+      setSelectedVehicle(null);
+      setSearched(false);
+      fetchReservationHistory();
 
     } catch (error) {
       setSubmitError(
@@ -254,7 +242,7 @@ export default function VehicleReservationPage() {
       );
     } finally {
       setSubmitting(false);
-    }
+    }  
   }
 
   const inputClass =
@@ -273,47 +261,34 @@ export default function VehicleReservationPage() {
   return () => window.clearTimeout(timer);
   }, [showConfirmation]);
 
-  useEffect(() => {
-    async function fetchReservationData() {
-      try {
-        setFetchError("");
+  async function fetchReservationHistory() {
+    setLoadingHistory(true);
+    setHistoryError("");
 
-        const [vehicleResponse, driverResponse] = await Promise.all([
-          fetch("/api/vehicles"),
-          fetch("/api/drivers"),
-        ]);
+    try {
+      const response = await fetch("/api/reservations", {
+        cache: "no-store",
+      });
 
-        const vehicleResult = await vehicleResponse.json();
-        const driverResult = await driverResponse.json();
+      const result = await response.json();
 
-        if (!vehicleResponse.ok) {
-          throw new Error(
-            vehicleResult.message || "Gagal mengambil data kendaraan."
-          );
-        }
-
-        if (!driverResponse.ok) {
-          throw new Error(
-            driverResult.message || "Gagal mengambil data driver."
-          );
-        }
-
-        setVehicles(vehicleResult.data ?? []);
-        setDrivers(driverResult.data ?? []);
-      } catch (error) {
-        setFetchError(
-          error instanceof Error
-            ? error.message
-            : "Terjadi kesalahan saat mengambil data."
+      if (!response.ok) {
+        throw new Error(
+          result.message || "Gagal mengambil riwayat reservasi."
         );
-      } finally {
-        setLoadingVehicles(false);
-        setLoadingDrivers(false);
       }
-    }
 
-    fetchReservationData();
-  }, []);
+      setReservations(result.data ?? []);
+    } catch (error) {
+      setHistoryError(
+        error instanceof Error
+          ? error.message
+          : "Gagal mengambil riwayat reservasi."
+      );
+    } finally {
+      setLoadingHistory(false);
+    }
+  }
 
   return (
   <main className="vehicle-reservation-page min-h-screen bg-background text-foreground">
@@ -355,187 +330,378 @@ export default function VehicleReservationPage() {
             </p>
          </section>
 
-          {/* Driver toggle */}
-          <section className="mb-3 rounded-full bg-secondary p-1">
-            <div className="grid grid-cols-2 gap-1">
-              <button
-                type="button"
-                onClick={() => {
-                  setDriverType("with");
-                  setSelectedDriver("");
-                }}
-                   className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                    driverType === "with"
-                      ? "bg-card text-foreground shadow-sm"
-                      : "text-muted-foreground hover:bg-card/40"
-                  }`}
-              >
-                <Users size={14} />
-                {t.withDriver}
-              </button>
-
-              <button
-                type="button"
-                onClick={() => {
-                  setDriverType("without");
-                  setSelectedDriver("");
-                }}
-                className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
-                  driverType === "without"
+        {/* Reservation Tabs */}
+        <div className="mb-3 rounded-full bg-secondary p-1">
+          <div className="grid grid-cols-2 gap-1">
+            <button
+              type="button"
+              onClick={() => setActiveTab("book")}
+              className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                activeTab === "book"
                   ? "bg-card text-foreground shadow-sm"
                   : "text-muted-foreground hover:bg-card/40"
-                }`}
-              >
-                <UserRound size={14} />
-                {t.withoutDriver}
-              </button>
-            </div>
-          </section>
+              }`}
+            >
+              Book
+            </button>
 
-          {/* Search form */}
+            <button
+              type="button"
+              onClick={() => {
+                setActiveTab("history");
+                fetchReservationHistory();
+              }}
+              className={`flex h-9 items-center justify-center gap-1.5 rounded-full text-xs font-bold transition-all duration-200 ${
+                activeTab === "history"
+                  ? "bg-card text-foreground shadow-sm"
+                  : "text-muted-foreground hover:bg-card/40"
+              }`}
+            >
+              Summary History
+            </button>
+          </div>
+        </div>
+
+        {activeTab === "book" && (
+          <>
+            {/* Search form */}
             <section className="rounded-lg border border-border/60 bg-card px-4 py-3.5">
               <div className="mb-2 flex items-center justify-between">
                 <h2 className="text-xs font-bold text-foreground">
-                {t.findavailablevehicle}
-              </h2>
-              <Search size={15} className="text-muted-foreground" />
-            </div>
-
-            <div className="mb-3 h-px bg-slate-400" />
-
-            <form onSubmit={handleSearch} className="space-y-3">
-
-            {/* Date and Time */}
-            <div className="grid grid-cols-2 gap-x-3 gap-y-4">
-              <div>
-                <label className={labelClass} htmlFor="usageDate">
-                  {t.usageDate} <span className="text-red-600">*</span>
-                </label>
-                <input
-                  id="usageDate"
-                  type="date"
-                  value={usageDate}
-                  onChange={(e) => setUsageDate(e.target.value)}
-                  className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
-                  required
-                />
+                  {t.findavailablevehicle}
+                </h2>
+                <Search size={15} className="text-muted-foreground" />
               </div>
 
-              <div>
-                <label className={labelClass} htmlFor="returnDate">
-                  {t.returnDate} <span className="text-red-600">*</span>
-                </label>
-                <input
-                  id="returnDate"
-                  type="date"
-                  value={returnDate}
-                  onChange={(e) => setReturnDate(e.target.value)}
-                  className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
-                  required
-                />
-              </div>
-            </div>
+              <div className="mb-3 h-px bg-slate-400" />
 
-            {/* Destination and Driver */}
-            <div className="grid grid-cols-2 gap-x-3 gap-y-5">
-              <div>
-                <label className={labelClass} htmlFor="destination">
-                  {t.destination} <span className="text-red-600">*</span>
-                </label>
-
-                <div className="relative">
-                  <MapPin
-                    size={13}
-                    className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
-                  />
-                  <input
-                    id="destination"
-                    type="text"
-                    value={destination}
-                    onChange={(e) => setDestination(e.target.value)}
-                    placeholder={t.enterlocation}
-                    className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
-                    required
-                  />
-                </div>
-              </div>
-
-              {driverType === "with" && (
-                <div>
-                  <label className={labelClass} htmlFor="driver">
-                    {t.selectDriver} <span className="text-red-600">*</span>
-                  </label>
-
-                  <div className="relative">
-                    <select
-                      id="driver"
-                      value={selectedDriver}
-                      onChange={(e) => setSelectedDriver(e.target.value)}
+              <form onSubmit={handleSearch} className="space-y-3">
+                {/* Date */}
+                <div className="grid grid-cols-2 gap-x-3 gap-y-4">
+                  <div>
+                    <label className={labelClass} htmlFor="usageDate">
+                      {t.usageDate} <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="usageDate"
+                      type="date"
+                      value={usageDate}
+                      onChange={(e) => setUsageDate(e.target.value)}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
                       required
-                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400 appearance-none pr-7"
-                    >
-                      <option value="">Choose driver</option>
+                    />
+                  </div>
 
-                      {drivers
-                        .filter((driver) => driver.status === "ACTIVE")
-                        .map((driver) => (
-                          <option key={driver.id} value={driver.id}>
-                            {driver.fullName}
-                          </option>
-                        ))}
-                    </select>
-
-                    <ChevronDown
-                      size={14}
-                      className="pointer-events-none absolute right-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                  <div>
+                    <label className={labelClass} htmlFor="returnDate">
+                      {t.returnDate} <span className="text-red-600">*</span>
+                    </label>
+                    <input
+                      id="returnDate"
+                      type="date"
+                      value={returnDate}
+                      onChange={(e) => setReturnDate(e.target.value)}
+                      className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
+                      required
                     />
                   </div>
                 </div>
-              )}
+
+                {/* Destination */}
+                <div>
+                  <label className={labelClass} htmlFor="destination">
+                    {t.destination} <span className="text-red-600">*</span>
+                  </label>
+                  <div className="relative">
+                    <MapPin
+                      size={13}
+                      className="absolute left-2.5 top-1/2 -translate-y-1/2 text-muted-foreground"
+                    />
+                    <input
+                      id="destination"
+                      type="text"
+                      value={destination}
+                      onChange={(e) => setDestination(e.target.value)}
+                      placeholder={t.enterlocation}
+                      className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
+                      required
+                    />
+                  </div>
+                </div>
+
+                {/* Driver Requirement */}
+                <div>
+                  <label className={labelClass}>
+                    Driver Requirement <span className="text-red-600">*</span>
+                  </label>
+
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => setNeedsDriver(true)}
+                      className={`rounded-md border px-3 py-2 text-[10px] font-semibold transition ${
+                        needsDriver
+                          ? "border-[#0095DA] bg-[#0095DA]/10 text-[#0095DA]"
+                          : "border-border bg-card text-muted-foreground"
+                      }`}
+                    >
+                      Need Driver
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => setNeedsDriver(false)}
+                      className={`rounded-md border px-3 py-2 text-[10px] font-semibold transition ${
+                        !needsDriver
+                          ? "border-[#0095DA] bg-[#0095DA]/10 text-[#0095DA]"
+                          : "border-border bg-card text-muted-foreground"
+                      }`}
+                    >
+                      Without Driver
+                    </button>
+                  </div>
+                </div>
+
+                {/* Purpose */}
+                <div>
+                  <label className={labelClass} htmlFor="purpose">
+                    {t.purpose} <span className="text-red-600">*</span>
+                  </label>
+                  <textarea
+                    id="purpose"
+                    value={purpose}
+                    onChange={(e) => setPurpose(e.target.value)}
+                    className="w-full min-w-0 rounded-md border border-border bg-card px-2 py-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
+                    maxLength={1000}
+                    required
+                  />
+                </div>
+
+                {fetchError && (
+                  <p className="text-[10px] text-red-500">{fetchError}</p>
+                )}
+
+                <button
+                  type="submit"
+                  disabled={searching}
+                  className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
+                >
+                  <Search size={14} />
+                  {searching ? "Searching..." : t.findavailablevehicle}
+                </button>
+              </form>
+            </section>
+          </>
+        )}
+
+        {activeTab === "history" && (
+          <section>
+            {/* Header */}
+            <div className="mb-4 flex items-center justify-between">
+              <div>
+                <h2 className="text-base font-bold text-foreground">
+                  Reservation History
+                </h2>
+                <p className="mt-0.5 text-xs text-muted-foreground">
+                  Your previous vehicle reservations
+                </p>
+              </div>
+
+              <button
+                type="button"
+                onClick={fetchReservationHistory}
+                disabled={loadingHistory}
+                aria-label="Refresh"
+                className="-m-2 p-2 text-[#0095DA] disabled:opacity-50"
+              >
+                <RotateCw
+                  size={18}
+                  className={loadingHistory ? "animate-spin" : ""}
+                />
+              </button>
             </div>
 
-            <div>
-              <label className={labelClass} htmlFor="purpose">
-                {t.purpose} <span className="text-red-600">*</span>
-              </label>
+            {/* Loading */}
+            {loadingHistory ? (
+              <div role="status" aria-label="Loading" className="space-y-3">
+                {[0, 1].map((key) => (
+                  <div
+                    key={key}
+                    className="h-44 animate-pulse rounded-2xl bg-card"
+                  />
+                ))}
+              </div>
 
-              <textarea
-                id="purpose"
-                value={purpose}
-                onChange={(e) => setPurpose(e.target.value)}
-                // placeholder={t.enterpurpose}
-                className="w-full min-w-0 rounded-md border border-border bg-card py-2 pl-7 pr-2 text-[10px] text-muted-foreground outline-none focus:border-red-400"
-                maxLength={1000}
-                required
-              />
-            </div>
+            ) : historyError ? (
+              /* Error */
+              <div className="py-10 text-center">
+                <p role="alert" className="text-xs text-red-500">
+                  {historyError}
+                </p>
 
-            <button
-              type="submit"
-              disabled={searching}
-              className="flex min-h-7 w-full items-center justify-center gap-1.5 rounded-full bg-[#0095DA] px-3 py-2 text-[10px] font-bold text-white shadow-sm transition hover:bg-[#007AB8] disabled:cursor-not-allowed disabled:opacity-60"
-            >
-              <Search size={14} />
-              {searching ? "Searching..." : t.findavailablevehicle}
-            </button>
-            </form>
+                <button
+                  type="button"
+                  onClick={fetchReservationHistory}
+                  className="mt-3 text-xs font-bold text-[#0095DA]"
+                >
+                  Try again
+                </button>
+              </div>
 
+            ) : reservations.length === 0 ? (
+              /* Empty State */
+              <div className="py-12 text-center">
+                <CarFront
+                  size={32}
+                  className="mx-auto mb-3 text-muted-foreground"
+                />
+
+                <p className="text-sm font-semibold text-foreground">
+                  No Reservations Yet
+                </p>
+
+                <p className="mt-1 text-xs text-muted-foreground">
+                  Your reservation history will appear here.
+                </p>
+              </div>
+
+            ) : (
+              /* Reservation List */
+              <div className="space-y-3">
+                {reservations.map((item) => {
+                  const statusStyles: Record<
+                    string,
+                    { label: string; color: string }
+                  > = {
+                    PENDING: {
+                      label: "Pending",
+                      color: "text-amber-500",
+                    },
+                    APPROVED: {
+                      label: "Approved",
+                      color: "text-emerald-500",
+                    },
+                    REJECTED: {
+                      label: "Rejected",
+                      color: "text-red-500",
+                    },
+                    CANCELLED: {
+                      label: "Cancelled",
+                      color: "text-muted-foreground",
+                    },
+                    COMPLETED: {
+                      label: "Completed",
+                      color: "text-sky-500",
+                    },
+                  };
+
+                  const status = statusStyles[item.status] ?? {
+                    label: item.status,
+                    color: "text-muted-foreground",
+                  };
+
+                  const driver =
+                    item.driver?.fullName ??
+                    (item.needsDriver
+                      ? "Waiting for admin assignment"
+                      : "Without Driver");
+
+                  const date = (value: string) =>
+                    new Date(value).toLocaleDateString("id-ID", {
+                      day: "numeric",
+                      month: "short",
+                      year: "numeric",
+                    });
+
+                  const time = (value: string) =>
+                    new Date(value).toLocaleTimeString("id-ID", {
+                      hour: "2-digit",
+                      minute: "2-digit",
+                    });
+
+                  return (
+                    <article
+                      key={item.id}
+                      className="rounded-2xl bg-card p-4 shadow-[0_2px_16px_rgba(0,0,0,0.08)]"
+                    >
+                      {/* Vehicle & Status */}
+                      <div className="flex items-start justify-between gap-3">
+                        <div className="min-w-0">
+                          <h3 className="truncate text-sm font-bold text-foreground">
+                            {item.destination}
+                          </h3>
+
+                          <p className="mt-0.5 truncate text-[11px] text-muted-foreground">
+                            {item.vehicle.name} · {item.vehicle.plateNumber}
+                          </p>
+                        </div>
+
+                        <span
+                          className={`shrink-0 text-[11px] font-bold ${status.color}`}
+                        >
+                          {status.label}
+                        </span>
+                      </div>
+
+                      {/* Schedule */}
+                      <div className="my-3 grid grid-cols-2 gap-4 border-y border-border py-3">
+                        <div>
+                          <p className="text-[10px] text-muted-foreground">
+                            Start
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold text-foreground">
+                            {date(item.startAt)}
+                          </p>
+                          <p className="text-[11px] text-muted-foreground">
+                            {time(item.startAt)}
+                          </p>
+                        </div>
+
+                        <div>
+                          <p className="text-[10px] text-muted-foreground">
+                            Return
+                          </p>
+                          <p className="mt-0.5 text-sm font-bold text-foreground">
+                            {date(item.endAt)}
+                          </p>
+                          <p className="text-[11px] text-muted-foreground">
+                            {time(item.endAt)}
+                          </p>
+                        </div>
+                      </div>
+
+                      {/* Additional Information */}
+                      <dl className="space-y-1.5 text-[11px]">
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">
+                            Driver
+                          </dt>
+                          <dd className="text-right font-medium text-foreground">
+                            {driver}
+                          </dd>
+                        </div>
+
+                        <div className="flex justify-between gap-4">
+                          <dt className="text-muted-foreground">
+                            Purpose
+                          </dt>
+                          <dd className="text-right text-foreground">
+                            {item.purpose}
+                          </dd>
+                        </div>
+                      </dl>
+
+                      {/* Submitted */}
+                      <p className="mt-3 text-[10px] text-muted-foreground">
+                        Submitted {date(item.createdAt)}, {time(item.createdAt)}
+                      </p>
+                    </article>
+                  );
+                })}
+              </div>
+            )}
           </section>
-
-          <VehiclePicker
-            vehicles={displayedVehicles}
-            selectedId={selectedVehicle}
-            searched={searched}
-            destination={destination}
-            usageDate={usageDate}
-            usageTime={usageTime}
-            returnDate={returnDate}
-            returnTime={returnTime}
-            submitting={submitting}
-            error={submitError}
-            onSelect={setSelectedVehicle}
-            onConfirm={handleReservation}
-          />
+        )}
 
           <footer className="mt-8 border-t border-border pt-4 text-center">
             <p className="text-[9px] text-muted-foreground">

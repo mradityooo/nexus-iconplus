@@ -100,7 +100,7 @@ export async function POST(request: Request) {
 
     const allowedFields = [
       "vehicleId",
-      "driverId",
+      "needsDriver",
       "startAt",
       "endAt",
       "destination",
@@ -125,14 +125,14 @@ export async function POST(request: Request) {
         ? body.vehicleId.trim()
         : "";
 
-    const driverId =
-      body.driverId === undefined ||
-        body.driverId === null ||
-        body.driverId === ""
-        ? null
-        : typeof body.driverId === "string"
-          ? body.driverId.trim()
-          : "";
+    const needsDriver = body.needsDriver;
+
+    if (typeof needsDriver !== "boolean") {
+      return NextResponse.json(
+        { message: "Silakan tentukan apakah membutuhkan driver." },
+        { status: 400 }
+      );
+    }
 
     const destination =
       typeof body.destination === "string"
@@ -146,7 +146,6 @@ export async function POST(request: Request) {
 
     if (
       !vehicleId ||
-      driverId === "" ||
       !destination ||
       !purpose ||
       destination.length > 255 ||
@@ -225,22 +224,6 @@ export async function POST(request: Request) {
           return { error: "VEHICLE_UNAVAILABLE" as const };
         }
 
-        let driver = null;
-
-        if (driverId) {
-          driver = await tx.driver.findUnique({
-            where: { id: driverId },
-          });
-
-          if (!driver) {
-            return { error: "DRIVER_NOT_FOUND" as const };
-          }
-
-          if (driver.status !== "ACTIVE") {
-            return { error: "DRIVER_UNAVAILABLE" as const };
-          }
-        }
-
         const timeRange = {
           startAt: { lt: endAt },
           endAt: { gt: startAt },
@@ -258,22 +241,6 @@ export async function POST(request: Request) {
 
         if (vehicleConflict) {
           return { error: "VEHICLE_BOOKED" as const };
-        }
-
-        // Periksa bentrok jadwal driver
-        if (driverId) {
-          const driverConflict =
-            await tx.vehicleReservation.findFirst({
-              where: {
-                driverId,
-                status: { in: [...activeStatuses] },
-                ...timeRange,
-              },
-            });
-
-          if (driverConflict) {
-            return { error: "DRIVER_BOOKED" as const };
-          }
         }
 
         // Cegah karyawan membuat dua reservasi dalam waktu bersamaan
@@ -295,13 +262,15 @@ export async function POST(request: Request) {
             data: {
               employeeId: employee.id,
               vehicleId,
-              driverId,
+              needsDriver,
+              driverId: null,
               startAt,
               endAt,
               destination,
               purpose,
               status: "PENDING",
             },
+            
             include: {
               employee: {
                 select: {
